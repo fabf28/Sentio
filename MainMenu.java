@@ -27,13 +27,7 @@ public class MainMenu {
             else if(choice == 2) {
                 viewLogs(sc);
             }
-            else if(choice == 3) {
-                viewEmotionalWellness(sc);
-            }
-            else if(choice == 4) {
-                saveLogsToFile();
-            }
-        }
+
     }
 
     //function to Log Feelings from user
