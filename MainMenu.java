@@ -53,8 +53,6 @@ public class MainMenu {
         logEntry.put("logDate", java.time.LocalDate.now().toString());//stores the date of the log entry
         logs.add(logEntry);
         System.out.println("Log Feelings successfully added.");
-        //test
-        System.out.println(logs);
     }
 
     public static void viewLogs(Scanner sc) {
