@@ -13,8 +13,10 @@ public class MainMenu {
 
     public static void main(String[] args) {
 
+        loadLogsFromFile(); // loads the logs from previously saved file on startup
+
         while(true) {//continuous loop
-            System.out.println("\n--- Emotional Wellness Tracker ---");
+            System.out.println("\n--- Emotional Wellness Tracker ---");//menu line output
             System.out.println("1. Log Feelings");
             System.out.println("2. View Logs");
             System.out.println("3. View Emotional Wellness");
@@ -24,36 +26,37 @@ public class MainMenu {
             sc.nextLine();
 
             if(choice == 1) {
-                logFeelings(sc);
+                logFeelings();
             }
             else if(choice == 2) {
                 viewLogs();
             }
             else if(choice == 3) {
-                viewEmotionalWellness(sc);
+                viewEmotionalWellness();
             }
             else if(choice == 4) {
                 saveLogsToFile();
                 System.out.println("Program finished.");
                 System.out.println("\n--- Emotional Wellness Tracker ---");
-                break;
+                break;//if user enters 4, program ends.
             }else{
                 System.out.println("Invalid choice. Please Try again and input a valid option.");
             }
         }
     }
-
-    //function to Log Feelings from user
+    /**
+     *  function to Log Feelings from user
+     */
     public static void logFeelings() {
-        System.out.println("\n ---- Log your Feelings :) ---");//
-        System.out.print("Enter your Feelings: ");
-        String feelings = sc.nextLine();
+        System.out.println("\n ---- Log your Feelings :) ---");//menu line output
+        System.out.print("Enter your Feelings: ");//menu line output
+        String feelings = sc.nextLine();//scanner stores the string of text user inputs on how they're feeling
 
-        System.out.println("Rate your mood today(1-10, where 10 is the happiest level");
-        int sentimentScore = sc.nextInt();
-        sc.nextLine();
+        System.out.println("Rate your mood today (1-10, where 10 is the happiest level)");//menu line output
+        int sentimentScore = sc.nextInt();//stores the sentimentScore that the user was feeling
+        sc.nextLine();//scanner skips to next
 
-        HashMap<String, String> logEntry = new HashMap<>();
+        HashMap<String, String> logEntry = new HashMap<>();//Hashmap initialization
         logEntry.put("log", feelings);
         logEntry.put("logDate", java.time.LocalDate.now().toString());//stores the date of the log entry
         logEntry.put("logTime", java.time.LocalTime.now().toString());//stores local time of feeling log
@@ -61,29 +64,43 @@ public class MainMenu {
         logs.add(logEntry);
         System.out.println("Log Feelings successfully added.");
     }
-
+    /**
+     * function that views entries of Logs of users
+     */
     public static void viewLogs() {
         if(logs.isEmpty()) {//if there are no log entries available
-            System.out.println("There are no log entries of feelings to view.");
+            System.out.println("There are no log entries of feelings to view.");//menu line output
             return;
 
         }
-        System.out.println("\n ---Emotional Wellness Tracker ---");
+        System.out.println("\n ---Emotional Wellness Tracker ---");//menu line output
         for(HashMap<String, String> logEntry : logs) {
             System.out.println("Date: " + logEntry.get("logDate") + " |Mood: " + logEntry.get("sentimentScore"));//gets the date of the log entry and the sentimentScore the user input
             System.out.println("Log of Feelings: " + logEntry.get("log"));//prints out the feeling input the user put at first
-            System.out.println("---------------------------End of Log for the Date: " +logEntry.get("logDate") + " at the time of: "+logEntry.get("logTime") +"---------------------------");
+            System.out.println("------------End of Log for the Date: " +logEntry.get("logDate") + " at the time of: "+logEntry.get("logTime") +"------------");
         }
+    }
+
+    /**
+     * function to view a users emotional wellness, basically has multiple(8) functions within each(submenu) and a user can input numbers to select a specific
+     * emotion tracking.
+     */
+    public static void viewEmotionalWellness() {
+
 
     }
 
-    public static void viewEmotionalWellness(Scanner sc) {
+    /**
+     * function to save the logged feelings from logFeelings() to the log.txt file
+     */
+    public static void saveLogsToFile() {
 
     }
 
-    public static void saveLogsToFile() { //function to save the logged feelings from logFeelings() to the log.txt file
-
-    }
+    /**
+     * uses I/O to get previously saved Logs
+     */
+    public static void loadLogsFromFile() {}
 }
 
 
