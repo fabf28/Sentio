@@ -27,7 +27,7 @@ public class MainMenu {
                 logFeelings(sc);
             }
             else if(choice == 2) {
-                viewLogs(sc);
+                viewLogs();
             }
             else if(choice == 3) {
                 viewEmotionalWellness(sc);
@@ -44,7 +44,7 @@ public class MainMenu {
     }
 
     //function to Log Feelings from user
-    public static void logFeelings(Scanner sc) {
+    public static void logFeelings() {
         System.out.println("\n ---- Log your Feelings :) ---");//
         System.out.print("Enter your Feelings: ");
         String feelings = sc.nextLine();
