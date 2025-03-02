@@ -4,6 +4,8 @@ import java.io.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.FileWriter;
+import java.io.FileReader;
+import java.io.BufferedReader;
 import java.io.IOException;
 
 
@@ -13,7 +15,7 @@ import java.io.IOException;
 public class MainMenu {
     static Scanner sc = new Scanner(System.in);// sets scanner for user input for the menu
     static ArrayList<HashMap<String, String>> logs = new ArrayList<>();//used to store the log entries
-    static final String FILE_NAME = "logs.txt"; //Log file name
+    static final String FILE_NAME = "log.json"; //Log file name
 
 
     public static void main(String[] args) {
@@ -113,7 +115,7 @@ public class MainMenu {
         }
 
         //write the json file
-        try (FileWriter file = new FileWriter("log.json")) {
+        try (FileWriter file = new FileWriter(FILE_NAME)) {
 
             file.write(jsonlogs.toString());
             file.flush();
@@ -126,7 +128,31 @@ public class MainMenu {
     /**
      * uses I/O to get previously saved Logs
      */
-    public static void loadLogsFromFile() {}
+    public static void loadLogsFromFile() {
+        //create new file
+        try (FileReader file = new FileReader(FILE_NAME)){
+            BufferedReader reader = new BufferedReader(file);
+
+            //read file into string
+            String jsonString = "";
+            String line = reader.readLine();
+            while (line != null) {
+                jsonString += line;
+                line = reader.readLine();
+            }
+            reader.close();
+
+            //turn string into json array
+            JSONArray jsonlogs = new JSONArray(jsonString);
+
+
+
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
 
 
