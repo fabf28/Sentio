@@ -145,7 +145,16 @@ public class MainMenu {
             //turn string into json array
             JSONArray jsonlogs = new JSONArray(jsonString);
 
-
+            //create hashmaps for each json object
+            for (int i = 0; i < jsonlogs.length(); i++) {
+                HashMap<String, String> logEntry = new HashMap<>();
+                JSONObject jsonLog = jsonlogs.getJSONObject(i);
+                logEntry.put("log", jsonLog.getString("log"));
+                logEntry.put("logDate", jsonLog.getString("logDate"));
+                logEntry.put("logTime", jsonLog.getString("logTime"));
+                logEntry.put("sentimentScore", jsonLog.getString("sentimentScore"));
+                logs.add(logEntry); //add hasmap to logs array
+            }
 
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
