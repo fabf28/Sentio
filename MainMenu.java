@@ -1,6 +1,11 @@
 import java.util.*;
 import java.io.*;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.FileWriter;
+import java.io.IOException;
+
 
 
 
@@ -91,10 +96,18 @@ public class MainMenu {
     }
 
     /**
-     * function to save the logged feelings from logFeelings() to the log.txt file
+     * function to save the logged feelings from logFeelings() to the log.json file
      */
     public static void saveLogsToFile() {
-
+        JSONArray jsonlogs = new JSONArray();
+        for (HashMap<String, String> logEntry : logs) {
+            JSONObject jsonLog = new JSONObject();
+            jsonLog.put("log", logEntry.get("log"));
+            jsonLog.put("logDate", logEntry.get("logDate"));
+            jsonLog.put("logTime", logEntry.get("logTime"));
+            jsonLog.put("sentimentScore", logEntry.get("sentimentScore"));
+            jsonlogs.put(jsonLog);
+        }
     }
 
     /**
