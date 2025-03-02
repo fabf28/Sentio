@@ -1,6 +1,13 @@
 import java.util.*;
 import java.io.*;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.FileWriter;
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.io.IOException;
+
 
 
 
@@ -8,7 +15,7 @@ import java.io.*;
 public class MainMenu {
     static Scanner sc = new Scanner(System.in);// sets scanner for user input for the menu
     static ArrayList<HashMap<String, String>> logs = new ArrayList<>();//used to store the log entries
-    static final String FILE_NAME = "logs.txt"; //Log file name
+    static final String FILE_NAME = "log.json"; //Log file name
 
 
     public static void main(String[] args) {
@@ -91,16 +98,70 @@ public class MainMenu {
     }
 
     /**
-     * function to save the logged feelings from logFeelings() to the log.txt file
+     * function to save the logged feelings from logFeelings() to the log.json file
      */
     public static void saveLogsToFile() {
+        //create json array
+        JSONArray jsonlogs = new JSONArray();
 
+        //create json object for each hashmap
+        for (HashMap<String, String> logEntry : logs) {
+            JSONObject jsonLog = new JSONObject();
+            jsonLog.put("log", logEntry.get("log"));
+            jsonLog.put("logDate", logEntry.get("logDate"));
+            jsonLog.put("logTime", logEntry.get("logTime"));
+            jsonLog.put("sentimentScore", logEntry.get("sentimentScore"));
+            jsonlogs.put(jsonLog);
+        }
+
+        //write the json file
+        try (FileWriter file = new FileWriter(FILE_NAME)) {
+
+            file.write(jsonlogs.toString());
+            file.flush();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
      * uses I/O to get previously saved Logs
      */
-    public static void loadLogsFromFile() {}
+    public static void loadLogsFromFile() {
+        //create new file
+        try (FileReader file = new FileReader(FILE_NAME)){
+            BufferedReader reader = new BufferedReader(file);
+
+            //read file into string
+            String jsonString = "";
+            String line = reader.readLine();
+            while (line != null) {
+                jsonString += line;
+                line = reader.readLine();
+            }
+            reader.close();
+
+            //turn string into json array
+            JSONArray jsonlogs = new JSONArray(jsonString);
+
+            //create hashmaps for each json object
+            for (int i = 0; i < jsonlogs.length(); i++) {
+                HashMap<String, String> logEntry = new HashMap<>();
+                JSONObject jsonLog = jsonlogs.getJSONObject(i);
+                logEntry.put("log", jsonLog.getString("log"));
+                logEntry.put("logDate", jsonLog.getString("logDate"));
+                logEntry.put("logTime", jsonLog.getString("logTime"));
+                logEntry.put("sentimentScore", jsonLog.getString("sentimentScore"));
+                logs.add(logEntry); //add hasmap to logs array
+            }
+
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
 
 
