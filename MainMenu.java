@@ -99,7 +99,10 @@ public class MainMenu {
      * function to save the logged feelings from logFeelings() to the log.json file
      */
     public static void saveLogsToFile() {
+        //create json array
         JSONArray jsonlogs = new JSONArray();
+
+        //create json object for each hashmap
         for (HashMap<String, String> logEntry : logs) {
             JSONObject jsonLog = new JSONObject();
             jsonLog.put("log", logEntry.get("log"));
@@ -107,6 +110,16 @@ public class MainMenu {
             jsonLog.put("logTime", logEntry.get("logTime"));
             jsonLog.put("sentimentScore", logEntry.get("sentimentScore"));
             jsonlogs.put(jsonLog);
+        }
+
+        //write the json file
+        try (FileWriter file = new FileWriter("log.json")) {
+
+            file.write(jsonlogs.toString());
+            file.flush();
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
