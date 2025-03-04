@@ -29,8 +29,7 @@ public class MainMenu {
             System.out.println("3. View Emotional Wellness");
             System.out.println("4. Exit");
             System.out.print("Please Enter your choice: ");
-            int choice = sc.nextInt();
-            sc.nextLine();
+            int choice = getUserInput();
 
             if(choice == 1) {
                 logFeelings();
@@ -58,10 +57,16 @@ public class MainMenu {
         System.out.println("\n ---- Log your Feelings :) ---");//menu line output
         System.out.print("Enter your Feelings: ");//menu line output
         String feelings = sc.nextLine();//scanner stores the string of text user inputs on how they're feeling
+        int sentimentScore;
+        while(true) {
+            System.out.println("Rate your mood today (1-10, where 10 is the happiest level)");//menu line output
+            sentimentScore = getUserInput();//stores the sentimentScore that the user was feeling
+            if(sentimentScore>=1 && sentimentScore<=10) {//if the sentimentScore is between 1 and 10
+                break;//end the while loop
+            }
+            System.out.println("Invalid rating. Please enter a number between 1 and 10.");//else the program continues to ask for validinput
+        }
 
-        System.out.println("Rate your mood today (1-10, where 10 is the happiest level)");//menu line output
-        int sentimentScore = sc.nextInt();//stores the sentimentScore that the user was feeling
-        sc.nextLine();//scanner skips to next
 
         HashMap<String, String> logEntry = new HashMap<>();//Hashmap initialization
         logEntry.put("log", feelings);
@@ -93,7 +98,43 @@ public class MainMenu {
      * emotion tracking.
      */
     public static void viewEmotionalWellness() {
+        while(true){
+            System.out.println("\n ---Emotional Wellness Sub-Tracker ---");
+            System.out.println("Enter a number to view the sub-function listed");
+            System.out.println("1. View your most positive days");
+            System.out.println("2. View your most negative days");
+            System.out.println("3. View your total positive entries");
+            System.out.println("4.View your total negative entries");
+            System.out.println("5.View your average sentiment score");
+            System.out.println("6. View your highest mood improvement");
+            System.out.println("7.View your longest positive streak of days");
+            System.out.println("8.View your oldest entry in the log");
+            System.out.println("9. Exit");
+            System.out.print("Please Enter your choice: ");
 
+           int choice = getUserInput();
+
+            if(choice == 1) {
+                mostPositiveDays();
+            }else if(choice == 2) {
+                mostNegativeDays();
+            }else if(choice == 3) {
+                totalPositiveEntries();
+            }else if(choice == 4) {
+                totalNegativeEntries();
+            }else if(choice == 5) {
+                averageSentimentScore();
+            }else if(choice == 6) {
+                highestMoodImprovement();
+            }else if(choice == 7) {
+                longestPositiveStreak();
+            }else if(choice == 8) {
+                oldestLogEntry();
+            }else if(choice == 9) {
+                break;
+            }
+
+        }
 
     }
 
@@ -162,6 +203,68 @@ public class MainMenu {
             throw new RuntimeException(e);
         }
     }
+
+    /** function to grab UserInput and avoid user inputting wrong data Type
+     * gives them a set number of valid attempts so there's no infinite loop
+     *
+     * @return returns the VALID choice the user inputs, if they get it within the max amount of attempts
+     */
+   public static int getUserInput(){
+        int choice = -1;
+        int attempts = 0;
+        int MaxAttempts = 5;
+        while(attempts < MaxAttempts) {
+            try{
+                choice = sc.nextInt();//gets user input
+                sc.nextLine();//clears the buffer
+                return choice; //exit if input is invalid
+
+            }catch (InputMismatchException e){
+                System.out.println("Invalid input. Please try again.");
+                sc.nextLine();//Clears the invalid input
+                attempts++; //increments values
+            }
+        }
+        return -1;//returns -1 if input is invalid
+   }
+
+
+    /**
+     * function that sorts sentiment scores and outputs the most positive days stored in the log(sentiment scores 6 and above)
+     */
+    public static void mostPositiveDays(){
+        List<HashMap<String, String >> sortedLogs = new ArrayList<>(logs);
+        sortedLogs.sort(Comparator.comparingInt(log -> -Integer.parseInt(log.get("sentimentScore"))));
+        for(int i = 0; i<Math.min(5,sortedLogs.size()); i++) {
+            HashMap<String , String> logEntry = sortedLogs.get(i);
+            System.out.println("\n Date: " + logEntry.get("logDate") + "\n | Positive Mood for that day: " + logEntry.get("sentimentScore") + "\n | Feeling for that day : " +logEntry.get("log"));
+        }
+    }
+
+    /**
+     * function that sorts sentiment scores, and outputs the most negative days stored in the log.(sentiment scores from 1-5)
+     */
+    public static void mostNegativeDays(){
+       List<HashMap<String, String >> sortedNegLogs = new ArrayList<>(logs);
+        sortedNegLogs.sort(Comparator.comparingInt(log -> -Integer.parseInt(log.get("sentimentScore"))));
+        for(int i = 0; i<Math.min(5,sortedNegLogs.size()); i++) {
+            HashMap<String , String> logEntry = sortedNegLogs.get(i);
+            System.out.println("\n Date: " + logEntry.get("logDate") + "\n | Negative Mood for that day: " + logEntry.get("sentimentScore") + "\n | Feeling for that day : " +logEntry.get("log"));
+        }
+
+    }
+
+    public static void totalNegativeEntries(){}
+
+    public static void totalPositiveEntries(){}
+
+    public static void averageSentimentScore(){}
+
+    public static void longestPositiveStreak(){}
+
+    public static void highestMoodImprovement(){}
+
+    public static void oldestLogEntry(){}
 }
 
 
