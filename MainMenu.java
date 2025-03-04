@@ -117,9 +117,21 @@ public class MainMenu {
 
             //if else statements which call on sub-functions depending on user input.
             if(choice == 1) {
-                mostPositiveDays();
+                List<HashMap<String, String>> results = mostPositiveDays();
+                for(HashMap<String, String> logEntry : results) {
+                    System.out.println("\nDate: " + logEntry.get("logDate") +
+                            " Time: " + logEntry.get("logTime") +
+                            " | Positive Mood for that day: " + logEntry.get("sentimentScore") +
+                            " | Feelings for that day: " + logEntry.get("log"));
+                }
             }else if(choice == 2) {
-                mostNegativeDays();
+                List<HashMap<String,String>> results = mostNegativeDays();
+                for(HashMap<String, String> logEntry : results) {
+                    System.out.println("\nDate: " + logEntry.get("logDate") +
+                            " Time: " + logEntry.get("logTime") +
+                            " | Negative Mood for that day: " + logEntry.get("sentimentScore") +
+                            " | Feelings for that day: " + logEntry.get("log"));
+                }
             }else if(choice == 3) {
                 totalPositiveEntries();
             }else if(choice == 4) {
@@ -230,57 +242,55 @@ public class MainMenu {
 
 
     /**
-     * function that sorts sentiment scores and outputs the most positive days stored in the log(sentiment scores 6 and above)(5 being neutral)
+     * function that sorts sentiment scores, and outputs the most positive days stored in the log (sentiment scores from 6-10)
+     * @return list of top 5 positive log entries
      */
-    public static void mostPositiveDays(){
-        List<HashMap<String, String >> sortedLogs = new ArrayList<>();//creates a new list for storing logs
-        //filters log entries from scores 6-10
-        for(HashMap<String, String> logEntry : logs) {//for every entry in logs
-            String scoreString = logEntry.get("sentimentScore");//gets the sentiment score from the key
-            if(scoreString!=null && !scoreString.isEmpty()) {//if that key does exist
-                int score = Integer.parseInt(scoreString);//parses the key(score) from string to int
-                if(score>=6) {//if score is greater than 6(the exception to it being greater than 10 is already handled)
-                    sortedLogs.add(logEntry);//add to sortedLogs
+    public static List<HashMap<String, String>> mostPositiveDays() {
+        List<HashMap<String, String>> sortedLogs = new ArrayList<>(); // creates a new list for storing logs
+        // filters log entries from scores 6-10
+        for (HashMap<String, String> logEntry : logs) { // for every entry in logs
+            String scoreString = logEntry.get("sentimentScore"); // gets the sentiment score from the key
+            if (scoreString != null && !scoreString.isEmpty()) { // if that key does exist
+                int score = Integer.parseInt(scoreString); // parses the key(score) from string to int
+                if (score >= 6) { // if score is greater than or equal to 6
+                    sortedLogs.add(logEntry); // add to sortedLogs
                 }
-            }else{
-                System.out.println("Sentiment score is empty. Please try again.");//if key does not exist
+            } else {
+                System.out.println("Sentiment score is empty. Please try again."); // if key does not exist
             }
         }
-
-        //sorting of orders for positive sent scores in descending order
-        //uses comparator inbuilt function
-        //uses lambda expression as log1 and log2 are elements of sortedLogs and compares them
-        //the order of log 2 before log 1 ensures that it is in descending(log1 before log2 = ascending)
+        // sorting of orders for positive sentiment scores in descending order
+        // uses comparator inbuilt function
+        // uses lambda expression as log1 and log2 are elements of sortedLogs and compares them
+        // the order of log2 before log1 ensures that it is in descending (log1 before log2 = ascending)
         sortedLogs.sort((log1, log2) -> Integer.compare(Integer.parseInt(log2.get("sentimentScore")), Integer.parseInt(log1.get("sentimentScore"))));
-        for(int i = 0; i<Math.min(5,sortedLogs.size()); i++) {//gets the first 5 values within the range of scores 6-10
-            HashMap<String , String> logEntry = sortedLogs.get(i);
-            System.out.println("\n Date: " + logEntry.get("logDate") +" Time: " + logEntry.get("logTime") +  "\n | Positive Mood for that day: " + logEntry.get("sentimentScore") + "\n | Feeling for that day : " +logEntry.get("log"));
-        }
+        //returns sublist(a portion of the sortedLogs list(only the top 5)
+        return sortedLogs.subList(0, Math.min(5, sortedLogs.size())); // return top 5 entries
     }
 
     /**
      * function that sorts sentiment scores, and outputs the most negative days stored in the log.(sentiment scores from 1-4)(5 being neutral)
+     * @return List of top 5 neg Log entries
      */
-    public static void mostNegativeDays(){
-       List<HashMap<String, String >> sortedNegLogs = new ArrayList<>();//creates a new list for storing logs
-       for(HashMap<String, String> logEntry : logs) { //for every entry in logs
-           String scoreString = logEntry.get("sentimentScore");//gets the sentiment score from the key
-           if(scoreString!=null && !scoreString.isEmpty()) { //if that key does exist
-               int score = Integer.parseInt(scoreString);//parses the key(score) from string to an int
-               if(score<=4) {//if the score is less than or equal to 4(exception to it being less than 1 is already handled)
-                   sortedNegLogs.add(logEntry);//adds to negativeLogs
-               }
-           }else{
-               System.out.println("Sentiment score is empty. Please try again.");//if key doesnt exist
-           }
-       }
-       //sorts new list of negative log entries in ascending order(starting with least happiest day)
-        sortedNegLogs.sort((Comparator.comparingInt(log -> Integer.parseInt(log.get("sentimentScore")))));
-        for(int i = 0; i<Math.min(5,sortedNegLogs.size()); i++) {//gets the first 5 values within sent scores of 1-4
-            HashMap<String , String> logEntry = sortedNegLogs.get(i);
-            System.out.println("\n Date: " + logEntry.get("logDate")+" Time: " + logEntry.get("logTime")  + "\n | Negative Mood for that day: " + logEntry.get("sentimentScore") + "\n | Feeling for that day : " +logEntry.get("log"));
+    public static List<HashMap<String, String>> mostNegativeDays() {
+        List<HashMap<String, String>> sortedNegLogs = new ArrayList<>(); // creates a new list for storing logs
+        for (HashMap<String, String> logEntry : logs) { // for every entry in logs
+            String scoreString = logEntry.get("sentimentScore"); // gets the sentiment score from the key
+            if (scoreString != null && !scoreString.isEmpty()) { // if that key does exist
+                int score = Integer.parseInt(scoreString); // parses the key(score) from string to an int
+                if (score <= 4) { // if the score is less than or equal to 4
+                    sortedNegLogs.add(logEntry); // adds to negativeLogs
+                }
+            } else {
+                System.out.println("Sentiment score is empty. Please try again."); // if key does not exist
+            }
         }
+        // sorts new list of negative log entries in ascending order (starting with least happy day)
+        sortedNegLogs.sort(Comparator.comparingInt(log -> Integer.parseInt(log.get("sentimentScore"))));
+        //returns sublist(a portion of the sortedNegLogs list(only the top 5)
+        return sortedNegLogs.subList(0, Math.min(5, sortedNegLogs.size())); // return top 5 entries
     }
+
 
     public static void totalNegativeEntries(){}
 
