@@ -1,6 +1,10 @@
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.awt.*;
 import java.util.*;
 import java.io.*;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -105,5 +109,23 @@ public class MainMenuTest {
         assertEquals(expected, actual);
     }
 
-}
+    @Test
+    void testSaveandLoadLogs1(){
+        MainMenu.logs.clear();
+        MainMenu.saveLogsToFile();
+        MainMenu.loadLogsFromFile();
+        int expected = 0;
+        int actual = MainMenu.logs.size();
+        assertEquals(expected, actual);
+    }
 
+    @Test
+    void testclearLogs1(){
+        MainMenu.clearLogs();
+        MainMenu.saveLogsToFile();
+        MainMenu.loadLogsFromFile();
+        int expected = 0;
+        int actual = MainMenu.logs.size();
+        assertEquals(expected, actual);
+    }
+}
