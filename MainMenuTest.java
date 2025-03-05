@@ -148,6 +148,16 @@ public class MainMenuTest {
 
     }
 
+    @Test void testAverageSentiment() {
+
+        String expected = "Positive";
+        double result = MainMenu.averageSentimentScore();
+
+        String Mood = result > 5 ? "Positive" : "Negative";
+
+        assertEquals(expected, Mood);
+
+    }
 
 }
 

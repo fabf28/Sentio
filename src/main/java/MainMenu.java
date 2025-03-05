@@ -341,6 +341,10 @@ public class MainMenu {
 
     public static void totalPositiveEntries(){}
 
+    /**
+     * function that finds the longest positive mood streak (between consecutive days)
+     * @return an object with the streak, the start of the streak and the end of the streak
+     */
     public static HashMap<String, String> longestPositiveStreak(){
         // occurs when the consecutive days show mood above 5
 
@@ -433,6 +437,10 @@ public class MainMenu {
 
     }
 
+    /**
+     * function that finds the highest mood improvement (from negative to positive) using two pointer technique
+     * @return an integer with the highest improvement
+     */
     public static int highestMoodImprovement(){
         // should return the start and end days which the user had the largest improvement
 
@@ -466,8 +474,15 @@ public class MainMenu {
 
     public static void oldestLogEntry(){}
 
+    /**
+     * function that predicts sentiment scoring using distiliBERT model from DJL ModelZoo, and then maps the positive and negative probabilities to desire mood scale range
+     * @param text
+     * @return an integer with the highest improvement
+     */
     public static double getSentiment(String text) throws IOException, ModelException, TranslateException {
 
+        // setting up the model - creating the pipeline
+        // this code was made using aid from teh DJL example https://github.com/deepjavalibrary/djl/blob/master/examples/src/main/java/ai/djl/examples/inference/nlp/SentimentAnalysis.java
         Criteria<String, Classifications> criteria =
                 Criteria.builder()
                         .setTypes(String.class, Classifications.class)
@@ -478,7 +493,6 @@ public class MainMenu {
                         .build();
         ZooModel<String, Classifications> model = criteria.loadModel();
         Predictor<String, Classifications> predictor = model.newPredictor();
-
 
         Classifications res = predictor.predict(text);
 
@@ -497,7 +511,6 @@ public class MainMenu {
 
         // code from https://rosettacode.org/wiki/Map_range#Java
         // map to scale of 1-10
-
         double output = output_start + ((input - input_start)*(output_end - output_start))/(input_end - input_start);
 
 
