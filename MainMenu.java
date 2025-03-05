@@ -154,7 +154,7 @@ public class MainMenu {
      * function to view a users emotional wellness, basically has multiple(8) functions within each(submenu) and a user can input numbers to select a specific
      * emotion tracking.
      */
-    public static float averageSentimentScore() {
+     public static float averageSentimentScore() {
         int numOfScores = logs.size();
         float totalScores = 0;
 
@@ -164,7 +164,8 @@ public class MainMenu {
         }
 
         //find average
-        float avgScore = totalScores / numOfScores;
+        float avgScore = totalScores;
+        avgScore /= numOfScores;
 
         return avgScore; //need to format
     }
@@ -314,8 +315,6 @@ public class MainMenu {
     public static void totalNegativeEntries(){}
 
     public static void totalPositiveEntries(){}
-
-    public static void averageSentimentScore(){}
 
     public static void longestPositiveStreak(){}
 
