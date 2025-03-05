@@ -21,21 +21,20 @@ import java.io.BufferedReader;
 
 
 public class MainMenu {
-    static Scanner sc = new Scanner(System.in);// sets scanner for user input for the menu
+    static final Scanner sc = new Scanner(System.in);// sets scanner for user input for the menu
     static ArrayList<HashMap<String, String>> logs = new ArrayList<>();//used to store the log entries
     static final String FILE_NAME = "log.json"; //Log file name
-
 
     public static void main(String[] args) throws ModelException, TranslateException, IOException {
 
         loadLogsFromFile(); // loads the logs from previously saved file on startup
-
         while(true) {//continuous loop
             System.out.println("\n--- Emotional Wellness Tracker ---");//menu line output
             System.out.println("1. Log Feelings");
             System.out.println("2. View Logs");
             System.out.println("3. View Emotional Wellness");
-            System.out.println("4. Exit");
+            System.out.println("4. Clear Logs");
+            System.out.println("5. Exit");
             System.out.print("Please Enter your choice: ");
             int choice = getUserInput();
 
@@ -49,6 +48,9 @@ public class MainMenu {
                 viewEmotionalWellness();
             }
             else if(choice == 4) {
+                clearLogs();
+            }
+            else if(choice == 5) {
                 saveLogsToFile();//saves logs to json file
                 System.out.println("Program finished.");
                 System.out.println("\n--- Emotional Wellness Tracker ---");
@@ -58,6 +60,7 @@ public class MainMenu {
             }
         }
     }
+
     /**
      *  function to Log Feelings from user
      */
@@ -86,6 +89,7 @@ public class MainMenu {
         logs.add(logEntry);
         System.out.println("Log Feelings successfully added.");
     }
+
     /**
      * function that views entries of Logs of users
      */
@@ -286,7 +290,6 @@ public class MainMenu {
         }
         return -1;//returns -1 if input is invalid
     }
-
 
     /**
      * function that sorts sentiment scores, and outputs the most positive days stored in the log (sentiment scores from 6-10)
@@ -499,7 +502,32 @@ public class MainMenu {
 
     }
 
-    public static void oldestLogEntry(){}
+    /**
+     * function that returns the first entry a user logges
+     */
+    public static String oldestLogEntry() {
+        System.out.println();
+        System.out.println("Oldest Log Entry:");
+        if (logs.isEmpty()) {
+            System.out.println("No logs found.");
+            return "None";
+        } else {
+            HashMap<String, String> logEntry = logs.get(0);
+            System.out.println("Date: " + logEntry.get("logDate") + " |Mood: " + logEntry.get("sentimentScore"));//gets the date of the log entry and the sentimentScore the user input
+            System.out.println("Log of Feelings: " + logEntry.get("log"));//prints out the feeling input the user put at first
+            System.out.println("------------End of Log for the Date: " + logEntry.get("logDate") + " at the time of: " + logEntry.get("logTime") + "------------");
+            return logEntry.get("logDate") + logEntry.get("logTime");
+        }
+    }
+
+    /**
+     * function that clears the logs of the user
+     */
+    public static void clearLogs() {
+        System.out.println();
+        logs.clear();
+        System.out.println("You're logs have been cleared.");
+    }
 
     /**
      * function that predicts sentiment scoring using distiliBERT model from DJL ModelZoo, and then maps the positive and negative probabilities to desire mood scale range
@@ -509,7 +537,7 @@ public class MainMenu {
     public static double getSentiment(String text) throws IOException, ModelException, TranslateException {
 
         // setting up the model - creating the pipeline
-        // this code was made using aid from teh DJL example https://github.com/deepjavalibrary/djl/blob/master/examples/src/main/java/ai/djl/examples/inference/nlp/SentimentAnalysis.java
+        // this code was made using aid from the DJL example https://github.com/deepjavalibrary/djl/blob/master/examples/src/main/java/ai/djl/examples/inference/nlp/SentimentAnalysis.java
         Criteria<String, Classifications> criteria =
                 Criteria.builder()
                         .setTypes(String.class, Classifications.class)

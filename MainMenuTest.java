@@ -173,5 +173,33 @@ public class MainMenuTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    void testOldestEntry(){
+        String expected = "2025-02-15" + "11:50:00";
+        String actual = MainMenu.oldestLogEntry();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void testSaveandLoadLogs1(){
+        MainMenu.logs.clear();
+        MainMenu.saveLogsToFile();
+        MainMenu.loadLogsFromFile();
+        int expected = 0;
+        int actual = MainMenu.logs.size();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void testclearLogs1(){
+        MainMenu.clearLogs();
+        MainMenu.saveLogsToFile();
+        MainMenu.loadLogsFromFile();
+        int expected = 0;
+        int actual = MainMenu.logs.size();
+        assertEquals(expected, actual);
+    }
+
+
 }
 
