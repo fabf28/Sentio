@@ -148,9 +148,11 @@ public class MainMenu {
                             " | Feelings for that day: " + logEntry.get("log"));
                 }
             }else if(choice == 3) {
-                totalPositiveEntries();
+                int count = totalPositiveEntries();
+                System.out.println("You've had " + count + " positive entries in your log book.");
             }else if(choice == 4) {
-                totalNegativeEntries();
+                int count = totalNegativeEntries();
+                System.out.println("You've had " + count + " negative entries in your log book.");
             }else if(choice == 5) {
                 averageSentimentScore();
             }else if(choice == 6) {
@@ -336,15 +338,35 @@ public class MainMenu {
     }
 
 
-    public static void totalNegativeEntries(){}
+    public static int totalNegativeEntries(){
+        int negativeCount = 0;
+        for (HashMap<String, String> logEntry : logs) {
+            double sentScore = Double.parseDouble(logEntry.get("sentimentScore"));
+            if (sentScore <= 5){
+                negativeCount++;
+            }
+        }
+        return negativeCount;
+    }
 
-    public static void totalPositiveEntries(){}
+    public static int totalPositiveEntries(){
+        int positiveCount = 0;
+        for (HashMap<String, String> logEntry : logs) {
+            double sentScore = Double.parseDouble(logEntry.get("sentimentScore"));
+            if (sentScore > 5){
+                positiveCount++;
+            }
+        }
+        return positiveCount;
+    }
 
     public static void longestPositiveStreak(){}
 
     public static void highestMoodImprovement(){}
 
-    public static void oldestLogEntry(){}
+    public static void oldestLogEntry(){
+
+    }
 }
 
 

@@ -9,7 +9,7 @@ public class MainMenuTest {
 @BeforeEach
     void setUp() throws Exception {
     //clear all pre-existing logs before "each" test to prevent data contamination
-
+    MainMenu.clearLogs();
 
     //Add random missing logs as samples
 
@@ -17,7 +17,7 @@ public class MainMenuTest {
     entry1.put("log", "Had a great day!");
     entry1.put("logDate", "2025-02-20");
     entry1.put("logTime", "10:30:00");
-    entry1.put("sentimentScore", "9");
+    entry1.put("sentimentScore", "4");
 
     HashMap<String, String> entry2 = new HashMap<>();
     entry2.put("log", "Feeling sad today.");
@@ -83,4 +83,20 @@ public class MainMenuTest {
     assertEquals("1", result.get(0).get("sentimentScore"));//lowest score first(ascending order)
     assertEquals("3", result.get(1).get("sentimentScore"));
 }
+
+    @Test
+    void testTotalNegativeEntries(){
+        int expected = 4;
+        int actual = MainMenu.totalNegativeEntries();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void testTotalPositiveEntries(){
+        int expected = 2;
+        int actual = MainMenu.totalPositiveEntries();
+        assertEquals(expected, actual);
+    }
+
 }
+
