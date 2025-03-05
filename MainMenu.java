@@ -27,8 +27,9 @@ public class MainMenu {
             System.out.println("\n--- Emotional Wellness Tracker ---");//menu line output
             System.out.println("1. Log Feelings");
             System.out.println("2. View Logs");
-            System.out.println("3. View Emotional Wellness");
-            System.out.println("4. Exit");
+            System.out.println("3. Clear Logs");
+            System.out.println("4. View Emotional Wellness");
+            System.out.println("5. Exit");
             System.out.print("Please Enter your choice: ");
             int choice = getUserInput();
 
@@ -39,9 +40,12 @@ public class MainMenu {
                 viewLogs();
             }
             else if(choice == 3) {
-                viewEmotionalWellness();
+                clearLogs();
             }
             else if(choice == 4) {
+                viewEmotionalWellness();
+            }
+            else if(choice == 5) {
                 saveLogsToFile();//saves logs to json file
                 System.out.println("Program finished.");
                 System.out.println("\n--- Emotional Wellness Tracker ---");
@@ -82,6 +86,7 @@ public class MainMenu {
      */
     public static void viewLogs() {
         if(logs.isEmpty()) {//if there are no log entries available
+            System.out.println();
             System.out.println("There are no log entries of feelings to view.");//menu line output
             return;
 
@@ -92,6 +97,15 @@ public class MainMenu {
             System.out.println("Log of Feelings: " + logEntry.get("log"));//prints out the feeling input the user put at first
             System.out.println("------------End of Log for the Date: " +logEntry.get("logDate") + " at the time of: "+logEntry.get("logTime") +"------------");
         }
+    }
+
+    /**
+     * function that clears the logs of the user
+     */
+    public static void clearLogs() {
+        System.out.println();
+        logs.clear();
+        System.out.println("You're logs have been cleared.");
     }
 
     /**
