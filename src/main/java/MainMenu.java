@@ -32,22 +32,24 @@ public class MainMenu {
             int choice = sc.nextInt();
             sc.nextLine();
 
-            if(choice == 1) {
-                logFeelings();
-            }
-            else if(choice == 2) {
-                viewLogs();
-            }
-            else if(choice == 3) {
-                viewEmotionalWellness();
-            }
-            else if(choice == 4) {
-                saveLogsToFile();
-                System.out.println("Program finished.");
-                System.out.println("\n--- Emotional Wellness Tracker ---");
-                break;//if user enters 4, program ends.
-            }else{
-                System.out.println("Invalid choice. Please Try again and input a valid option.");
+            switch(choice) {
+                case 1:
+                    logFeelings();
+
+                case 2:
+                    viewLogs();
+
+                case 3:
+                    viewEmotionalWellness();
+
+                case 4:
+                    saveLogsToFile();
+                    System.out.println("Program finished.");
+                    System.out.println("\n--- Emotional Wellness Tracker ---");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please Try again and input a valid option.");
+
             }
         }
     }
