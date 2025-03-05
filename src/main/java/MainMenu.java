@@ -77,7 +77,7 @@ public class MainMenu {
         System.out.print("Enter your Feelings: ");//menu line output
         String feelings = sc.nextLine();  //scanner stores the string of text user inputs on how they're feeling
 
-        int sentimentScore = getSentiment(feelings);
+        float sentimentScore = getSentiment(feelings);
 
 //        while(true) {
 //            System.out.println("Rate your mood today (1-10, where 10 is the happiest level)");//menu line output
@@ -352,7 +352,7 @@ public class MainMenu {
 
     public static void oldestLogEntry(){}
 
-    public static int getSentiment(String text) throws IOException, ModelException, TranslateException {
+    public static float getSentiment(String text) throws IOException, ModelException, TranslateException {
 
         Criteria<String, Classifications> criteria =
                 Criteria.builder()
@@ -376,18 +376,25 @@ public class MainMenu {
         double posPb = res.get("POSITIVE").getProbability();
 
         // subtract opposing polarity
-        double input = Math.max(negPb, posPb) - Math.min(negPb, posPb);
+        negPb += posPb;
+        posPb -= negPb;
+
+
+        double input = Math.max(negPb, posPb);
+
 
         // set output range depending on whether the sentiment is more negative or positive
-        int output_start = input == (negPb - posPb) ? 0 : 6;
-        int output_end = input == (negPb - posPb) ? 5 : 10;
+        int output_start = input == (negPb) ? 0 : 5;
+        int output_end = input == (negPb) ? 5 : 10;
 
         // code from https://stackoverflow.com/questions/5731863/mapping-a-numeric-range-onto-another
         // map to scale of 1-10
-        int slope = (output_end - output_start) / (input_end - input_start);
-        int output = (int) (output_start + slope * (input - input_start));
+        float slope = (float) (output_end - output_start) / (input_end - input_start);
+        float output = (float) (output_start + slope * (input - input_start));
 
-
+        if (input == (negPb)) {
+            output = 5 - output;
+        }
 
         return output;
     }
