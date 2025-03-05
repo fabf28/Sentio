@@ -428,7 +428,10 @@ public class MainMenu {
 
     }
 
-    public static void highestMoodImprovement(){}
+    public static void highestMoodImprovement(){
+
+
+    }
 
     public static void oldestLogEntry(){}
 

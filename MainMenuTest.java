@@ -12,7 +12,7 @@ public class MainMenuTest {
 @BeforeEach
     void setUp() throws Exception {
     //clear all pre-existing logs before "each" test to prevent data contamination
-
+    MainMenu.logs.clear();
     //Add random missing logs as samples
 
     HashMap<String, String> entry1 = new HashMap<>();
@@ -85,14 +85,16 @@ public class MainMenuTest {
 @Test
     void testMostPositiveDays(){
     List<HashMap<String,String>> result = MainMenu.mostPositiveDays();
-    int expected = 3;//since from the example logs, there are 3 sent values greater than6
+    int expected = 5;//since from the example logs, there are 3 sent values greater than6
     int actual = result.size();//actual values the function returns
     assertEquals(expected, actual);
 
     //assertEquals checks the first 'expected' entries after checking if the expected logs = actual size of return logs
-    assertEquals("10", result.get(0).get("sentimentScore"));//should list in descending order(highest sent score first)
-    assertEquals("9", result.get(1).get("sentimentScore"));
-    assertEquals("6", result.get(2).get("sentimentScore"));
+    assertEquals("10", result.get(0).get("sentimentScore"));
+    assertEquals("10", result.get(1).get("sentimentScore"));//should list in descending order(highest sent score first)
+    assertEquals("9", result.get(2).get("sentimentScore"));
+    assertEquals("7", result.get(3).get("sentimentScore"));
+    assertEquals("6", result.get(4).get("sentimentScore"));
 
 }
 
@@ -101,13 +103,14 @@ public class MainMenuTest {
     List<HashMap<String,String>> result = MainMenu.mostNegativeDays();
     int expected = 2;//there are 2 negative days in the example logs
     int actual = result.size();//actual values the function returns
-    assertEquals(expected, actual);//checks if the expected logs = actual size of return logs
+    assertEquals(expected, actual);
+        //checks if the expected logs = actual size of return logs
 
     assertEquals("1", result.get(0).get("sentimentScore"));//lowest score first(ascending order)
     assertEquals("3", result.get(1).get("sentimentScore"));
 }
 
-    @Test
+@Test
     void testGetSentimentPositive() throws ModelException, TranslateException, IOException {
 
     boolean expected = true;
@@ -124,7 +127,6 @@ public class MainMenuTest {
         double result = MainMenu.getSentiment(text);
         assertEquals(expected, result < 5);
     }
-
     @Test
     void testLongestPositiveStreak() {
 
