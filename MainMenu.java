@@ -98,6 +98,25 @@ public class MainMenu {
     }
 
     /**
+     * function to view a users emotional wellness, basically has multiple(8) functions within each(submenu) and a user can input numbers to select a specific
+     * emotion tracking.
+     */
+    public static float averageSentimentScore() {
+        int numOfScores = logs.size();
+        float totalScores = 0;
+
+        //iterate over sentiment scores
+        for (HashMap<String, String> logEntry : logs) {
+            totalScores += Float.parseFloat(logEntry.get("sentimentScore"));
+        }
+
+        //find average
+        float avgScore = totalScores / numOfScores;
+
+        return avgScore; //need to format
+    }
+
+    /**
      * function to save the logged feelings from logFeelings() to the log.json file
      */
     public static void saveLogsToFile() {
