@@ -16,40 +16,58 @@ public class MainMenuTest {
     //Add random missing logs as samples
 
     HashMap<String, String> entry1 = new HashMap<>();
-    entry1.put("log", "Had a great day!");
-    entry1.put("logDate", "2025-02-20");
-    entry1.put("logTime", "10:30:00");
-    entry1.put("sentimentScore", "9");
+    entry1.put("log", "Feeling okay.");
+    entry1.put("logDate", "2025-02-15");
+    entry1.put("logTime", "11:50:00");
+    entry1.put("sentimentScore", "6");
 
     HashMap<String, String> entry2 = new HashMap<>();
-    entry2.put("log", "Feeling sad today.");
-    entry2.put("logDate", "2025-02-19");
-    entry2.put("logTime", "14:15:00");
-    entry2.put("sentimentScore", "3");
+    entry2.put("log", "Worst day ever...");
+    entry2.put("logDate", "2025-02-16");
+    entry2.put("logTime", "20:10:00");
+    entry2.put("sentimentScore", "1");
 
     HashMap<String, String> entry3 = new HashMap<>();
-    entry3.put("log", "Super happy and excited!");
-    entry3.put("logDate", "2025-02-18");
-    entry3.put("logTime", "08:45:00");
-    entry3.put("sentimentScore", "10");
+    entry3.put("log", "Feeling neutral.");
+    entry3.put("logDate", "2025-02-17");
+    entry3.put("logTime", "09:20:00");
+    entry3.put("sentimentScore", "5");
+
 
     HashMap<String, String> entry4 = new HashMap<>();
-    entry4.put("log", "Feeling neutral.");
-    entry4.put("logDate", "2025-02-17");
-    entry4.put("logTime", "09:20:00");
-    entry4.put("sentimentScore", "5");
+    entry4.put("log", "Super happy and excited!");
+    entry4.put("logDate", "2025-02-18");
+    entry4.put("logTime", "08:45:00");
+    entry4.put("sentimentScore", "10");
 
     HashMap<String, String> entry5 = new HashMap<>();
-    entry5.put("log", "Worst day ever...");
-    entry5.put("logDate", "2025-02-16");
-    entry5.put("logTime", "20:10:00");
-    entry5.put("sentimentScore", "1");
+    entry5.put("log", "Feeling sad today.");
+    entry5.put("logDate", "2025-02-19");
+    entry5.put("logTime", "14:15:00");
+    entry5.put("sentimentScore", "3");
+
 
     HashMap<String, String> entry6 = new HashMap<>();
-    entry6.put("log", "Feeling okay.");
-    entry6.put("logDate", "2025-02-15");
-    entry6.put("logTime", "11:50:00");
-    entry6.put("sentimentScore", "6");
+    entry6.put("log", "Had a great day!");
+    entry6.put("logDate", "2025-02-20");
+    entry6.put("logTime", "10:30:00");
+    entry6.put("sentimentScore", "9");
+
+
+    HashMap<String, String> entry7 = new HashMap<>();
+    entry7.put("log", "Feeling good.");
+    entry7.put("logDate", "2025-02-21");
+    entry7.put("logTime", "11:50:00");
+    entry7.put("sentimentScore", "10");
+
+    HashMap<String, String> entry8 = new HashMap<>();
+    entry8.put("log", "Feeling good.");
+    entry8.put("logDate", "2025-02-22");
+    entry8.put("logTime", "11:50:00");
+    entry8.put("sentimentScore", "7");
+
+
+
 
     //adds examples of entries to main menu logs
     MainMenu.logs.add(entry1);
@@ -58,6 +76,9 @@ public class MainMenuTest {
     MainMenu.logs.add(entry4);
     MainMenu.logs.add(entry5);
     MainMenu.logs.add(entry6);
+    MainMenu.logs.add(entry7);
+    MainMenu.logs.add(entry8);
+
 
 }
 
@@ -102,6 +123,16 @@ public class MainMenuTest {
         String text = "Today I had a terrible day.";
         double result = MainMenu.getSentiment(text);
         assertEquals(expected, result < 5);
+    }
+
+    @Test
+    void testLongestPositiveStreak() {
+
+        int expected = 3;
+        HashMap<String,String> entry = MainMenu.longestPositiveStreak();
+
+        assertEquals(expected, Integer.parseInt(entry.get("streak")));
+
     }
 
 

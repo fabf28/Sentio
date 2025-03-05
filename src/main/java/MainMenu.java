@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.*;
 import java.io.*;
 
@@ -7,16 +8,8 @@ import ai.djl.modality.Classifications;
 import ai.djl.repository.zoo.Criteria;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-import ai.djl.MalformedModelException;
-import ai.djl.ModelException;
-import ai.djl.huggingface.translator.TextClassificationTranslatorFactory;
 import ai.djl.inference.Predictor;
-import ai.djl.modality.Classifications;
-import ai.djl.repository.zoo.Criteria;
-import ai.djl.repository.zoo.ModelNotFoundException;
 import ai.djl.repository.zoo.ZooModel;
-import ai.djl.training.util.ProgressBar;
-import ai.djl.translate.TranslateException;
 
 import java.io.IOException;
 import org.json.JSONArray;
@@ -25,10 +18,6 @@ import java.io.FileWriter;
 import java.io.FileReader;
 import java.io.File;
 import java.io.BufferedReader;
-import java.io.IOException;
-
-
-
 
 
 public class MainMenu {
@@ -162,7 +151,8 @@ public class MainMenu {
             }else if(choice == 6) {
                 highestMoodImprovement();
             }else if(choice == 7) {
-                longestPositiveStreak();
+                HashMap<String, String> streakData = longestPositiveStreak();
+                System.out.println("\nYour longest streak was: " + streakData.get("streak")+ "\n" + "Between: " + streakData.get("streakStart") +" to "+ streakData.get("streakEnd"));
             }else if(choice == 8) {
                 oldestLogEntry();
             }else if(choice == 9) {
@@ -346,7 +336,97 @@ public class MainMenu {
 
     public static void totalPositiveEntries(){}
 
-    public static void longestPositiveStreak(){}
+    public static HashMap<String, String> longestPositiveStreak(){
+        // occurs when the consecutive days show mood above 5
+
+        int streak = 1;
+        
+        ArrayList<HashMap<String, String>> streaks = new ArrayList<>();
+
+        LocalDate prevDate = LocalDate.parse(logs.get(0).get("logDate"));
+
+        LocalDate streakStart = prevDate; // Start with the first date
+        LocalDate streakEnd = prevDate; // Will update this if streak continues
+
+        for (int i = 1; i < logs.size() - 1; i++) {
+            if (logs.get(i) == null || logs.get(i).get("logDate") == null) {
+                continue; // skip this entry if it's null
+            }
+            String compareDate = logs.get(i).get("logDate");
+            LocalDate date = LocalDate.parse(compareDate);
+
+            // check if days are 1 day apart
+            int diff = date.getDayOfMonth() - prevDate.getDayOfMonth();
+            
+            // if the log's sentiment score is above 5, and was logged on the same month and year then increment the streak
+            if (Integer.parseInt(logs.get(i).get("sentimentScore")) > 5 && date.getMonth() == prevDate.getMonth() && date.getYear() == prevDate.getYear()) {
+                if (diff == 1) {
+                    streak++;
+                    streakEnd = date; // Update streak end date
+
+                } else if (diff > 1) { // if the difference between the days was greater than 1 restart the streak
+                    HashMap<String,String> entry = new HashMap<>(); // keep track of previous streaks and compare them with new ones
+                    entry.put("streak", String.valueOf(streak));
+                    entry.put("streakStart", streakStart.toString());
+                    entry.put("streakEnd", streakEnd.toString());
+                    streaks.add(entry);
+                    streak = 1; // start the streak at 1, not 0 as the mood is positive on this day
+                    streakStart = date; // Reset streak start
+                    streakEnd = date;
+                }
+            }
+            // Handle month change ( Jan 31 -> Feb 1) -> check if the months are 1 month apart
+            else if ((Integer.parseInt(logs.get(i).get("sentimentScore")) > 5) && (date.getYear() == prevDate.getYear() && date.getMonthValue() - prevDate.getMonthValue() == 1) ||
+                    (date.getYear() - prevDate.getYear() == 1 && prevDate.getMonthValue() == 12 && date.getMonthValue() == 1)) { //check if we change a years here
+
+                // if they are then the previous date should be the last day of the month, and the current one should be the first
+                if (prevDate.getDayOfMonth() == prevDate.lengthOfMonth() && date.getDayOfMonth() == 1) {
+                    streak++;
+                    streakEnd = date;
+                } else {
+                    HashMap<String,String> entry = new HashMap<>();
+                    entry.put("streak", String.valueOf(streak));
+                    entry.put("streakStart", streakStart.toString());
+                    entry.put("streakEnd", streakEnd.toString());
+                    streaks.add(entry);
+                    streak = 1;
+                    streakStart = date;
+                    streakEnd = date;
+                }
+            } else {
+                HashMap<String,String> entry = new HashMap<>();
+                entry.put("streak", String.valueOf(streak));
+                entry.put("streakStart", streakStart.toString());
+                entry.put("streakEnd", streakEnd.toString());
+                streaks.add(entry);
+                streak = 1;
+                streakStart = date;
+                streakEnd = date;
+            }
+
+            // set the current date as the prev as we move on
+            prevDate = date;
+        }
+
+        // add final entry
+        HashMap<String,String> entry = new HashMap<>();
+        entry.put("streak", String.valueOf(streak));
+        entry.put("streakStart", streakStart.toString());
+        entry.put("streakEnd", streakEnd.toString());
+        streaks.add(entry);
+
+        // find the highest streak
+        HashMap<String,String> maxStreak = entry;
+
+        for (HashMap<String,String> log : streaks) {
+            if (Integer.parseInt(log.get("streak")) > Integer.parseInt(maxStreak.get("streak"))) {
+                maxStreak = log; // Update if a log with a higher streak is found
+            }
+        }
+
+        return maxStreak;
+
+    }
 
     public static void highestMoodImprovement(){}
 
