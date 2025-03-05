@@ -147,9 +147,14 @@ public class MainMenu {
             }else if(choice == 4) {
                 totalNegativeEntries();
             }else if(choice == 5) {
-                averageSentimentScore();
+                double avg = averageSentimentScore();
+
+                String mood = avg > 5 ? "Positive" : "Negative";
+
+                System.out.println("\nYour average mood has been: " + mood);
             }else if(choice == 6) {
-                highestMoodImprovement();
+                int improvement = highestMoodImprovement();
+                System.out.println("\nYour greatest mood improvement jumped up by " + improvement + "\n" + "p.s we're proud of you ");
             }else if(choice == 7) {
                 HashMap<String, String> streakData = longestPositiveStreak();
                 System.out.println("\nYour longest streak was: " + streakData.get("streak")+ "\n" + "Between: " + streakData.get("streakStart") +" to "+ streakData.get("streakEnd"));
@@ -165,17 +170,17 @@ public class MainMenu {
      * function to view a users emotional wellness, basically has multiple(8) functions within each(submenu) and a user can input numbers to select a specific
      * emotion tracking.
      */
-    public static float averageSentimentScore() {
+    public static double averageSentimentScore() {
         int numOfScores = logs.size();
-        float totalScores = 0;
+        double totalScores = 0;
 
         //iterate over sentiment scores
         for (HashMap<String, String> logEntry : logs) {
-            totalScores += Float.parseFloat(logEntry.get("sentimentScore"));
+            totalScores += Double.parseDouble(logEntry.get("sentimentScore"));
         }
 
         //find average
-        float avgScore = totalScores;
+        double avgScore = totalScores;
         avgScore /= numOfScores;
 
         return avgScore; //need to format
@@ -291,7 +296,7 @@ public class MainMenu {
         for (HashMap<String, String> logEntry : logs) { // for every entry in logs
             String scoreString = logEntry.get("sentimentScore"); // gets the sentiment score from the key
             if (scoreString != null && !scoreString.isEmpty()) { // if that key does exist
-                int score = Integer.parseInt(scoreString); // parses the key(score) from string to int
+                double score = Double.parseDouble(scoreString); // parses the key(score) from string to int
                 if (score >= 6) { // if score is greater than or equal to 6
                     sortedLogs.add(logEntry); // add to sortedLogs
                 }
@@ -303,7 +308,7 @@ public class MainMenu {
         // uses comparator inbuilt function
         // uses lambda expression as log1 and log2 are elements of sortedLogs and compares them
         // the order of log2 before log1 ensures that it is in descending (log1 before log2 = ascending)
-        sortedLogs.sort((log1, log2) -> Integer.compare(Integer.parseInt(log2.get("sentimentScore")), Integer.parseInt(log1.get("sentimentScore"))));
+        sortedLogs.sort((log1, log2) -> Double.compare(Double.parseDouble(log2.get("sentimentScore")), Double.parseDouble(log1.get("sentimentScore"))));
         //returns sublist(a portion of the sortedLogs list(only the top 5)
         return sortedLogs.subList(0, Math.min(5, sortedLogs.size())); // return top 5 entries
     }
@@ -317,7 +322,7 @@ public class MainMenu {
         for (HashMap<String, String> logEntry : logs) { // for every entry in logs
             String scoreString = logEntry.get("sentimentScore"); // gets the sentiment score from the key
             if (scoreString != null && !scoreString.isEmpty()) { // if that key does exist
-                int score = Integer.parseInt(scoreString); // parses the key(score) from string to an int
+                double score = Double.parseDouble(scoreString); // parses the key(score) from string to an int
                 if (score <= 4) { // if the score is less than or equal to 4
                     sortedNegLogs.add(logEntry); // adds to negativeLogs
                 }
@@ -326,7 +331,7 @@ public class MainMenu {
             }
         }
         // sorts new list of negative log entries in ascending order (starting with least happy day)
-        sortedNegLogs.sort(Comparator.comparingInt(log -> Integer.parseInt(log.get("sentimentScore"))));
+        sortedNegLogs.sort(Comparator.comparingInt(log -> (int) Double.parseDouble(log.get("sentimentScore"))));
         //returns sublist(a portion of the sortedNegLogs list(only the top 5)
         return sortedNegLogs.subList(0, Math.min(5, sortedNegLogs.size())); // return top 5 entries
     }
@@ -359,7 +364,7 @@ public class MainMenu {
             int diff = date.getDayOfMonth() - prevDate.getDayOfMonth();
             
             // if the log's sentiment score is above 5, and was logged on the same month and year then increment the streak
-            if (Integer.parseInt(logs.get(i).get("sentimentScore")) > 5 && date.getMonth() == prevDate.getMonth() && date.getYear() == prevDate.getYear()) {
+            if (Double.parseDouble(logs.get(i).get("sentimentScore")) > 5 && date.getMonth() == prevDate.getMonth() && date.getYear() == prevDate.getYear()) {
                 if (diff == 1) {
                     streak++;
                     streakEnd = date; // Update streak end date
@@ -376,7 +381,7 @@ public class MainMenu {
                 }
             }
             // Handle month change ( Jan 31 -> Feb 1) -> check if the months are 1 month apart
-            else if ((Integer.parseInt(logs.get(i).get("sentimentScore")) > 5) && (date.getYear() == prevDate.getYear() && date.getMonthValue() - prevDate.getMonthValue() == 1) ||
+            else if ((Double.parseDouble(logs.get(i).get("sentimentScore")) > 5) && (date.getYear() == prevDate.getYear() && date.getMonthValue() - prevDate.getMonthValue() == 1) ||
                     (date.getYear() - prevDate.getYear() == 1 && prevDate.getMonthValue() == 12 && date.getMonthValue() == 1)) { //check if we change a years here
 
                 // if they are then the previous date should be the last day of the month, and the current one should be the first
@@ -419,7 +424,7 @@ public class MainMenu {
         HashMap<String,String> maxStreak = entry;
 
         for (HashMap<String,String> log : streaks) {
-            if (Integer.parseInt(log.get("streak")) > Integer.parseInt(maxStreak.get("streak"))) {
+            if (Double.parseDouble(log.get("streak")) > Double.parseDouble(maxStreak.get("streak"))) {
                 maxStreak = log; // Update if a log with a higher streak is found
             }
         }
@@ -428,7 +433,33 @@ public class MainMenu {
 
     }
 
-    public static void highestMoodImprovement(){
+    public static int highestMoodImprovement(){
+        // should return the start and end days which the user had the largest improvement
+
+        int start = 0;
+        int end = 1;
+        int biggestImprovement = 0;
+
+        // applied leetcode in the real world - two pointer approach
+        while (end < logs.size()) {
+            double prevScore = Double.parseDouble(logs.get(start).get("sentimentScore"));
+            double currScore = Double.parseDouble(logs.get(end).get("sentimentScore"));
+
+            // check if the previous sentiment score (leftmost) is less than rhe right most
+            if (prevScore < currScore) {
+
+                double improvement = currScore - prevScore;
+                // keep track of the largest improvement between leftmost and rightmost
+                biggestImprovement = (int) Math.max(biggestImprovement, improvement);
+            } else {
+                // if its not then turn the leftmost into rightmost
+                start = end;
+            }
+
+            end++;
+        }
+
+        return biggestImprovement;
 
 
     }

@@ -1,4 +1,6 @@
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.lang.management.ManagementFactory;
 import java.util.*;
 import java.io.*;
 
@@ -134,6 +136,15 @@ public class MainMenuTest {
         HashMap<String,String> entry = MainMenu.longestPositiveStreak();
 
         assertEquals(expected, Integer.parseInt(entry.get("streak")));
+
+    }
+
+    @Test void testHigestImprovement() {
+
+        int expected= 9;
+        int result = MainMenu.highestMoodImprovement();
+
+        assertEquals(expected, result);
 
     }
 
