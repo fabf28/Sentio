@@ -1,6 +1,4 @@
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.lang.management.ManagementFactory;
 import java.util.*;
 import java.io.*;
 
@@ -15,6 +13,8 @@ public class MainMenuTest {
     void setUp() throws Exception {
     //clear all pre-existing logs before "each" test to prevent data contamination
     MainMenu.logs.clear();
+    MainMenu.clearLogs();
+
     //Add random missing logs as samples
 
     HashMap<String, String> entry1 = new HashMap<>();
@@ -157,6 +157,21 @@ public class MainMenuTest {
 
         assertEquals(expected, Mood);
 
+    }
+
+
+    @Test
+    void testTotalNegativeEntries(){
+        int expected = 4;
+        int actual = MainMenu.totalNegativeEntries();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void testTotalPositiveEntries(){
+        int expected = 2;
+        int actual = MainMenu.totalPositiveEntries();
+        assertEquals(expected, actual);
     }
 
 }
