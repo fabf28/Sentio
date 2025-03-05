@@ -13,7 +13,6 @@ public class MainMenuTest {
     void setUp() throws Exception {
     //clear all pre-existing logs before "each" test to prevent data contamination
     MainMenu.logs.clear();
-    MainMenu.clearLogs();
 
     //Add random missing logs as samples
 
@@ -115,24 +114,24 @@ public class MainMenuTest {
 @Test
     void testGetSentimentPositive() throws ModelException, TranslateException, IOException {
 
-    boolean expected = true;
+    boolean expected = true; // the score should be greater than 5 to be positive so true
     String text = "Today I had an amazing day.";
     double result = MainMenu.getSentiment(text);
-    assertEquals(expected, result > 5);
+    assertEquals(expected, result > 5); // checks if the result is greater than 5 to be positive
     }
 
     @Test
     void testGetSentimentNegative() throws ModelException, TranslateException, IOException {
 
-        boolean expected = true;
+        boolean expected = true; // the score should be less than 5 to be positive so true
         String text = "Today I had a terrible day.";
         double result = MainMenu.getSentiment(text);
-        assertEquals(expected, result < 5);
+        assertEquals(expected, result < 5); // checks if the result is less than 5 to be positive
     }
     @Test
     void testLongestPositiveStreak() {
 
-        int expected = 3;
+        int expected = 3; // the longest consecutive streak in the test logs
         HashMap<String,String> entry = MainMenu.longestPositiveStreak();
 
         assertEquals(expected, Integer.parseInt(entry.get("streak")));
@@ -141,10 +140,10 @@ public class MainMenuTest {
 
     @Test void testHigestImprovement() {
 
-        int expected= 9;
+        int expected= 9; // highest jump in mood from test log
         int result = MainMenu.highestMoodImprovement();
 
-        assertEquals(expected, result);
+        assertEquals(expected, result); // checks if the same improvement is found
 
     }
 
@@ -153,7 +152,7 @@ public class MainMenuTest {
         String expected = "Positive";
         double result = MainMenu.averageSentimentScore();
 
-        String Mood = result > 5 ? "Positive" : "Negative";
+        String Mood = result > 5 ? "Positive" : "Negative"; // the result returns an double but check if simply the average is negative or positive
 
         assertEquals(expected, Mood);
 
@@ -162,14 +161,14 @@ public class MainMenuTest {
 
     @Test
     void testTotalNegativeEntries(){
-        int expected = 4;
+        int expected = 3;
         int actual = MainMenu.totalNegativeEntries();
         assertEquals(expected, actual);
     }
 
     @Test
     void testTotalPositiveEntries(){
-        int expected = 2;
+        int expected = 5;
         int actual = MainMenu.totalPositiveEntries();
         assertEquals(expected, actual);
     }

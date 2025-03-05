@@ -143,9 +143,11 @@ public class MainMenu {
                             " | Feelings for that day: " + logEntry.get("log"));
                 }
             }else if(choice == 3) {
-                totalPositiveEntries();
+                int count = totalPositiveEntries();
+                System.out.println("You've had " + count + " positive entries in your log book.");
             }else if(choice == 4) {
-                totalNegativeEntries();
+                int count = totalNegativeEntries();
+                System.out.println("You've had " + count + " negative entries in your log book.");
             }else if(choice == 5) {
                 double avg = averageSentimentScore();
 
@@ -336,10 +338,35 @@ public class MainMenu {
         return sortedNegLogs.subList(0, Math.min(5, sortedNegLogs.size())); // return top 5 entries
     }
 
+    /**
+     * function that finds total negative entries
+     * @return an object with the streak, the start of the streak and the end of the streak
+     */
+    public static int totalNegativeEntries(){
+        int negativeCount = 0;
+        for (HashMap<String, String> logEntry : logs) {
+            double sentScore = Double.parseDouble(logEntry.get("sentimentScore"));
+            if (sentScore <= 5){
+                negativeCount++;
+            }
+        }
+        return negativeCount;
+    }
 
-    public static void totalNegativeEntries(){}
-
-    public static void totalPositiveEntries(){}
+    /**
+     * function that finds total positive
+     * @return an object with the streak, the start of the streak and the end of the streak
+     */
+    public static int totalPositiveEntries(){
+        int positiveCount = 0;
+        for (HashMap<String, String> logEntry : logs) {
+            double sentScore = Double.parseDouble(logEntry.get("sentimentScore"));
+            if (sentScore > 5){
+                positiveCount++;
+            }
+        }
+        return positiveCount;
+    }
 
     /**
      * function that finds the longest positive mood streak (between consecutive days)
