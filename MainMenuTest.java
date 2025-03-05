@@ -17,7 +17,7 @@ public class MainMenuTest {
     entry1.put("log", "Had a great day!");
     entry1.put("logDate", "2025-02-20");
     entry1.put("logTime", "10:30:00");
-    entry1.put("sentimentScore", "4");
+    entry1.put("sentimentScore", "9");
 
     HashMap<String, String> entry2 = new HashMap<>();
     entry2.put("log", "Feeling sad today.");
@@ -50,12 +50,12 @@ public class MainMenuTest {
     entry6.put("sentimentScore", "6");
 
     //adds examples of entries to main menu logs
-    MainMenu.logs.add(entry1);
-    MainMenu.logs.add(entry2);
-    MainMenu.logs.add(entry3);
-    MainMenu.logs.add(entry4);
-    MainMenu.logs.add(entry5);
     MainMenu.logs.add(entry6);
+    MainMenu.logs.add(entry5);
+    MainMenu.logs.add(entry4);
+    MainMenu.logs.add(entry3);
+    MainMenu.logs.add(entry2);
+    MainMenu.logs.add(entry1);
 
 }
 
@@ -86,15 +86,22 @@ public class MainMenuTest {
 
     @Test
     void testTotalNegativeEntries(){
-        int expected = 4;
+        int expected = 3;
         int actual = MainMenu.totalNegativeEntries();
         assertEquals(expected, actual);
     }
 
     @Test
     void testTotalPositiveEntries(){
-        int expected = 2;
+        int expected = 3;
         int actual = MainMenu.totalPositiveEntries();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void testOldestEntry(){
+        String expected = "2025-02-15" + "11:50:00";
+        String actual = MainMenu.oldestLogEntry();
         assertEquals(expected, actual);
     }
 

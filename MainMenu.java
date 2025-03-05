@@ -1,3 +1,5 @@
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
 
@@ -22,7 +24,6 @@ public class MainMenu {
     public static void main(String[] args) {
 
         loadLogsFromFile(); // loads the logs from previously saved file on startup
-
         while(true) {//continuous loop
             System.out.println("\n--- Emotional Wellness Tracker ---");//menu line output
             System.out.println("1. Log Feelings");
@@ -364,8 +365,19 @@ public class MainMenu {
 
     public static void highestMoodImprovement(){}
 
-    public static void oldestLogEntry(){
-
+    public static String oldestLogEntry() {
+        System.out.println();
+        System.out.println("Oldest Log Entry:");
+        if (logs.isEmpty()) {
+            System.out.println("No logs found.");
+            return "None";
+        } else {
+            HashMap<String, String> logEntry = logs.get(0);
+            System.out.println("Date: " + logEntry.get("logDate") + " |Mood: " + logEntry.get("sentimentScore"));//gets the date of the log entry and the sentimentScore the user input
+            System.out.println("Log of Feelings: " + logEntry.get("log"));//prints out the feeling input the user put at first
+            System.out.println("------------End of Log for the Date: " + logEntry.get("logDate") + " at the time of: " + logEntry.get("logTime") + "------------");
+            return logEntry.get("logDate") + logEntry.get("logTime");
+        }
     }
 }
 
