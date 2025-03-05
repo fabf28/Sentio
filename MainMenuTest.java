@@ -1,6 +1,9 @@
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 import java.io.*;
+
+import ai.djl.ModelException;
+import ai.djl.translate.TranslateException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -82,4 +85,25 @@ public class MainMenuTest {
     assertEquals("1", result.get(0).get("sentimentScore"));//lowest score first(ascending order)
     assertEquals("3", result.get(1).get("sentimentScore"));
 }
+
+    @Test
+    void testGetSentimentPositive() throws ModelException, TranslateException, IOException {
+
+    boolean expected = true;
+    String text = "Today I had an amazing day.";
+    double result = MainMenu.getSentiment(text);
+    assertEquals(expected, result > 5);
+    }
+
+    @Test
+    void testGetSentimentNegative() throws ModelException, TranslateException, IOException {
+
+        boolean expected = true;
+        String text = "Today I had a terrible day.";
+        double result = MainMenu.getSentiment(text);
+        assertEquals(expected, result < 5);
+    }
+
+
 }
+

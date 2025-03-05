@@ -77,7 +77,7 @@ public class MainMenu {
         System.out.print("Enter your Feelings: ");//menu line output
         String feelings = sc.nextLine();  //scanner stores the string of text user inputs on how they're feeling
 
-        float sentimentScore = getSentiment(feelings);
+        double sentimentScore = getSentiment(feelings);
 
 //        while(true) {
 //            System.out.println("Rate your mood today (1-10, where 10 is the happiest level)");//menu line output
@@ -352,7 +352,7 @@ public class MainMenu {
 
     public static void oldestLogEntry(){}
 
-    public static float getSentiment(String text) throws IOException, ModelException, TranslateException {
+    public static double getSentiment(String text) throws IOException, ModelException, TranslateException {
 
         Criteria<String, Classifications> criteria =
                 Criteria.builder()
@@ -368,35 +368,33 @@ public class MainMenu {
 
         Classifications res = predictor.predict(text);
 
-        int input_start = 0;
-        int input_end = 1;
+        double input_start = 0;
+        double input_end = 1;
 
         // get the probability from classification object
         double negPb = res.get("NEGATIVE").getProbability();
         double posPb = res.get("POSITIVE").getProbability();
 
-        // subtract opposing polarity
-        negPb += posPb;
-        posPb -= negPb;
-
-
-        double input = Math.max(negPb, posPb);
-
+        double input = Math.max(negPb, posPb) - Math.min(negPb, posPb);
 
         // set output range depending on whether the sentiment is more negative or positive
-        int output_start = input == (negPb) ? 0 : 5;
-        int output_end = input == (negPb) ? 5 : 10;
+        double output_start = input == (negPb - posPb) ? 0 : 5;
+        double output_end = input == (negPb - posPb) ? 5 : 10;
 
-        // code from https://stackoverflow.com/questions/5731863/mapping-a-numeric-range-onto-another
+        // code from https://rosettacode.org/wiki/Map_range#Java
         // map to scale of 1-10
-        float slope = (float) (output_end - output_start) / (input_end - input_start);
-        float output = (float) (output_start + slope * (input - input_start));
 
-        if (input == (negPb)) {
+        double output = output_start + ((input - input_start)*(output_end - output_start))/(input_end - input_start);
+
+
+        // if negative, closer to 0 is more negative
+        if (input == (negPb-posPb)) {
             output = 5 - output;
         }
 
         return output;
     }
+
+
 
 }
