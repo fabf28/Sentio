@@ -10,6 +10,7 @@ public class MainMenuTest {
     void setUp() throws Exception {
     //clear all pre-existing logs before "each" test to prevent data contamination
 
+
     //Add random missing logs as samples
 
     HashMap<String, String> entry1 = new HashMap<>();
