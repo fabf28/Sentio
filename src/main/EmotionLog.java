@@ -23,31 +23,33 @@ import ai.djl.translate.TranslateException;
 public class EmotionLog {
     private LocalDate date;
     private LocalTime time;
-    private double sentimentScore;
     private String entry;
     private static final String FILE_NAME = "logs.json";
     private static final List<HashMap<String,String>> logs = new ArrayList<>();
     private static final Scanner sc = new Scanner(System.in);
 
 
-    public EmotionLog(LocalDate date, LocalTime time, double sentimentScore, String entry) {
+    public EmotionLog(LocalDate date, LocalTime time, String entry) {
         this.date = date;
         this.time = time;
-        this.sentimentScore = sentimentScore;
         this.entry = entry;
     }
     //getters for values
     public LocalDate getDate() {
+        date = LocalDate.now();
         return date;
     }
 
     public LocalTime getTime() {
+        time = LocalTime.now();
         return time;
     }
 
-    public double getSentimentScore() {
-        return sentimentScore;
+    public String getEntry() {
+        entry = sc.nextLine();
+        return entry;
     }
+
     public void logFeelings(HashMap<String, String> log) throws ModelException, TranslateException, IOException {
         System.out.println("\n ---- Log your Feelings :) ---");//menu line output
         System.out.print("Enter your Feelings: ");//menu line output
@@ -57,8 +59,8 @@ public class EmotionLog {
 
         HashMap<String, String> logEntry = new HashMap<>();//Hashmap initialization
         logEntry.put("log", feelings);
-        logEntry.put("logDate", java.time.LocalDate.now().toString());//stores the date of the log entry
-        logEntry.put("logTime", java.time.LocalTime.now().toString());//stores local time of feeling log
+        logEntry.put("logDate", date.toString());//stores the date of the log entry
+        logEntry.put("logTime", time.toString());//stores local time of feeling log
         logEntry.put("sentimentScore",String.valueOf(sentimentScore));//stores the int to string value in the logEntry hashmap
         logs.add(logEntry);
         System.out.println("Log Feelings successfully added.");
