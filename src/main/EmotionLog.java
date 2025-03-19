@@ -26,7 +26,7 @@ public class EmotionLog {
     private static String entry;
     private static final String FILE_NAME = "logs.json";
     public static final ArrayList<HashMap<String,String>> logs = new ArrayList<>();
-    private static final Scanner sc = new Scanner(System.in);
+    public static final Scanner sc = new Scanner(System.in);
 
 
     public EmotionLog(LocalDate date, LocalTime time, String entry) {
