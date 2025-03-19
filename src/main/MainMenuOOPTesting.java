@@ -14,8 +14,8 @@ import org.json.JSONObject;
 import java.io.*;
 import java.time.LocalDate;
 import java.util.*;
-
-import static src.main.EmotionLog.logs;
+import static src.main.EmotionTracker.*;
+import static src.main.EmotionLog.*;
 
 
 
@@ -44,7 +44,7 @@ public class MainMenuOOPTesting {
                 EmotionLog.viewLogs();
             }
             else if(choice == 3) {
-                EmotionTr();
+                EmotionTracker.viewEmotionalWellness();
             }
             else if(choice == 4) {
                 EmotionLog.clearLogs();
@@ -126,25 +126,7 @@ public class MainMenuOOPTesting {
         }
     }
 
-    /**
-     * function to view a users emotional wellness, basically has multiple(8) functions within each(submenu) and a user can input numbers to select a specific
-     * emotion tracking.
-     */
-    public static double averageSentimentScore() {
-        int numOfScores = logs.size();
-        double totalScores = 0;
 
-        //iterate over sentiment scores
-        for (HashMap<String, String> logEntry : logs) {
-            totalScores += Double.parseDouble(logEntry.get("sentimentScore"));
-        }
-
-        //find average
-        double avgScore = totalScores;
-        avgScore /= numOfScores;
-
-        return avgScore; //need to format
-    }
 
 
 
@@ -178,184 +160,6 @@ public class MainMenuOOPTesting {
 
 
 
-    /**
-     * function that finds total negative entries
-     * @return an object with the streak, the start of the streak and the end of the streak
-     */
-    public static int totalNegativeEntries(){
-        int negativeCount = 0;
-        for (HashMap<String, String> logEntry : logs) {
-            double sentScore = Double.parseDouble(logEntry.get("sentimentScore"));
-            if (sentScore <= 5){
-                negativeCount++;
-            }
-        }
-        return negativeCount;
-    }
-
-    /**
-     * function that finds total positive
-     * @return an object with the streak, the start of the streak and the end of the streak
-     */
-    public static int totalPositiveEntries(){
-        int positiveCount = 0;
-        for (HashMap<String, String> logEntry : logs) {
-            double sentScore = Double.parseDouble(logEntry.get("sentimentScore"));
-            if (sentScore > 5){
-                positiveCount++;
-            }
-        }
-        return positiveCount;
-    }
-
-    /**
-     * function that finds the longest positive mood streak (between consecutive days)
-     * @return an object with the streak, the start of the streak and the end of the streak
-     */
-    public static HashMap<String, String> longestPositiveStreak(){
-        // occurs when the consecutive days show mood above 5
-
-        int streak = 1;
-        
-        ArrayList<HashMap<String, String>> streaks = new ArrayList<>();
-
-        LocalDate prevDate = LocalDate.parse(logs.get(0).get("logDate"));
-
-        LocalDate streakStart = prevDate; // Start with the first date
-        LocalDate streakEnd = prevDate; // Will update this if streak continues
-
-        for (int i = 1; i < logs.size() - 1; i++) {
-            if (logs.get(i) == null || logs.get(i).get("logDate") == null) {
-                continue; // skip this entry if it's null
-            }
-            String compareDate = logs.get(i).get("logDate");
-            LocalDate date = LocalDate.parse(compareDate);
-
-            // check if days are 1 day apart
-            int diff = date.getDayOfMonth() - prevDate.getDayOfMonth();
-            
-            // if the log's sentiment score is above 5, and was logged on the same month and year then increment the streak
-            if (Double.parseDouble(logs.get(i).get("sentimentScore")) > 5 && date.getMonth() == prevDate.getMonth() && date.getYear() == prevDate.getYear()) {
-                if (diff == 1) {
-                    streak++;
-                    streakEnd = date; // Update streak end date
-
-                } else if (diff > 1) { // if the difference between the days was greater than 1 restart the streak
-                    HashMap<String,String> entry = new HashMap<>(); // keep track of previous streaks and compare them with new ones
-                    entry.put("streak", String.valueOf(streak));
-                    entry.put("streakStart", streakStart.toString());
-                    entry.put("streakEnd", streakEnd.toString());
-                    streaks.add(entry);
-                    streak = 1; // start the streak at 1, not 0 as the mood is positive on this day
-                    streakStart = date; // Reset streak start
-                    streakEnd = date;
-                }
-            }
-            // Handle month change ( Jan 31 -> Feb 1) -> check if the months are 1 month apart
-            else if ((Double.parseDouble(logs.get(i).get("sentimentScore")) > 5) && (date.getYear() == prevDate.getYear() && date.getMonthValue() - prevDate.getMonthValue() == 1) ||
-                    (date.getYear() - prevDate.getYear() == 1 && prevDate.getMonthValue() == 12 && date.getMonthValue() == 1)) { //check if we change a years here
-
-                // if they are then the previous date should be the last day of the month, and the current one should be the first
-                if (prevDate.getDayOfMonth() == prevDate.lengthOfMonth() && date.getDayOfMonth() == 1) {
-                    streak++;
-                    streakEnd = date;
-                } else {
-                    HashMap<String,String> entry = new HashMap<>();
-                    entry.put("streak", String.valueOf(streak));
-                    entry.put("streakStart", streakStart.toString());
-                    entry.put("streakEnd", streakEnd.toString());
-                    streaks.add(entry);
-                    streak = 1;
-                    streakStart = date;
-                    streakEnd = date;
-                }
-            } else {
-                HashMap<String,String> entry = new HashMap<>();
-                entry.put("streak", String.valueOf(streak));
-                entry.put("streakStart", streakStart.toString());
-                entry.put("streakEnd", streakEnd.toString());
-                streaks.add(entry);
-                streak = 1;
-                streakStart = date;
-                streakEnd = date;
-            }
-
-            // set the current date as the prev as we move on
-            prevDate = date;
-        }
-
-        // add final entry
-        HashMap<String,String> entry = new HashMap<>();
-        entry.put("streak", String.valueOf(streak));
-        entry.put("streakStart", streakStart.toString());
-        entry.put("streakEnd", streakEnd.toString());
-        streaks.add(entry);
-
-        // find the highest streak
-        HashMap<String,String> maxStreak = entry;
-
-        for (HashMap<String,String> log : streaks) {
-            if (Double.parseDouble(log.get("streak")) > Double.parseDouble(maxStreak.get("streak"))) {
-                maxStreak = log; // Update if a log with a higher streak is found
-            }
-        }
-
-        return maxStreak;
-
-    }
-
-    /**
-     * function that finds the highest mood improvement (from negative to positive) using two pointer technique
-     * @return an integer with the highest improvement
-     */
-    public static int highestMoodImprovement(){
-        // should return the start and end days which the user had the largest improvement
-
-        int start = 0;
-        int end = 1;
-        int biggestImprovement = 0;
-
-        // applied leetcode in the real world - two pointer approach
-        while (end < logs.size()) {
-            double prevScore = Double.parseDouble(logs.get(start).get("sentimentScore"));
-            double currScore = Double.parseDouble(logs.get(end).get("sentimentScore"));
-
-            // check if the previous sentiment score (leftmost) is less than rhe right most
-            if (prevScore < currScore) {
-
-                double improvement = currScore - prevScore;
-                // keep track of the largest improvement between leftmost and rightmost
-                biggestImprovement = (int) Math.max(biggestImprovement, improvement);
-            } else {
-                // if its not then turn the leftmost into rightmost
-                start = end;
-            }
-
-            end++;
-        }
-
-        return biggestImprovement;
-
-
-    }
-
-    /**
-     * function that returns the first entry a user logges
-     */
-    public static String oldestLogEntry() {
-        System.out.println();
-        System.out.println("Oldest Log Entry:");
-        if (logs.isEmpty()) {
-            System.out.println("No logs found.");
-            return "None";
-        } else {
-            HashMap<String, String> logEntry = logs.get(0);
-            System.out.println("Date: " + logEntry.get("logDate") + " |Mood: " + logEntry.get("sentimentScore"));//gets the date of the log entry and the sentimentScore the user input
-            System.out.println("Log of Feelings: " + logEntry.get("log"));//prints out the feeling input the user put at first
-            System.out.println("------------End of Log for the Date: " + logEntry.get("logDate") + " at the time of: " + logEntry.get("logTime") + "------------");
-            return logEntry.get("logDate") + logEntry.get("logTime");
-        }
-    }
 
     /**
      * function that predicts sentiment scoring using distiliBERT model from DJL ModelZoo, and then maps the positive and negative probabilities to desire mood scale range
