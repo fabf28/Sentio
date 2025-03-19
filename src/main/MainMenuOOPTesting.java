@@ -15,10 +15,12 @@ import java.io.*;
 import java.time.LocalDate;
 import java.util.*;
 
+import static src.main.EmotionLog.logs;
+
 
 public class MainMenuOOPTesting {
     static final Scanner sc = new Scanner(System.in);// sets scanner for user input for the menu
-    static ArrayList<HashMap<String, String>> logs = new ArrayList<>();//used to store the log entries
+    //static ArrayList<HashMap<String, String>> logs = new ArrayList<>();//used to store the log entries
     static final String FILE_NAME = "log.json"; //Log file name
 
     public static void main(String[] args) throws ModelException, TranslateException, IOException {
@@ -35,16 +37,16 @@ public class MainMenuOOPTesting {
             int choice = getUserInput();
 
             if(choice == 1) {
-                logFeelings();
+                EmotionLog.logFeelings();
             }
             else if(choice == 2) {
-                viewLogs();
+                EmotionLog.viewLogs();
             }
             else if(choice == 3) {
                 viewEmotionalWellness();
             }
             else if(choice == 4) {
-                clearLogs();
+                EmotionLog.clearLogs();
             }
             else if(choice == 5) {
                 EmotionLog.saveLogsToFile();//saves logs to json file
@@ -59,7 +61,7 @@ public class MainMenuOOPTesting {
 
     /**
      *  function to Log Feelings from user
-     */
+     *
     public static void logFeelings() throws ModelException, TranslateException, IOException {
         System.out.println("\n ---- Log your Feelings :) ---");//menu line output
         System.out.print("Enter your Feelings: ");//menu line output
@@ -84,7 +86,7 @@ public class MainMenuOOPTesting {
         logEntry.put("sentimentScore",String.valueOf(sentimentScore));//stores the int to string value in the logEntry hashmap
         logs.add(logEntry);
         System.out.println("Log Feelings successfully added.");
-    }
+    }/
 
     /**
      * function that views entries of Logs of users

@@ -21,11 +21,11 @@ import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
 
 public class EmotionLog {
-    private LocalDate date;
-    private LocalTime time;
-    private String entry;
+    public static LocalDate date;
+    public static LocalTime time;
+    private static String entry;
     private static final String FILE_NAME = "logs.json";
-    private static final List<HashMap<String,String>> logs = new ArrayList<>();
+    public static final ArrayList<HashMap<String,String>> logs = new ArrayList<>();
     private static final Scanner sc = new Scanner(System.in);
 
 
@@ -36,12 +36,10 @@ public class EmotionLog {
     }
     //getters for values
     public LocalDate getDate() {
-        date = LocalDate.now();
         return date;
     }
 
     public LocalTime getTime() {
-        time = LocalTime.now();
         return time;
     }
 
@@ -50,7 +48,10 @@ public class EmotionLog {
         return entry;
     }
 
-    public void logFeelings(HashMap<String, String> log) throws ModelException, TranslateException, IOException {
+    public static void logFeelings() throws ModelException, TranslateException, IOException {
+        date = LocalDate.now();
+        time = LocalTime.now();
+
         System.out.println("\n ---- Log your Feelings :) ---");//menu line output
         System.out.print("Enter your Feelings: ");//menu line output
         String feelings = sc.nextLine();  //scanner stores the string of text user inputs on how they're feeling
@@ -64,11 +65,10 @@ public class EmotionLog {
         logEntry.put("sentimentScore",String.valueOf(sentimentScore));//stores the int to string value in the logEntry hashmap
         logs.add(logEntry);
         System.out.println("Log Feelings successfully added.");
-        logs.add(log);
 
     }
 
-    public List<HashMap<String, String>> loadLogsFromFile() {
+    public static List<HashMap<String, String>> loadLogsFromFile() {
         //check if no file
         File f = new File(FILE_NAME);
         if (!(f.exists() && !f.isDirectory())) {
@@ -185,8 +185,30 @@ public class EmotionLog {
         System.out.println("Your logs have been cleared.");
     }
 
+
+    public static void viewLogs(){
+        if(logs.isEmpty()) {//if there are no log entries available
+            System.out.println("There are no log entries of feelings to view.");//menu line output
+            return;
+
+        }
+        System.out.println("\n ---Emotional Wellness Tracker ---");//menu line output
+        for(HashMap<String, String> logEntry : logs) {
+            System.out.println("Date: " + logEntry.get("logDate") + " |Mood: " + logEntry.get("sentimentScore"));//gets the date of the log entry and the sentimentScore the user input
+            System.out.println("Log of Feelings: " + logEntry.get("log"));//prints out the feeling input the user put at first
+            System.out.println("------------End of Log for the Date: " +logEntry.get("logDate") + " at the time of: "+logEntry.get("logTime") +"------------");
+        }
+    }
     @Override
     public String toString() {
-        return "Date: " + date + ", Time: " + time + ", Sentiment Score: " + sentimentScore + ", Entry: " + entry;
+        try {
+            return "Date: " + date + ", Time: " + time + ", Sentiment Score: " + getSentiment(entry) + ", Entry: " + entry;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (ModelException e) {
+            throw new RuntimeException(e);
+        } catch (TranslateException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
