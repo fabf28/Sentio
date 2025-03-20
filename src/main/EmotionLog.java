@@ -177,6 +177,8 @@ public class EmotionLog {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        System.out.println("Program finished.");
+        System.out.println("\n--- Emotional Wellness Tracker ---");
     }
 
     public static void clearLogs() {
