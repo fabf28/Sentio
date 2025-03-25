@@ -15,103 +15,108 @@ public class MainMenuTest {
     @BeforeEach
     void setUp() throws Exception {
         //clear all pre-existing logs before "each" test to prevent data contamination
-        EmotionLog.logs.clear();
+        EmotionLogs.logs.clear();
 
         //Add random missing logs as samples
+        EmotionLog entry1 = new EmotionLog(
+                "2025-02-15",
+                "11:50:00",
+                "Feeling okay.",
+                "6"
+        );
 
-        HashMap<String, String> entry1 = new HashMap<>();
-        entry1.put("log", "Feeling okay.");
-        entry1.put("logDate", "2025-02-15");
-        entry1.put("logTime", "11:50:00");
-        entry1.put("sentimentScore", "6");
+        EmotionLog entry2 = new EmotionLog(
+                "2025-02-16",
+                "20:10:00",
+                "Worst day ever...",
+                "1"
+        );
 
-        HashMap<String, String> entry2 = new HashMap<>();
-        entry2.put("log", "Worst day ever...");
-        entry2.put("logDate", "2025-02-16");
-        entry2.put("logTime", "20:10:00");
-        entry2.put("sentimentScore", "1");
+        EmotionLog entry3 = new EmotionLog(
+                "2025-02-17",
+                "09:20:00",
+                "Feeling neutral.",
+                "5"
+        );
 
-        HashMap<String, String> entry3 = new HashMap<>();
-        entry3.put("log", "Feeling neutral.");
-        entry3.put("logDate", "2025-02-17");
-        entry3.put("logTime", "09:20:00");
-        entry3.put("sentimentScore", "5");
+        EmotionLog entry4 = new EmotionLog(
+                "2025-02-18",
+                "08:45:00",
+                "Super happy and excited!",
+                "10"
+        );
 
+        EmotionLog entry5 = new EmotionLog(
+                "2025-02-19",
+                "14:15:00",
+                "Feeling sad today.",
+                "3"
+        );
 
-        HashMap<String, String> entry4 = new HashMap<>();
-        entry4.put("log", "Super happy and excited!");
-        entry4.put("logDate", "2025-02-18");
-        entry4.put("logTime", "08:45:00");
-        entry4.put("sentimentScore", "10");
+        EmotionLog entry6 = new EmotionLog(
+                "2025-02-20",
+                "10:30:00",
+                "Had a great day!",
+                "9"
+        );
 
-        HashMap<String, String> entry5 = new HashMap<>();
-        entry5.put("log", "Feeling sad today.");
-        entry5.put("logDate", "2025-02-19");
-        entry5.put("logTime", "14:15:00");
-        entry5.put("sentimentScore", "3");
+        EmotionLog entry7 = new EmotionLog(
+                "2025-02-21",
+                "11:50:00",
+                "Feeling good.",
+                "10"
+        );
 
-
-        HashMap<String, String> entry6 = new HashMap<>();
-        entry6.put("log", "Had a great day!");
-        entry6.put("logDate", "2025-02-20");
-        entry6.put("logTime", "10:30:00");
-        entry6.put("sentimentScore", "9");
-
-
-        HashMap<String, String> entry7 = new HashMap<>();
-        entry7.put("log", "Feeling good.");
-        entry7.put("logDate", "2025-02-21");
-        entry7.put("logTime", "11:50:00");
-        entry7.put("sentimentScore", "10");
-
-        HashMap<String, String> entry8 = new HashMap<>();
-        entry8.put("log", "Feeling good.");
-        entry8.put("logDate", "2025-02-22");
-        entry8.put("logTime", "11:50:00");
-        entry8.put("sentimentScore", "7");
-
+        EmotionLog entry8 = new EmotionLog(
+                "2025-02-22",
+                "11:50:00",
+                "Feeling good.",
+                "7"
+        );
 
 
 
         //adds examples of entries to main menu logs
-        EmotionLog.logs.add(entry1);
-        EmotionLog.logs.add(entry2);
-        EmotionLog.logs.add(entry3);
-        EmotionLog.logs.add(entry4);
-        EmotionLog.logs.add(entry5);
-        EmotionLog.logs.add(entry6);
-        EmotionLog.logs.add(entry7);
-        EmotionLog.logs.add(entry8);
+        EmotionLogs.logs.add(entry1);
+        EmotionLogs.logs.add(entry2);
+        EmotionLogs.logs.add(entry3);
+        EmotionLogs.logs.add(entry4);
+        EmotionLogs.logs.add(entry5);
+        EmotionLogs.logs.add(entry6);
+        EmotionLogs.logs.add(entry7);
+        EmotionLogs.logs.add(entry8);
+
+        System.out.println(EmotionLogs.logs);
 
 
     }
 
     @Test
     void testMostPositiveDays(){
-        List<HashMap<String,String>> result = EmotionTracker.mostPositiveDays();
+        List<EmotionLog> result = EmotionTracker.mostPositiveDays();
         int expected = 5;//since from the example logs, there are 3 sent values greater than6
         int actual = result.size();//actual values the function returns
         assertEquals(expected, actual);
 
         //assertEquals checks the first 'expected' entries after checking if the expected logs = actual size of return logs
-        assertEquals("10", result.get(0).get("sentimentScore"));
-        assertEquals("10", result.get(1).get("sentimentScore"));//should list in descending order(highest sent score first)
-        assertEquals("9", result.get(2).get("sentimentScore"));
-        assertEquals("7", result.get(3).get("sentimentScore"));
-        assertEquals("6", result.get(4).get("sentimentScore"));
+        assertEquals(10, result.get(0).getScore());
+        assertEquals(10, result.get(1).getScore());//should list in descending order(highest sent score first)
+        assertEquals(9, result.get(2).getScore());
+        assertEquals(7, result.get(3).getScore());
+        assertEquals(6, result.get(4).getScore());
 
     }
 
     @Test
     void testMostNegativeDays(){
-        List<HashMap<String,String>> result = EmotionTracker.mostNegativeDays();
+        List<EmotionLog> result = EmotionTracker.mostNegativeDays();
         int expected = 2;//there are 2 negative days in the example logs
         int actual = result.size();//actual values the function returns
         assertEquals(expected, actual);
         //checks if the expected logs = actual size of return logs
 
-        assertEquals("1", result.get(0).get("sentimentScore"));//lowest score first(ascending order)
-        assertEquals("3", result.get(1).get("sentimentScore"));
+        assertEquals(1, result.get(0).getScore());//lowest score first(ascending order)
+        assertEquals(3, result.get(1).getScore());
     }
 
     @Test
@@ -135,7 +140,7 @@ public class MainMenuTest {
     void testLongestPositiveStreak() {
 
         int expected = 3; // the longest consecutive streak in the test logs
-        HashMap<String,String> entry = EmotionTracker.longestPositiveStreak();
+        HashMap<String, String> entry = EmotionTracker.longestPositiveStreak();
 
         assertEquals(expected, Integer.parseInt(entry.get("streak")));
 
@@ -185,21 +190,21 @@ public class MainMenuTest {
 
     @Test
     void testSaveandLoadLogs1(){
-        EmotionLog.logs.clear();
+        EmotionLogs.logs.clear();
         //EmotionLog.saveLogsToFile();
-        EmotionLog.loadLogsFromFile();
+        EmotionLogs.loadLogsFromFile();
         int expected = 0;
-        int actual = EmotionLog.logs.size();
+        int actual = EmotionLogs.logs.size();
         assertEquals(expected, actual);
     }
 
     @Test
     void testclearLogs1(){
-        EmotionLog.clearLogs();
+        EmotionLogs.clearLogs();
         //EmotionLog.saveLogsToFile();
-        EmotionLog.loadLogsFromFile();
+        EmotionLogs.loadLogsFromFile();
         int expected = 0;
-        int actual = EmotionLog.logs.size();
+        int actual = EmotionLogs.logs.size();
         assertEquals(expected, actual);
     }}
 

@@ -12,7 +12,7 @@ public class MainMenu {
 
     public static void main(String[] args) throws ModelException, TranslateException, IOException {
 
-        EmotionLog.loadLogsFromFile(); // loads the logs from previously saved file on startup
+        EmotionLogs.loadLogsFromFile(); // loads the logs from previously saved file on startup
         while(true) {//continuous loop
             System.out.println("\n--- Emotional Wellness Tracker ---");//menu line output
             System.out.println("1. Log Feelings");
@@ -24,19 +24,19 @@ public class MainMenu {
             int choice = EmotionTracker.getUserInput();
 
             if(choice == 1) {
-                EmotionLog.logFeelings();
+                EmotionLogs.logFeelings();
             }
             else if(choice == 2) {
-                EmotionLog.viewLogs();
+                EmotionLogs.viewLogs();
             }
             else if(choice == 3) {
                 EmotionTracker.viewEmotionalWellness();
             }
             else if(choice == 4) {
-                EmotionLog.clearLogs();
+                EmotionLogs.clearLogs();
             }
             else if(choice == 5) {
-                EmotionLog.saveLogsToFile();//saves logs to json file
+                EmotionLogs.saveLogsToFile();//saves logs to json file
 
                 break;//if user enters 4, program ends.
             }else{

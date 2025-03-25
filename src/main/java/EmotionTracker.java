@@ -5,7 +5,7 @@ import java.util.*;
 
 public class EmotionTracker {
     public static final Scanner sc = new Scanner(System.in);
-    public static final ArrayList<HashMap<String,String>> logs = EmotionLog.logs;
+    public static final ArrayList<EmotionLog> logs = EmotionLogs.logs;
 
     public static void viewEmotionalWellness() {
         while(true){
@@ -27,15 +27,15 @@ public class EmotionTracker {
 
             //if else statements which call on sub-functions depending on user input.
             if(choice == 1) {
-                List<HashMap<String, String>> results = mostPositiveDays();
-                for(HashMap<String, String> logEntry : results) {
-                    System.out.println("\nDate: " + logEntry.get("logDate") +
-                            " Time: " + logEntry.get("logTime") +
-                            " | Positive Mood for that day: " + logEntry.get("sentimentScore") +
-                            " | Feelings for that day: " + logEntry.get("log"));
+                List<EmotionLog> results = mostPositiveDays();
+                for(EmotionLog logEntry : results) {
+                    System.out.println("\nDate: " + logEntry.getDate() +
+                            " Time: " + logEntry.getTime() +
+                            " | Positive Mood for that day: " + logEntry.getScore() +
+                            " | Feelings for that day: " + logEntry.getEntry());
                 }
             }else if(choice == 2) {
-                List<HashMap<String,String>> results = mostNegativeDays();
+                List<EmotionLog> results = mostNegativeDays();
                 for(HashMap<String, String> logEntry : results) {
                     System.out.println("\nDate: " + logEntry.get("logDate") +
                             " Time: " + logEntry.get("logTime") +
@@ -87,13 +87,12 @@ public class EmotionTracker {
         return -1;//returns -1 if input is invalid
     }
 
-    public static List<HashMap<String, String>> mostPositiveDays() {
-        List<HashMap<String, String>> sortedLogs = new ArrayList<>(); // creates a new list for storing logs
+    public static List<EmotionLog> mostPositiveDays() {
+        List<EmotionLog> sortedLogs = new ArrayList<>(); // creates a new list for storing logs
         // filters log entries from scores 6-10
-        for (HashMap<String, String> logEntry : logs) { // for every entry in logs
-            String scoreString = logEntry.get("sentimentScore"); // gets the sentiment score from the key
-            if (scoreString != null && !scoreString.isEmpty()) { // if that key does exist
-                double score = Double.parseDouble(scoreString); // parses the key(score) from string to int
+        for (EmotionLog logEntry : logs) { // for every entry in logs
+            Double score = logEntry.getScore();
+            if (score != null) { // if that key does exist
                 if (score >= 6) { // if score is greater than or equal to 6
                     sortedLogs.add(logEntry); // add to sortedLogs
                 }
@@ -105,7 +104,7 @@ public class EmotionTracker {
         // uses comparator inbuilt function
         // uses lambda expression as log1 and log2 are elements of sortedLogs and compares them
         // the order of log2 before log1 ensures that it is in descending (log1 before log2 = ascending)
-        sortedLogs.sort((log1, log2) -> Double.compare(Double.parseDouble(log2.get("sentimentScore")), Double.parseDouble(log1.get("sentimentScore"))));
+        sortedLogs.sort((log1, log2) -> Double.compare(log2.getScore(), log1.getScore()));
         //returns sublist(a portion of the sortedLogs list(only the top 5)
         return sortedLogs.subList(0, Math.min(5, sortedLogs.size())); // return top 5 entries
     }
@@ -114,12 +113,11 @@ public class EmotionTracker {
      * function that sorts sentiment scores, and outputs the most negative days stored in the log.(sentiment scores from 1-4)(5 being neutral)
      * @return List of top 5 neg Log entries
      */
-    public static List<HashMap<String, String>> mostNegativeDays() {
-        List<HashMap<String, String>> sortedNegLogs = new ArrayList<>(); // creates a new list for storing logs
-        for (HashMap<String, String> logEntry : logs) { // for every entry in logs
-            String scoreString = logEntry.get("sentimentScore"); // gets the sentiment score from the key
-            if (scoreString != null && !scoreString.isEmpty()) { // if that key does exist
-                double score = Double.parseDouble(scoreString); // parses the key(score) from string to an int
+    public static List<EmotionLog> mostNegativeDays() {
+        List<EmotionLog> sortedNegLogs = new ArrayList<>(); // creates a new list for storing logs
+        for (EmotionLog logEntry : logs) { // for every entry in logs
+            Double score = logEntry.getScore(); // gets the sentiment score from the key
+            if (score != null) { // if that key does exist
                 if (score <= 4) { // if the score is less than or equal to 4
                     sortedNegLogs.add(logEntry); // adds to negativeLogs
                 }
@@ -128,7 +126,7 @@ public class EmotionTracker {
             }
         }
         // sorts new list of negative log entries in ascending order (starting with least happy day)
-        sortedNegLogs.sort(Comparator.comparingInt(log -> (int) Double.parseDouble(log.get("sentimentScore"))));
+        sortedNegLogs.sort(Comparator.comparingInt(log -> (int) log.getScore()));
         //returns sublist(a portion of the sortedNegLogs list(only the top 5)
         return sortedNegLogs.subList(0, Math.min(5, sortedNegLogs.size())); // return top 5 entries
     }
@@ -139,8 +137,8 @@ public class EmotionTracker {
      */
     public static int totalNegativeEntries(){
         int negativeCount = 0;
-        for (HashMap<String, String> logEntry : logs) {
-            double sentScore = Double.parseDouble(logEntry.get("sentimentScore"));
+        for ( EmotionLog logEntry : logs) {
+            double sentScore = logEntry.getScore();
             if (sentScore <= 5){
                 negativeCount++;
             }
@@ -154,8 +152,8 @@ public class EmotionTracker {
      */
     public static int totalPositiveEntries(){
         int positiveCount = 0;
-        for (HashMap<String, String> logEntry : logs) {
-            double sentScore = Double.parseDouble(logEntry.get("sentimentScore"));
+        for (EmotionLog logEntry : logs) {
+            double sentScore = logEntry.getScore();
             if (sentScore > 5){
                 positiveCount++;
             }
@@ -174,23 +172,22 @@ public class EmotionTracker {
 
         ArrayList<HashMap<String, String>> streaks = new ArrayList<>();
 
-        LocalDate prevDate = LocalDate.parse(logs.get(0).get("logDate"));
+        LocalDate prevDate = logs.get(0).getDate();
 
         LocalDate streakStart = prevDate; // Start with the first date
         LocalDate streakEnd = prevDate; // Will update this if streak continues
 
         for (int i = 1; i < logs.size() - 1; i++) {
-            if (logs.get(i) == null || logs.get(i).get("logDate") == null) {
+            if (logs.get(i) == null) {
                 continue; // skip this entry if it's null
             }
-            String compareDate = logs.get(i).get("logDate");
-            LocalDate date = LocalDate.parse(compareDate);
+            LocalDate date = logs.get(i).getDate();
 
             // check if days are 1 day apart
             int diff = date.getDayOfMonth() - prevDate.getDayOfMonth();
 
             // if the log's sentiment score is above 5, and was logged on the same month and year then increment the streak
-            if (Double.parseDouble(logs.get(i).get("sentimentScore")) > 5 && date.getMonth() == prevDate.getMonth() && date.getYear() == prevDate.getYear()) {
+            if (logs.get(i).getScore() > 5 && date.getMonth() == prevDate.getMonth() && date.getYear() == prevDate.getYear()) {
                 if (diff == 1) {
                     streak++;
                     streakEnd = date; // Update streak end date
@@ -207,7 +204,7 @@ public class EmotionTracker {
                 }
             }
             // Handle month change ( Jan 31 -> Feb 1) -> check if the months are 1 month apart
-            else if ((Double.parseDouble(logs.get(i).get("sentimentScore")) > 5) && (date.getYear() == prevDate.getYear() && date.getMonthValue() - prevDate.getMonthValue() == 1) ||
+            else if ((logs.get(i).getScore() > 5) && (date.getYear() == prevDate.getYear() && date.getMonthValue() - prevDate.getMonthValue() == 1) ||
                     (date.getYear() - prevDate.getYear() == 1 && prevDate.getMonthValue() == 12 && date.getMonthValue() == 1)) { //check if we change a years here
 
                 // if they are then the previous date should be the last day of the month, and the current one should be the first
@@ -272,12 +269,11 @@ public class EmotionTracker {
 
         // applied leetcode in the real world - two pointer approach
         while (end < logs.size()) {
-            double prevScore = Double.parseDouble(logs.get(start).get("sentimentScore"));
-            double currScore = Double.parseDouble(logs.get(end).get("sentimentScore"));
+            double prevScore = logs.get(start).getScore();
+            double currScore = logs.get(end).getScore();
 
             // check if the previous sentiment score (leftmost) is less than rhe right most
             if (prevScore < currScore) {
-
                 double improvement = currScore - prevScore;
                 // keep track of the largest improvement between leftmost and rightmost
                 biggestImprovement = (int) Math.max(biggestImprovement, improvement);
@@ -304,10 +300,10 @@ public class EmotionTracker {
             System.out.println("No logs found.");
             return "None";
         } else {
-            HashMap<String, String> logEntry = logs.get(0);
-            System.out.println("Date: " + logEntry.get("logDate") + " |Mood: " + logEntry.get("sentimentScore"));//gets the date of the log entry and the sentimentScore the user input
-            System.out.println("Log of Feelings: " + logEntry.get("log"));//prints out the feeling input the user put at first
-            System.out.println("------------End of Log for the Date: " + logEntry.get("logDate") + " at the time of: " + logEntry.get("logTime") + "------------");
+            EmotionLog logEntry = logs.get(0);
+            System.out.println("Date: " + logEntry.getDate() + " |Mood: " + logEntry.getScore());//gets the date of the log entry and the sentimentScore the user input
+            System.out.println("Log of Feelings: " + logEntry.getEntry());//prints out the feeling input the user put at first
+            System.out.println("------------End of Log for the Date: " + logEntry.getDate() + " at the time of: " + logEntry.getTime() + "------------");
             return logEntry.get("logDate") + logEntry.get("logTime");
         }
     }
@@ -321,8 +317,8 @@ public class EmotionTracker {
         double totalScores = 0;
 
         //iterate over sentiment scores
-        for (HashMap<String, String> logEntry : logs) {
-            totalScores += Double.parseDouble(logEntry.get("sentimentScore"));
+        for (EmotionLog logEntry : logs) {
+            totalScores += logEntry.getScore();
         }
 
         //find average
