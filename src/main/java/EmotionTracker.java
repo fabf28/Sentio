@@ -1,19 +1,11 @@
-package src.main;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.*;
 
-
-import static src.main.EmotionLog.logs;
-import static src.main.EmotionLog.sc;
-
 public class EmotionTracker {
-
-
-
-
+    public static final Scanner sc = new Scanner(System.in);
+    public static final ArrayList<HashMap<String,String>> logs = EmotionLog.logs;
 
     public static void viewEmotionalWellness() {
         while(true){
