@@ -28,7 +28,6 @@ public class EmotionLogTest {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 
     @Test
