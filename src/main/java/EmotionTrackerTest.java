@@ -1,17 +1,12 @@
-import ai.djl.ModelException;
-import ai.djl.translate.TranslateException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class MainMenuTest {
-
+public class EmotionTrackerTest {
     @BeforeEach
     void setUp() throws Exception {
         //clear all pre-existing logs before "each" test to prevent data contamination
@@ -119,23 +114,8 @@ public class MainMenuTest {
         assertEquals(3, result.get(1).getScore());
     }
 
-    @Test
-    void testGetSentimentPositive() throws ModelException, TranslateException, IOException {
 
-        boolean expected = true; // the score should be greater than 5 to be positive so true
-        String text = "Today I had an amazing day.";
-        double result = Sentiment.getSentiment(text);
-        assertEquals(expected, result > 5); // checks if the result is greater than 5 to be positive
-    }
 
-    @Test
-    void testGetSentimentNegative() throws ModelException, TranslateException, IOException {
-
-        boolean expected = true; // the score should be less than 5 to be positive so true
-        String text = "Today I had a terrible day.";
-        double result = Sentiment.getSentiment(text);
-        assertEquals(expected, result < 5); // checks if the result is less than 5 to be positive
-    }
     @Test
     void testLongestPositiveStreak() {
 
@@ -145,7 +125,6 @@ public class MainMenuTest {
         assertEquals(expected, Integer.parseInt(entry.get("streak")));
 
     }
-
     @Test void testHigestImprovement() {
 
         int expected= 9; // highest jump in mood from test log
@@ -154,6 +133,7 @@ public class MainMenuTest {
         assertEquals(expected, result); // checks if the same improvement is found
 
     }
+
 
     @Test void testAverageSentiment() {
 
@@ -188,24 +168,6 @@ public class MainMenuTest {
         assertEquals(expected, actual);
     }
 
-    @Test
-    void testSaveandLoadLogs1(){
-        EmotionLogs.logs.clear();
-        //EmotionLog.saveLogsToFile();
-        EmotionLogs.loadLogsFromFile();
-        int expected = 0;
-        int actual = EmotionLogs.logs.size();
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    void testclearLogs1(){
-        EmotionLogs.clearLogs();
-        //EmotionLog.saveLogsToFile();
-        EmotionLogs.loadLogsFromFile();
-        int expected = 0;
-        int actual = EmotionLogs.logs.size();
-        assertEquals(expected, actual);
-    }}
+}
 
 

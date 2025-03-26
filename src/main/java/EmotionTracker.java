@@ -291,7 +291,7 @@ public class EmotionTracker {
     }
 
     /**
-     * function that returns the first entry a user logges
+     * function that returns the first entry a user loggest
      */
     public static String oldestLogEntry() {
         System.out.println();
@@ -301,6 +301,12 @@ public class EmotionTracker {
             return "None";
         } else {
             EmotionLog logEntry = logs.get(0);
+            EmotionLog.EmotionLogComparator comparator = new EmotionLog.EmotionLogComparator();
+            for (EmotionLog log : logs) {
+                if (comparator.compare(log, logEntry) < 0) {
+                    logEntry = log;
+                }
+            }
             System.out.println("Date: " + logEntry.getDate() + " |Mood: " + logEntry.getScore());//gets the date of the log entry and the sentimentScore the user input
             System.out.println("Log of Feelings: " + logEntry.getEntry());//prints out the feeling input the user put at first
             System.out.println("------------End of Log for the Date: " + logEntry.getDate() + " at the time of: " + logEntry.getTime() + "------------");
