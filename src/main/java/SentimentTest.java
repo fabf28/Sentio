@@ -110,7 +110,7 @@ public class SentimentTest {
         assertEquals(expected, result < 5); // checks if the result is less than 5 to be positive
     }
 
-    //TODO: loadsentiment
+    //TODO: loadsentimen
 
 }
 
