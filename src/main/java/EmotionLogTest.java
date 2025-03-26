@@ -119,6 +119,68 @@ public class EmotionLogTest {
         //TODO: testHashCode
         //TODO: maybe testComparatorCompare
 
+    @Test
+    void testComparatorCompareLessthan(){
+        try {
+            EmotionLog log5 = new EmotionLog("2025-02-22", "11:40:00", "I feel happy", "8");
+            EmotionLog log6 = new EmotionLog("2025-02-22", "11:50:00", "I feel happy", "8");
+            System.out.println(log5.hashCode());
+            EmotionLog.EmotionLogComparator comparator = new EmotionLog.EmotionLogComparator();
+            boolean expected = true;
+            boolean actual = comparator.compare(log5, log6) < 0;
+
+            //assertEquals checks the first 'expected' entries after checking if the expected logs = actual size of return logs
+            assertEquals(expected, actual);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void testComparatorCompareEqual(){
+        try {
+            EmotionLog log5 = new EmotionLog("2025-02-22", "11:50:00", "I feel happy", "8");
+            EmotionLog log6 = new EmotionLog("2025-02-22", "11:50:00", "I feel happy", "8");
+            EmotionLog.EmotionLogComparator comparator = new EmotionLog.EmotionLogComparator();
+            int expected = 0;
+            int actual = comparator.compare(log5, log6);
+
+            //assertEquals checks the first 'expected' entries after checking if the expected logs = actual size of return logs
+            assertEquals(expected, actual);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void testComparatorCompareMorethan(){
+        try {
+            EmotionLog log5 = new EmotionLog("2025-02-22", "11:50:00", "I feel happy", "8");
+            EmotionLog log6 = new EmotionLog("2025-02-20", "11:50:00", "I feel happy", "8");
+            EmotionLog.EmotionLogComparator comparator = new EmotionLog.EmotionLogComparator();
+            boolean expected = true;
+            boolean actual = comparator.compare(log5, log6) > 0;
+
+            //assertEquals checks the first 'expected' entries after checking if the expected logs = actual size of return logs
+            assertEquals(expected, actual);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void testHashcode(){
+        try {
+            EmotionLog log6 = new EmotionLog("2025-02-20", "11:50:00", "I feel happy", "8");
+            int expected = 1064568082;
+            int actual = log6.hashCode();
+
+            //assertEquals checks the first 'expected' entries after checking if the expected logs = actual size of return logs
+            assertEquals(expected, actual);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
 }
 
