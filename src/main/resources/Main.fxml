@@ -1,15 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<StackPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="app.MainController"
+            prefHeight="600.0" prefWidth="800.0">
+    
+    <!-- Main Pane -->
+    <VBox fx:id="mainPane" spacing="10" alignment="TOP_CENTER">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+        <HBox alignment="CENTER" spacing="20">
+            <Label text="About" style="-fx-font-size: 16;"/>
+            <Label text="Date" style="-fx-font-size: 16;"/>
+        </HBox>
+        <Label text="Welcome User" style="-fx-font-size: 24; -fx-font-weight: bold"/>
+        <Button text="View Wellness" onAction="#showWellnessPane"/>
+        <Button text="Log Feelings" onAction="#showJournalPane"/>
+    </VBox>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!"/>
-</VBox>
+    <!-- Wellness Assessment Pane -->
+    <VBox fx:id="wellnessPane" spacing="10" alignment="TOP_CENTER" visible="false">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+        <Label text="Wellness Assessment" style="-fx-font-size: 24; -fx-font-weight: bold"/>
+        <ComboBox promptText="See average mood"/>
+        <Label text="POSITIVE" style="-fx-font-size: 18;"/>
+        <Button text="Back to Main" onAction="#showMainPane"/>
+    </VBox>
+
+<!--  Journal Pane need to edit this to have all of our inputs-->
+    <VBox fx:id="journalPane" spacing="10" alignment="TOP_CENTER" visible="false">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+        <Label text="Journal" style="-fx-font-size: 24; -fx-font-weight: bold"/>
+        <ComboBox promptText="Most Positive"/>
+        <VBox spacing="10">
+            <TextArea promptText="Log" prefRowCount="3"/>
+        </VBox>
+        <Button text="Back to Main" onAction="#showMainPane"/>
+    </VBox>
+</StackPane>
