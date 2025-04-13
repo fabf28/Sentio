@@ -98,7 +98,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>cpsc233.project.GUI</mainClass>
+                    <mainClass>app.GUI</mainClass>
                 </configuration>
             </plugin>
             <plugin>

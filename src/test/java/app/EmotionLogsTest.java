@@ -1,4 +1,4 @@
-package cpsc233.project;
+package app;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package cpsc233.project;
+package app;
 
 import ai.djl.ModelException;
 import ai.djl.translate.TranslateException;
