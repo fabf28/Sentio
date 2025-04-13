@@ -1,5 +1,8 @@
-.idea
-cpsc233-project.iml
-target
-META-INF
-project.iml
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+target/
+logs.json
+META-INF/
