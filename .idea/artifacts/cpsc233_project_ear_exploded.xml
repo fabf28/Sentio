@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="exploded-ear" name="cpsc233-project:ear exploded">
+    <output-path>$PROJECT_DIR$/out/artifacts/cpsc233_project_ear_exploded</output-path>
+    <root id="root">
+      <element id="javaee-facet-resources" facet="cpsc233-project/javaeeApplication/javaEEApplication" />
+    </root>
+  </artifact>
+</component>
