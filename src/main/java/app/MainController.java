@@ -181,7 +181,8 @@ public class MainController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             EmotionLogs.clearLogs();
-            loadLogs(); // to refresh the view
+            logsContainer.getChildren().clear();
+            showNoLogsMessage();
         }
     }
 
