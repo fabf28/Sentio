@@ -7,12 +7,12 @@
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <StackPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.MainController">
-    
     <!-- Main Pane -->
     <VBox fx:id="mainPane" alignment="TOP_CENTER" spacing="10">
         <padding>
@@ -24,20 +24,8 @@
         </HBox>
         <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Welcome User" />
         <Button onAction="#showWellnessPane" text="View Wellness" />
-        <Button onAction="#showJournalPane" text="Log Feelings" />
-    </VBox>
-
-<!--  Journal Pane need to edit this to have all of our inputs-->
-    <VBox fx:id="journalPane" alignment="TOP_CENTER" spacing="10" visible="false">
-        <padding>
-            <Insets bottom="20" left="20" right="20" top="20" />
-        </padding>
-        <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Journal" />
-        <ComboBox promptText="Most Positive" />
-        <VBox spacing="10">
-            <TextArea prefRowCount="3" promptText="Log" />
-        </VBox>
-        <Button onAction="#showMainPane" text="Back to Main" />
+        <Button onAction="#showLogPane" text="Log Feelings" />
+        <Button onAction="#showJournalPane" text="View Logs" />
     </VBox>
 
     <!-- Wellness Assessment Pane -->
@@ -56,5 +44,40 @@
         <Label style="-fx-font-size: 18;" text="POSITIVE" />
         <Button onAction="#showMainPane" text="Back to Main" />
       <TextArea fx:id="WellnessPaneDetailBox" prefRowCount="3" />
+    </VBox>
+
+    <!-- where we will log the users feelings-->
+    <VBox fx:id="logPane" alignment="TOP_CENTER" spacing="10" visible="false">
+        <padding>
+            <Insets bottom="20" left="20" right="20" top="20" />
+        </padding>
+        <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Journal" />
+        <ComboBox promptText="Most Positive" />
+        <VBox spacing="10">
+            <TextArea prefRowCount="3" promptText="Log" />
+        </VBox>
+        <Button onAction="#showMainPane" text="Back to Main" />
+    </VBox>
+
+    <!-- View Logs Pane -->
+    <VBox fx:id="journalPane" alignment="TOP_CENTER" spacing="10" visible="false">
+        <padding>
+            <Insets bottom="20" left="20" right="20" top="20" />
+        </padding>
+        <HBox spacing="10" alignment="CENTER">
+            <Label text="Your Emotion Logs" style="-fx-font-size: 24; -fx-font-weight: bold" />
+        </HBox>
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Load Logs" onAction="#loadLogs" />
+            <Button text="Clear Logs" onAction="#clearLogs" />
+        </HBox>
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+            <VBox fx:id="logsContainer" spacing="10"> <!-- we will fill these wil logs for the user to view -->
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10" />
+                </padding>
+            </VBox>
+        </ScrollPane>
+        <Button onAction="#showMainPane" text="Back to Main" />
     </VBox>
 </StackPane>

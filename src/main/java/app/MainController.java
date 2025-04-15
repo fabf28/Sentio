@@ -2,19 +2,22 @@ package app;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
-
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
-
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import java.time.format.DateTimeFormatter;
+import javafx.event.ActionEvent;
 import java.util.*;
 
 public class MainController {
 
     @FXML private VBox mainPane;
     @FXML private VBox wellnessPane;
+    @FXML private VBox logPane;
     @FXML private VBox journalPane;
+    @FXML private VBox logsContainer;
 
     @FXML
     private MenuItem AvgSentScore;
@@ -36,6 +39,7 @@ public class MainController {
     private void showMainPane() {
         mainPane.setVisible(true);
         wellnessPane.setVisible(false);
+        logPane.setVisible(false);
         journalPane.setVisible(false);
     }
 
@@ -43,6 +47,15 @@ public class MainController {
     private void showWellnessPane() {
         mainPane.setVisible(false);
         wellnessPane.setVisible(true);
+        logPane.setVisible(false);
+        journalPane.setVisible(false);
+    }
+
+    @FXML
+    private void showLogPane() {
+        mainPane.setVisible(false);
+        wellnessPane.setVisible(false);
+        logPane.setVisible(true);
         journalPane.setVisible(false);
     }
 
@@ -50,7 +63,116 @@ public class MainController {
     private void showJournalPane() {
         mainPane.setVisible(false);
         wellnessPane.setVisible(false);
+        logPane.setVisible(false);
         journalPane.setVisible(true);
+
+        if(logsContainer.getChildren().isEmpty()) {
+            Label notice = new Label("Try loading your journal or create new logs! :P");
+            notice.setStyle("-fx-background-color: #f0f0f0;");
+            logsContainer.getChildren().add(notice);
+        }
+
+    }
+
+
+    @FXML
+    private void loadLogs() {
+        logsContainer.getChildren().clear(); // clear the container
+        List<EmotionLog> logs = EmotionLogs.loadLogsFromFile();
+
+        if (logs.isEmpty()) {
+            Label emptyLabel = new Label("No logs found");
+            emptyLabel.setStyle("-fx-font-size: 16;");
+            logsContainer.getChildren().add(emptyLabel);
+            return;
+        }
+        // Sort logs by date and time
+        logs.sort(new EmotionLog.EmotionLogComparator());
+
+        for (EmotionLog log : logs) {
+            VBox logCard = createLogPreviewCard(log); // create a preview for each log before the user clicks
+            logsContainer.getChildren().add(logCard);
+        }
+    }
+
+    private VBox createLogPreviewCard(EmotionLog log) {
+        VBox card = new VBox(5);
+        card.setStyle("-fx-background-color: #f0f0f0; -fx-padding: 10; -fx-background-radius: 5;");
+        card.setPrefWidth(logsContainer.getWidth() - 20);
+        String dateStr = log.getDate().format(DateTimeFormatter.ofPattern("MMM dd, yyyy"));
+        String timeStr = log.getTime().format(DateTimeFormatter.ofPattern("HH:mm"));
+        Label dateTimeLabel = new Label(dateStr + " at " + timeStr);
+        dateTimeLabel.setStyle("-fx-font-weight: bold;");
+
+        // this creates preview of the entry (first 50 characters)
+        String previewText = log.getEntry();
+        if (previewText.length() > 50) {
+            previewText = previewText.substring(0, 47) + "...";
+        }
+        Label previewLabel = new Label(previewText);
+
+        // add sentiment score - for now we will round it to 2 decimal places (change?)
+        Label scoreLabel = new Label(String.format("Mood Score: %.1f", log.getScore()));
+        
+        card.getChildren().addAll(dateTimeLabel, previewLabel, scoreLabel);
+
+        // if someone clicks on the card should pop up a view with all of the log details
+        card.setOnMouseClicked(e -> showLogDetails(log));
+
+        return card;
+    }
+
+    private void showLogDetails(EmotionLog log) {
+        // create a popup to show the entire log information
+        Stage popup = new Stage();
+        popup.setTitle("Log Details");
+
+        VBox content = new VBox(10);
+        content.setPadding(new Insets(20));
+        content.setAlignment(Pos.TOP_LEFT);
+
+        String dateStr = log.getDate().format(DateTimeFormatter.ofPattern("MMMM dd, yyyy"));
+        String timeStr = log.getTime().format(DateTimeFormatter.ofPattern("HH:mm"));
+
+        Label dateTimeLabel = new Label("Date: " + dateStr);
+        Label timeLabel = new Label("Time: " + timeStr);
+        Label scoreLabel = new Label(String.format("Mood Score: %.1f", log.getScore()));
+
+        TextArea entryArea = new TextArea(log.getEntry());
+        entryArea.setWrapText(true);
+        entryArea.setEditable(false); // we don't want logs to be editable
+        entryArea.setPrefRowCount(5);
+
+        Button closeButton = new Button("Close");
+        closeButton.setOnAction(e -> popup.close());
+
+        content.getChildren().addAll(
+            dateTimeLabel,
+            timeLabel,
+            scoreLabel,
+            new Label("Entry:"),
+            entryArea,
+            closeButton
+        );
+
+        Scene popupScene = new Scene(content, 400, 300);
+        popup.setScene(popupScene);
+        popup.show();
+    }
+
+    @FXML
+    private void clearLogs() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Clear Logs");
+        alert.setHeaderText("Are you sure you want to clear all logs?");
+        alert.setContentText("This action cannot be undone.");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            EmotionLogs.clearLogs();
+
+            loadLogs(); // to refresh the view
+        }
     }
 
     @FXML
@@ -95,7 +217,4 @@ public class MainController {
             WellnessPaneDetailBox.setText("Error calculating positive streaks: " + e.getMessage());
         }
     }
-
-
-
 } 

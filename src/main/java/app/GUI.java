@@ -11,8 +11,8 @@ public class GUI extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/Main.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 480, 240);
-        stage.setTitle("Hello!");
+        Scene scene = new Scene(fxmlLoader.load(), 430, 500);
+        stage.setTitle("Welcome to Your Safe Space");
         stage.setScene(scene);
         stage.show();
     }
