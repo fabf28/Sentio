@@ -74,11 +74,12 @@
         <!--points to our wellness functions-->
             <MenuButton fx:id="journalfunctionsDropdown" mnemonicParsing="false" text="Filters">
                 <items>
-                    <MenuItem fx:id="MostPos" mnemonicParsing="false" onAction="#MostPosLogs" text="Top 5 postive logs" />
-                    <MenuItem fx:id="MostNeg" mnemonicParsing="false" onAction="#MostNegLogs" text="Top 5 negative logs" />
-                    <MenuItem fx:id="AllPos" mnemonicParsing="false" onAction="#ShowAllPos" text="View all postive logs" />
+                    <MenuItem fx:id="MostPos" mnemonicParsing="false" onAction="#MostPosLogs" text="View most positive logs" />
+                    <MenuItem fx:id="MostNeg" mnemonicParsing="false" onAction="#MostNegLogs" text="View most negative logs" />
+                    <MenuItem fx:id="AllPos" mnemonicParsing="false" onAction="#ShowAllPos" text="View all positive logs" />
                     <MenuItem fx:id="AllNeg" mnemonicParsing="false" onAction="#ShowAllNeg" text="View all negative logs" />
                     <MenuItem fx:id="Oldest" mnemonicParsing="false" onAction="#ShowOldest" text="View oldest log" />
+                    <MenuItem fx:id="Clear" mnemonicParsing="false" onAction="#ShowAll" text="Clear filters" />
                 </items>
             </MenuButton>
         </HBox>

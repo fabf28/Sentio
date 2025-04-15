@@ -78,8 +78,13 @@ public class MainController {
 
     @FXML
     private void loadLogs() {
+        // don't load if logs have already been loaded
+        if(logsContainer.getChildren().size()>2) {
+            return;
+        }
         logsContainer.getChildren().clear(); // Clear existing logs
-        List<EmotionLog> logs = EmotionLogs.loadLogsFromFile();
+        EmotionLogs.loadLogsFromFile();
+        List<EmotionLog> logs = EmotionLogs.logs;
         
         if (logs.isEmpty()) {
             Label emptyLabel = new Label("No logs found");
@@ -91,7 +96,7 @@ public class MainController {
             return;
         }
 
-        // Sort logs by date and time
+        // sort logs by date and time
         logs.sort(new EmotionLog.EmotionLogComparator());
 
         for (EmotionLog log : logs) {
@@ -176,7 +181,6 @@ public class MainController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             EmotionLogs.clearLogs();
-
             loadLogs(); // to refresh the view
         }
     }
@@ -225,17 +229,127 @@ public class MainController {
     }
 
     public void ShowOldest(ActionEvent actionEvent) {
+        logsContainer.getChildren().clear();
+        List<EmotionLog> logs = EmotionLogs.logs;
+        if (logs.isEmpty()) {
+            showNoLogsMessage();
+            return;
+        }
+        // make the oldestLog function return this.. will address
+        EmotionLog oldestLog = logs.get(0);
+        EmotionLog.EmotionLogComparator comparator = new EmotionLog.EmotionLogComparator();
+        for (EmotionLog log : logs) {
+            if (comparator.compare(log, oldestLog) < 0) {
+                oldestLog = log;
+            }
+        }
+
+        VBox logCard = createLogPreviewCard(oldestLog);
+        logsContainer.getChildren().add(logCard);
     }
 
     public void ShowAllNeg(ActionEvent actionEvent) {
+        logsContainer.getChildren().clear();
+        List<EmotionLog> logs = EmotionLogs.logs;
+        if (logs.isEmpty()) {
+            showNoLogsMessage();
+            return;
+        }
+
+        List<EmotionLog> negativeLogs = new ArrayList<>();
+        for (EmotionLog log : logs) {
+            if (log.getScore() <= 5) { // 5 and below are considered negative
+                negativeLogs.add(log);
+            }
+        }
+
+        if (negativeLogs.isEmpty()) {
+            Label noNegLabel = new Label("No negative logs found");
+            noNegLabel.setStyle("-fx-font-size: 16;");
+            HBox centerBox = new HBox(noNegLabel);
+            centerBox.setAlignment(Pos.CENTER);
+            centerBox.setPrefWidth(Double.MAX_VALUE);
+            logsContainer.getChildren().add(centerBox);
+            return;
+        }
+        negativeLogs.sort(new EmotionLog.EmotionLogComparator());
+        
+        // display all negative logs
+        for (EmotionLog log : negativeLogs) {
+            VBox logCard = createLogPreviewCard(log);
+            logsContainer.getChildren().add(logCard);
+        }
     }
 
     public void ShowAllPos(ActionEvent actionEvent) {
+        logsContainer.getChildren().clear();
+        List<EmotionLog> logs = EmotionLogs.logs;
+        
+        if (logs.isEmpty()) {
+            showNoLogsMessage();
+            return;
+        }
+
+        List<EmotionLog> positiveLogs = new ArrayList<>();
+        for (EmotionLog log : logs) {
+            if (log.getScore() > 5) { // Above 5 is considered positive
+                positiveLogs.add(log);
+            }
+        }
+
+        if (positiveLogs.isEmpty()) {
+            Label noPosLabel = new Label("No positive logs found");
+            noPosLabel.setStyle("-fx-font-size: 16;");
+            HBox centerBox = new HBox(noPosLabel);
+            centerBox.setAlignment(Pos.CENTER);
+            centerBox.setPrefWidth(Double.MAX_VALUE);
+            logsContainer.getChildren().add(centerBox);
+            return;
+        }
+
+        positiveLogs.sort(new EmotionLog.EmotionLogComparator());
+        
+        // Display all positive logs
+        for (EmotionLog log : positiveLogs) {
+            VBox logCard = createLogPreviewCard(log);
+            logsContainer.getChildren().add(logCard);
+        }
+    }
+
+    private void showNoLogsMessage() {
+        Label emptyLabel = new Label("No logs found");
+        emptyLabel.setStyle("-fx-font-size: 16;");
+        HBox centerBox = new HBox(emptyLabel);
+        centerBox.setAlignment(Pos.CENTER);
+        centerBox.setPrefWidth(Double.MAX_VALUE);
+        logsContainer.getChildren().add(centerBox);
     }
 
     public void MostNegLogs(ActionEvent actionEvent) {
+        logsContainer.getChildren().clear();
+        List<EmotionLog> logs = EmotionTracker.mostNegativeDays();
+        for (EmotionLog log : logs) {
+            VBox logCard = createLogPreviewCard(log);
+            logsContainer.getChildren().add(logCard);
+        }
     }
 
     public void MostPosLogs(ActionEvent actionEvent) {
+        logsContainer.getChildren().clear();
+        List<EmotionLog> logs = EmotionTracker.mostPositiveDays();
+        for (EmotionLog log : logs) {
+            VBox logCard = createLogPreviewCard(log);
+            logsContainer.getChildren().add(logCard);
+        }
+
     }
-} 
+
+    public void ShowAll(ActionEvent actionEvent) {
+        logsContainer.getChildren().clear();
+        List<EmotionLog> logs = EmotionLogs.logs;
+        for (EmotionLog log : logs) {
+            VBox logCard = createLogPreviewCard(log);
+            logsContainer.getChildren().add(logCard);
+        }
+    }
+}

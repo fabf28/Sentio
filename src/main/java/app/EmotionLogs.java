@@ -19,7 +19,7 @@ public class EmotionLogs {
     private static final String FILE_NAME = "logs.json";
     public static final Scanner sc = new Scanner(System.in);
 
-    public static List<EmotionLog> loadLogsFromFile() {
+    public static void loadLogsFromFile() {
         //check if no file
         File f = new File(FILE_NAME);
         if (!(f.exists() && !f.isDirectory())) {
@@ -60,7 +60,6 @@ public class EmotionLogs {
                 throw new RuntimeException(e);
             }
         }
-        return logs;
     }
 
     public static void saveLogsToFile(){
