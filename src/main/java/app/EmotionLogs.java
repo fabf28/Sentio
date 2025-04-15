@@ -91,8 +91,14 @@ public class EmotionLogs {
     }
 
     public static void clearLogs() {
-        System.out.println();
         logs.clear();
+        // Overwrite the file with an empty JSON array
+        try (FileWriter file = new FileWriter(FILE_NAME)) {
+            file.write("[]");
+            file.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         System.out.println("Your logs have been cleared.");
     }
 

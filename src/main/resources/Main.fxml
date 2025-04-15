@@ -46,16 +46,15 @@
       <TextArea fx:id="WellnessPaneDetailBox" prefRowCount="3" />
     </VBox>
 
-    <!-- where we will log the users feelings-->
+    <!-- Log Feelings Pane (placeholder) to add: datetime, textbox -->
     <VBox fx:id="logPane" alignment="TOP_CENTER" spacing="10" visible="false">
         <padding>
             <Insets bottom="20" left="20" right="20" top="20" />
         </padding>
-        <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Journal" />
-        <ComboBox promptText="Most Positive" />
-        <VBox spacing="10">
-            <TextArea prefRowCount="3" promptText="Log" />
-        </VBox>
+        <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Log Feelings" />
+        <HBox alignment="CENTER" prefWidth="Infinity">
+            <Label text="This feature will be implemented later" />
+        </HBox>
         <Button onAction="#showMainPane" text="Back to Main" />
     </VBox>
 
@@ -71,8 +70,20 @@
             <Button text="Load Logs" onAction="#loadLogs" />
             <Button text="Clear Logs" onAction="#clearLogs" />
         </HBox>
+        <HBox spacing="10" alignment="CENTER">
+        <!--points to our wellness functions-->
+            <MenuButton fx:id="journalfunctionsDropdown" mnemonicParsing="false" text="Filters">
+                <items>
+                    <MenuItem fx:id="MostPos" mnemonicParsing="false" onAction="#MostPosLogs" text="Top 5 postive logs" />
+                    <MenuItem fx:id="MostNeg" mnemonicParsing="false" onAction="#MostNegLogs" text="Top 5 negative logs" />
+                    <MenuItem fx:id="AllPos" mnemonicParsing="false" onAction="#ShowAllPos" text="View all postive logs" />
+                    <MenuItem fx:id="AllNeg" mnemonicParsing="false" onAction="#ShowAllNeg" text="View all negative logs" />
+                    <MenuItem fx:id="Oldest" mnemonicParsing="false" onAction="#ShowOldest" text="View oldest log" />
+                </items>
+            </MenuButton>
+        </HBox>
         <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-            <VBox fx:id="logsContainer" spacing="10"> <!-- we will fill these wil logs for the user to view -->
+            <VBox fx:id="logsContainer" spacing="10" alignment="TOP_CENTER">
                 <padding>
                     <Insets top="10" right="10" bottom="10" left="10" />
                 </padding>

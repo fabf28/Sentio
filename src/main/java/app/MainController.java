@@ -10,6 +10,7 @@ import javafx.geometry.Pos;
 import java.time.format.DateTimeFormatter;
 import javafx.event.ActionEvent;
 import java.util.*;
+import javafx.scene.layout.HBox;
 
 public class MainController {
 
@@ -68,7 +69,7 @@ public class MainController {
 
         if(logsContainer.getChildren().isEmpty()) {
             Label notice = new Label("Try loading your journal or create new logs! :P");
-            notice.setStyle("-fx-background-color: #f0f0f0;");
+            notice.setStyle("-fx-background-color: #f0f0f0; -fx-font-size: 16; ");
             logsContainer.getChildren().add(notice);
         }
 
@@ -77,20 +78,25 @@ public class MainController {
 
     @FXML
     private void loadLogs() {
-        logsContainer.getChildren().clear(); // clear the container
+        logsContainer.getChildren().clear(); // Clear existing logs
         List<EmotionLog> logs = EmotionLogs.loadLogsFromFile();
-
+        
         if (logs.isEmpty()) {
             Label emptyLabel = new Label("No logs found");
             emptyLabel.setStyle("-fx-font-size: 16;");
-            logsContainer.getChildren().add(emptyLabel);
+            HBox centerBox = new HBox(emptyLabel);
+            centerBox.setAlignment(Pos.CENTER);
+            centerBox.setPrefWidth(Double.MAX_VALUE);
+            logsContainer.getChildren().add(centerBox);
             return;
         }
+
         // Sort logs by date and time
         logs.sort(new EmotionLog.EmotionLogComparator());
 
         for (EmotionLog log : logs) {
-            VBox logCard = createLogPreviewCard(log); // create a preview for each log before the user clicks
+            // Create a preview card for each log
+            VBox logCard = createLogPreviewCard(log);
             logsContainer.getChildren().add(logCard);
         }
     }
@@ -216,5 +222,20 @@ public class MainController {
         } catch (Exception e) {
             WellnessPaneDetailBox.setText("Error calculating positive streaks: " + e.getMessage());
         }
+    }
+
+    public void ShowOldest(ActionEvent actionEvent) {
+    }
+
+    public void ShowAllNeg(ActionEvent actionEvent) {
+    }
+
+    public void ShowAllPos(ActionEvent actionEvent) {
+    }
+
+    public void MostNegLogs(ActionEvent actionEvent) {
+    }
+
+    public void MostPosLogs(ActionEvent actionEvent) {
     }
 } 
