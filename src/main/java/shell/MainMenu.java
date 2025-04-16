@@ -10,11 +10,13 @@ import util.Writer;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 
 public class MainMenu {
     public static void main(String[] args) throws ModelException, TranslateException, IOException {
 
+        Scanner sc = new Scanner(System.in);
         while (true) {//continuous loop
             System.out.println("\n--- Emotional Wellness Tracker ---");//menu line output
             System.out.println("1. Load Logs");
@@ -33,7 +35,10 @@ public class MainMenu {
                     System.out.println("\n --- select option 3 to view logs ---");
                     break;
                 case 2:
-                    EmotionLogs.logFeelings();
+                    System.out.println("\n ---- Log your Feelings :) ---");//menu line output
+                    System.out.print("Enter your Feelings: ");//menu line output
+                    String feelings = sc.nextLine();  //scanner stores the string of text user inputs on how they're feeling
+                    EmotionLogs.logFeelings(feelings);
                     break;
                 case 3:
                     ArrayList<EmotionLog> logs = EmotionLogs.getLogs();

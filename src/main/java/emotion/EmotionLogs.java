@@ -32,13 +32,9 @@ public class EmotionLogs {
         return logs;
     }
 
-    public static void logFeelings() throws ModelException, TranslateException, IOException {
+    public static void logFeelings(String feelings) throws ModelException, TranslateException, IOException {
         LocalDate date = LocalDate.now();
         LocalTime time = LocalTime.now();
-
-        System.out.println("\n ---- Log your Feelings :) ---");//menu line output
-        System.out.print("Enter your Feelings: ");//menu line output
-        String feelings = sc.nextLine();  //scanner stores the string of text user inputs on how they're feeling
 
         EmotionLog logEntry = new EmotionLog(date.toString(), time.toString(), feelings); //Hashmap initialization
 

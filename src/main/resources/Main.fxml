@@ -28,7 +28,7 @@
         <Button onAction="#loadLogs" text="Load Logs" />
     </VBox>
 
-    <!-- Wellness Assessment Pane -->
+       <!-- Wellness Assessment Pane -->
     <VBox fx:id="wellnessPane" alignment="TOP_CENTER" spacing="10" visible="false">
         <padding>
             <Insets bottom="20" left="20" right="20" top="20" />
@@ -53,11 +53,31 @@
         <padding>
             <Insets bottom="20" left="20" right="20" top="20" />
         </padding>
-        <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Log Feelings" />
-        <HBox alignment="CENTER" prefWidth="Infinity">
-            <Label text="This feature will be implemented later" />
-        </HBox>
-        <Button onAction="#showMainPane" text="Back to Main" />
+      <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Log Feelings" />
+      <StackPane prefHeight="150.0" prefWidth="200.0">
+         <children>
+            <VBox fx:id="loggingContainer" alignment="TOP_CENTER" spacing="10">
+               <padding>
+                  <Insets bottom="20" left="20" right="20" top="20" />
+               </padding>
+               <children>
+                  <Label text="Enter your feelings:" />
+                  <TextArea fx:id="feelings" prefHeight="200.0" prefWidth="200.0" />
+                  <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#submitFeelings" text="Submit" textAlignment="RIGHT" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <HBox fx:id="submittedContainer" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" visible="false">
+               <children>
+                  <Label fx:id="submitMsg" text="Loading..." />
+               </children>
+            </HBox>
+         </children>
+      </StackPane>
+        <Button onAction="#resetLogPane" text="Back to Main" />
     </VBox>
 
     <!-- View Logs Pane -->

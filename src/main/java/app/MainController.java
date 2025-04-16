@@ -4,6 +4,8 @@ import emotion.EmotionLog;
 import emotion.EmotionLogs;
 import emotion.EmotionTracker;
 import enums.GUIState;
+import ai.djl.ModelException;
+import ai.djl.translate.TranslateException;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.*;
@@ -11,6 +13,10 @@ import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import javafx.event.ActionEvent;
 import java.util.*;
@@ -25,6 +31,8 @@ public class MainController {
     @FXML private VBox logPane;
     @FXML private VBox journalPane;
     @FXML private VBox logsContainer;
+    @FXML private VBox loggingContainer;
+    @FXML private HBox submittedContainer;
     @FXML private TextArea WellnessPaneDetailBox;
 
     private GUIState currentState;
@@ -47,6 +55,20 @@ public class MainController {
         updatePaneVisibility();
     }
 
+    @FXML
+    private MenuItem LongestPosStreak;
+
+    @FXML
+    private MenuButton functionsDropdown;
+
+
+    @FXML
+    private TextArea feelings;
+
+    @FXML
+    private Label submitMsg;
+
+    // basically visibility toggles - Will change to be ENUM instead (yay so we can fill a fulfillment) and just toggle between the pane states
     @FXML
     private void showMainPane() {
         setState(GUIState.MAIN);
@@ -371,5 +393,25 @@ public class MainController {
             VBox logCard = createLogPreviewCard(log);
             logsContainer.getChildren().add(logCard);
         }
+    }
+
+    public void submitFeelings(){
+        loggingContainer.setVisible(false);
+        submittedContainer.setVisible(true);
+        String entry = feelings.getText();
+        try {
+            EmotionLogs.logFeelings(entry);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        submitMsg.setText("Feelings submitted");
+    }
+
+    public void resetLogPane(){
+        feelings.setText("");
+        submittedContainer.setVisible(false);
+        loggingContainer.setVisible(true);
+        submitMsg.setText("Loading...");
+        showMainPane();
     }
 }
