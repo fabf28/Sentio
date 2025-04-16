@@ -22,51 +22,60 @@ public class Sentiment {
         Criteria<String, Classifications> criteria =
                 Criteria.builder()
                         .setTypes(String.class, Classifications.class)
-                        .optModelUrls("djl://ai.djl.huggingface.pytorch/distilbert-base-uncased-finetuned-sst-2-english")
+                        .optModelUrls("djl://ai.djl.huggingface.pytorch/nlptown/bert-base-multilingual-uncased-sentiment")
                         .optEngine("PyTorch")
                         .optTranslatorFactory(new TextClassificationTranslatorFactory())
                         .optProgress(new ProgressBar())
                         .build();
         model = criteria.loadModel();
         predictor = model.newPredictor();
-
     }
 
     public static double getSentiment(String text) throws IOException, ModelException, TranslateException {
-
         loadSentimentModel();
 
         Classifications res = predictor.predict(text);
 
-        double input_start = 0;
-        double input_end = 1;
+        // this model out puts star ratings and confidence levels based on proboalities
+        // retrive the star class with the greatest probability
+        String rating = res.best().getClassName();
+        int stars = Integer.parseInt(rating.substring(0, 1));
+        double confidence = res.best().getProbability();
 
-        // get the probability from classification object
-        double negPb = res.get("NEGATIVE").getProbability();
-        double posPb = res.get("POSITIVE").getProbability();
-
-        double input = Math.max(negPb, posPb) - Math.min(negPb, posPb);
-
-        // set output range depending on whether the sentiment is more negative or positive
-        double output_start = input == (negPb - posPb) ? 0 : 5;
-        double output_end = input == (negPb - posPb) ? 5 : 10;
-
-        // code from https://rosettacode.org/wiki/Map_range#Java
-        // map to scale of 1-10
-        double output = output_start + ((input - input_start)*(output_end - output_start))/(input_end - input_start);
-
-
-        // if negative, closer to 0 is more negative
-        if (input == (negPb-posPb)) {
-            output = 5 - output;
+        double baseScore;
+        switch (stars) {
+            case 1: // very negative
+                baseScore = 1.0;
+                break;
+            case 2: // negative
+                baseScore = 3.0;
+                break;
+            case 3: // neutral
+                baseScore = 5.0;
+                break;
+            case 4: // positive
+                baseScore = 7.0;
+                break;
+            case 5: // pery positive
+                baseScore = 9.0;
+                break;
+            default:
+                baseScore = 5.0; // default to neutral
         }
 
-        return output;
+        // adjust score based on probability level
+        // higher level score should move towards extremes (0-1) range between each base rating
+        // Lower confidence moves score towards neutral
+        double confidenceAdjustment = (confidence - 0.5) * 2.0; // subtract 0.5 to center to score around 0 and add it to the base score
+        double finalScore = baseScore + confidenceAdjustment;
 
+        finalScore = Math.max(0.0, Math.min(10.0, finalScore));
+
+
+        return Math.round(finalScore * 10.0) / 10.0; // round to 1 decimal place for simplicity
     }
 
-    // Make sure to close the model and predictor when done to release resources
-    // clean up hook to optimize run time - so model file is loaded every time
+    // clean up
     static {
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             if (predictor != null) {
