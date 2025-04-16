@@ -26,8 +26,6 @@ public class MainController {
     @FXML private VBox journalPane;
     @FXML private VBox logsContainer;
     @FXML private TextArea WellnessPaneDetailBox;
-    @FXML private MenuItem TotalNegDays;
-    @FXML private MenuItem TotalPosDays;
 
     private GUIState currentState;
 

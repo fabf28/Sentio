@@ -25,6 +25,7 @@
         <Button onAction="#showWellnessPane" text="View Wellness" />
         <Button onAction="#showLogPane" text="Log Feelings" />
         <Button onAction="#showJournalPane" text="View Logs" />
+        <Button onAction="#loadLogs" text="Load Logs" />
     </VBox>
 
     <!-- Wellness Assessment Pane -->
