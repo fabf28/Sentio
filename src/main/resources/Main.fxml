@@ -29,16 +29,32 @@
       </HBox>
       <StackPane prefHeight="600.0" prefWidth="800.0">
           <!-- Main Pane -->
-          <VBox fx:id="mainPane" alignment="TOP_CENTER" spacing="10">
+          <VBox fx:id="mainPane" alignment="TOP_CENTER" spacing="20">
               <padding>
                   <Insets bottom="20" left="20" right="20" top="20" />
               </padding>
-              <HBox alignment="CENTER" spacing="20" />
-              <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Welcome User" />
-              <Button onAction="#showWellnessPane" text="View Wellness" />
-              <Button onAction="#showLogPane" text="Log Feelings" />
-              <Button onAction="#showJournalPane" text="View Logs" />
-              <Button onAction="#loadLogs" text="Load Logs" />
+              <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Welcome to Sentio" />
+              
+              <!-- Spacer VBox that grows to push buttons to bottom -->
+              <VBox VBox.vgrow="ALWAYS" alignment="CENTER">
+                  <!-- Message for when graph isn't shown -->
+                  <Label fx:id="graphPlaceholder" alignment="CENTER" textAlignment="CENTER"
+                         style="-fx-font-size: 16; -fx-text-fill: #757575; -fx-font-style: italic;" 
+                         text="Continue logging over multiple days to unlock more features" 
+                         visible="false" wrapText="true" maxWidth="400" />
+              </VBox>
+              
+              <!-- 2x2 Grid of Buttons -->
+              <VBox alignment="BOTTOM_CENTER" spacing="10">
+                  <HBox alignment="CENTER" spacing="20">
+                      <Button prefWidth="150" prefHeight="40" onAction="#showWellnessPane" text="View Wellness" />
+                      <Button prefWidth="150" prefHeight="40" onAction="#showLogPane" text="Log Feelings" />
+                  </HBox>
+                  <HBox alignment="CENTER" spacing="20">
+                      <Button prefWidth="150" prefHeight="40" onAction="#showJournalPane" text="View Logs" />
+                      <Button prefWidth="150" prefHeight="40" onAction="#loadLogs" text="Load Logs" />
+                  </HBox>
+              </VBox>
           </VBox>
 
           <!-- Wellness Assessment Pane -->
@@ -61,7 +77,6 @@
                       <MenuItem fx:id="TotalNegDays" mnemonicParsing="false" onAction="#TotalNegativeEntries" text="Total Negative Days" />
                   </items>
               </MenuButton>
-              <Label style="-fx-font-size: 18;" text="POSITIVE" />
               <TextArea fx:id="WellnessPaneDetailBox" prefRowCount="3" />
           </VBox>
 
@@ -112,6 +127,7 @@
               <HBox alignment="CENTER" spacing="10">
                   <Button onAction="#loadLogs" text="Load Logs" />
                   <Button onAction="#clearLogs" text="Clear Logs" />
+                  <Button onAction="#saveLogs" text="Save Logs" />
               </HBox>
               <HBox alignment="CENTER" spacing="10">
                   <MenuButton fx:id="journalfunctionsDropdown" mnemonicParsing="false" text="Filters">

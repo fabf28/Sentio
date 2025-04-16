@@ -4,8 +4,6 @@ import emotion.EmotionLog;
 import emotion.EmotionLogs;
 import emotion.EmotionTracker;
 import enums.GUIState;
-import ai.djl.ModelException;
-import ai.djl.translate.TranslateException;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.*;
@@ -19,14 +17,12 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.layout.Priority;
 import javafx.scene.chart.CategoryAxis;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import javafx.event.ActionEvent;
 import java.util.*;
 import javafx.scene.layout.HBox;
 import util.Reader;
 import util.Writer;
-import java.util.stream.Collectors;
 
 public class MainController {
 
@@ -42,6 +38,7 @@ public class MainController {
     @FXML private Label submitMsg;
     @FXML private Label dateRangeLabel;
     @FXML private Label currentDate;
+    @FXML private Label graphPlaceholder;
     
     private LineChart<String, Number> mainChart;
     private LineChart<String, Number> wellnessChart;
@@ -60,7 +57,7 @@ public class MainController {
         setupCharts();
         updatePaneVisibility();
         
-        // set current date in the navigation bar
+        // Set current date in the navigation bar
         currentDate.setText(LocalDate.now().format(CURRENT_DATE_FORMATTER));
     }
 
@@ -70,7 +67,7 @@ public class MainController {
         CategoryAxis xAxisWellness = new CategoryAxis();
         NumberAxis yAxisWellness = new NumberAxis(0, 10, 1);
         
-        // create the charts
+        // Create the charts
         mainChart = new LineChart<>(xAxisMain, yAxisMain);
         wellnessChart = new LineChart<>(xAxisWellness, yAxisWellness);
 
@@ -84,12 +81,7 @@ public class MainController {
         VBox.setVgrow(wellnessChart, Priority.ALWAYS);
 
         updateAllDates();
-        if (!allDates.isEmpty()) {
-            currentStartDate = allDates.get(0);
-        }
-        
-        // Initial update
-        updateCharts();
+        updateMainChartVisibility();
     }
     
     private void configureChart(LineChart<String, Number> chart, String title) {
@@ -305,11 +297,12 @@ public class MainController {
     private void loadLogs() {
         logsContainer.getChildren().clear();
 
-        // load logs from CSV
+        // Load logs from CSV
         Reader.readFromCSV();
 
         refreshLogsDisplay();
-        updateCharts();
+        updateAllDates();
+        updateMainChartVisibility();
     }
 
     private void refreshLogsDisplay() {
@@ -606,7 +599,8 @@ public class MainController {
         String entry = feelings.getText();
         try {
             EmotionLogs.logFeelings(entry);
-            updateCharts(); // Update charts when new feeling is logged
+            updateAllDates();
+            updateMainChartVisibility();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -639,5 +633,20 @@ public class MainController {
         alert.setHeaderText("Message");
         alert.setContentText(text);
         alert.showAndWait();
+    }
+
+    private void updateMainChartVisibility() {
+        boolean hasMultipleDays = allDates.size() > 1;
+        mainChart.setVisible(hasMultipleDays);
+        mainChart.setManaged(hasMultipleDays);
+        graphPlaceholder.setVisible(!hasMultipleDays);
+        graphPlaceholder.setManaged(!hasMultipleDays);
+        
+        if (hasMultipleDays) {
+            if (!allDates.isEmpty()) {
+                currentStartDate = allDates.get(0);
+            }
+            updateCharts();
+        }
     }
 }
