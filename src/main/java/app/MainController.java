@@ -34,6 +34,8 @@ public class MainController {
     @FXML private VBox loggingContainer;
     @FXML private HBox submittedContainer;
     @FXML private TextArea WellnessPaneDetailBox;
+    @FXML private TextArea feelings;
+    @FXML private Label submitMsg;
 
     private GUIState currentState;
 
@@ -55,18 +57,6 @@ public class MainController {
         updatePaneVisibility();
     }
 
-    @FXML
-    private MenuItem LongestPosStreak;
-
-    @FXML
-    private MenuButton functionsDropdown;
-
-
-    @FXML
-    private TextArea feelings;
-
-    @FXML
-    private Label submitMsg;
 
     // basically visibility toggles - Will change to be ENUM instead (yay so we can fill a fulfillment) and just toggle between the pane states
     @FXML
@@ -89,34 +79,29 @@ public class MainController {
     private void showJournalPane() {
         setState(GUIState.JOURNAL);
 
-        if(logsContainer.getChildren().isEmpty()) {
-            Label notice = new Label("Try loading your journal or create new logs! :P");
-            notice.setStyle("-fx-background-color: #f0f0f0; -fx-font-size: 16; ");
-            logsContainer.getChildren().add(notice);
-        }
+        refreshLogsDisplay();
     }
 
     @FXML
     private void loadLogs() {
-        // don't load if logs have already been loaded
-        if(logsContainer.getChildren().size()>2) {
-            return;
-        }
-        logsContainer.getChildren().clear(); // Clear existing logs
+        logsContainer.getChildren().clear();
+        
+        // load logs from CSV
         Reader.readFromCSV();
+
+        refreshLogsDisplay();
+    }
+
+    private void refreshLogsDisplay() {
+        logsContainer.getChildren().clear();
         List<EmotionLog> logs = EmotionLogs.logs;
         
         if (logs.isEmpty()) {
-            Label emptyLabel = new Label("No logs found");
-            emptyLabel.setStyle("-fx-font-size: 16;");
-            HBox centerBox = new HBox(emptyLabel);
-            centerBox.setAlignment(Pos.CENTER);
-            centerBox.setPrefWidth(Double.MAX_VALUE);
-            logsContainer.getChildren().add(centerBox);
+            showNoLogsMessage();
             return;
         }
 
-        // sort logs by date and time
+        // Sort logs by date and time
         logs.sort(new EmotionLog.EmotionLogComparator());
 
         for (EmotionLog log : logs) {
@@ -413,5 +398,15 @@ public class MainController {
         loggingContainer.setVisible(true);
         submitMsg.setText("Loading...");
         showMainPane();
+    }
+
+    @FXML
+    private void saveLogs() {
+        Writer.writeToCSV(EmotionLogs.getLogs());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Save Logs");
+        alert.setHeaderText(null);
+        alert.setContentText("Logs have been saved successfully!");
+        alert.showAndWait();
     }
 }

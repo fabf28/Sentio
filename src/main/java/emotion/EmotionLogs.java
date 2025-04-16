@@ -37,7 +37,6 @@ public class EmotionLogs {
         LocalTime time = LocalTime.now();
 
         EmotionLog logEntry = new EmotionLog(date.toString(), time.toString(), feelings); //Hashmap initialization
-
         logs.add(logEntry);
         System.out.println("Log Feelings successfully added.");
 
