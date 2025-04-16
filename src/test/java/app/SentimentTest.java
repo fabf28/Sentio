@@ -2,6 +2,9 @@ package app;
 
 import ai.djl.ModelException;
 import ai.djl.translate.TranslateException;
+import emotion.EmotionLog;
+import emotion.EmotionLogs;
+import emotion.Sentiment;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

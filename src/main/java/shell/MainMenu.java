@@ -1,0 +1,68 @@
+package shell;
+
+import ai.djl.ModelException;
+import ai.djl.translate.TranslateException;
+import emotion.EmotionLog;
+import emotion.EmotionLogs;
+import emotion.EmotionTracker;
+import util.Reader;
+import util.Writer;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+
+public class MainMenu {
+    static final Scanner sc = new Scanner(System.in);// sets scanner for user input for the menu
+
+    public static void main(String[] args) throws ModelException, TranslateException, IOException {
+
+        while (true) {//continuous loop
+            System.out.println("\n--- Emotional Wellness Tracker ---");//menu line output
+            System.out.println("1. Load Logs");
+            System.out.println("2. Log Feelings");
+            System.out.println("3. View Logs");
+            System.out.println("4. View Emotional Wellness");
+            System.out.println("5. Save Logs");
+            System.out.println("6. Clear Logs");
+            System.out.println("7. Exit");
+            System.out.print("Please Enter your choice: ");
+            int choice = EmotionTracker.getUserInput();
+
+            switch (choice) {
+                case 1:
+                    Reader.readFromCSV();
+                    break;
+                case 2:
+                    EmotionLogs.logFeelings();
+                    break;
+                case 3:
+                    ArrayList<EmotionLog> logs = EmotionLogs.getLogs();
+                    System.out.println("\n ---Emotional Wellness Tracker ---");//menu line output
+                    for(EmotionLog logEntry : logs) {
+                        System.out.println("Date: " + logEntry.getDate() + " |Mood: " + logEntry.getScore());//gets the date of the log entry and the sentimentScore the user input
+                        System.out.println("Log of Feelings: " + logEntry.getEntry());//prints out the feeling input the user put at first
+                        System.out.println("------------End of Log for the Date: " +logEntry.getDate() + " at the time of: "+logEntry.getTime() +"------------");
+                    }
+                    break;
+                case 4:
+                    WellnessAnalyzer.viewWellness();
+                    break;
+                case 5:
+                    Writer.writeToCSV(EmotionLogs.logs);
+                    break;
+                case 6:
+                    EmotionLogs.clearLogs();
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please Try again and input a valid option.");
+
+
+            }
+        }
+
+    }
+}
+
+

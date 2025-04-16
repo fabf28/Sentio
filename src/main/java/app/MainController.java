@@ -1,5 +1,8 @@
 package app;
 
+import emotion.EmotionLog;
+import emotion.EmotionLogs;
+import emotion.EmotionTracker;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.*;
@@ -11,6 +14,8 @@ import java.time.format.DateTimeFormatter;
 import javafx.event.ActionEvent;
 import java.util.*;
 import javafx.scene.layout.HBox;
+import util.Reader;
+import util.Writer;
 
 public class MainController {
 
@@ -42,6 +47,7 @@ public class MainController {
         wellnessPane.setVisible(false);
         logPane.setVisible(false);
         journalPane.setVisible(false);
+        Writer.writeToCSV(EmotionLogs.logs);
     }
 
     @FXML
@@ -83,7 +89,7 @@ public class MainController {
             return;
         }
         logsContainer.getChildren().clear(); // Clear existing logs
-        EmotionLogs.loadLogsFromFile();
+        Reader.readFromCSV();
         List<EmotionLog> logs = EmotionLogs.logs;
         
         if (logs.isEmpty()) {
