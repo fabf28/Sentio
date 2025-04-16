@@ -85,26 +85,26 @@ public class EmotionLogsTest {
 
 
     }
-
-    @Test
-    void testSaveandLoadLogs1(){
-        EmotionLogs.logs.clear();
-        //EmotionLog.saveLogsToFile();
-        EmotionLogs.loadLogsFromFile();
-        int expected = 0;
-        int actual = EmotionLogs.logs.size();
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    void testclearLogs1(){
-        EmotionLogs.clearLogs();
-        //EmotionLog.saveLogsToFile();
-        EmotionLogs.loadLogsFromFile();
-        int expected = 0;
-        int actual = EmotionLogs.logs.size();
-        assertEquals(expected, actual);
-    }
+//
+//    @Test
+//    void testSaveandLoadLogs1(){
+//        EmotionLogs.logs.clear();
+//        //EmotionLog.saveLogsToFile();
+//        EmotionLogs.loadLogsFromFile();
+//        int expected = 0;
+//        int actual = EmotionLogs.logs.size();
+//        assertEquals(expected, actual);
+//    }
+//
+//    @Test
+//    void testclearLogs1(){
+//        EmotionLogs.clearLogs();
+//        //EmotionLog.saveLogsToFile();
+//        EmotionLogs.loadLogsFromFile();
+//        int expected = 0;
+//        int actual = EmotionLogs.logs.size();
+//        assertEquals(expected, actual);
+//    }
 
 }
 

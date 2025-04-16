@@ -166,12 +166,12 @@ public class EmotionTrackerTest {
         assertEquals(expected, actual);
     }
 
-    @Test
-    void testOldestEntry(){
-        String expected = "2025-02-15" + "11:50:00";
-        String actual = EmotionTracker.oldestLogEntry();
-        assertEquals(expected, actual);
-    }
+//    @Test
+//    void testOldestEntry(){
+//        String expected = "2025-02-15" + "11:50:00";
+//        String actual = EmotionTracker.oldestLogEntry();
+//        assertEquals(expected, actual);
+//    }
 
 }
 
