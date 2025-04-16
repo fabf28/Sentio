@@ -96,20 +96,37 @@ public class MainController {
     private void configureChart(LineChart<String, Number> chart, String title) {
         chart.setTitle(title);
         chart.setCreateSymbols(true);
-        chart.setAnimated(true);
+        chart.setAnimated(false);
         chart.setLegendVisible(false);
         chart.getXAxis().setLabel("Date");
         chart.getYAxis().setLabel("Mood Score");
         chart.setMinHeight(200);
-        chart.setStyle("-fx-background-color: white;");
+        chart.setStyle("-fx-background-color: transparent;");
         
         // style the chart
         chart.getXAxis().setTickLabelRotation(45);
         chart.getXAxis().setTickLabelGap(10);
+        chart.getXAxis().setStyle("-fx-text-fill: #2b231b;");
+        chart.getYAxis().setStyle("-fx-text-fill: #2b231b;");
+        
+        // set the line color and style
+        chart.lookupAll(".chart-series-line").forEach(node -> 
+            node.setStyle("-fx-stroke: #2b231b; -fx-stroke-width: 2px;")
+        );
+        
+        // set the line colors
+        chart.lookupAll(".chart-line-symbol").forEach(node ->
+            node.setStyle("-fx-background-color: #2b231b, white; -fx-background-insets: 0, 2;")
+        );
 
         chart.setVerticalGridLinesVisible(true);
         chart.setHorizontalGridLinesVisible(true);
         chart.setVerticalZeroLineVisible(false);
+
+        chart.lookupAll(".axis").forEach(node ->
+            node.setStyle("-fx-tick-label-fill: #2b231b;")
+        );
+        chart.lookup(".chart-title").setStyle("-fx-text-fill: #2b231b;");
     }
     
     private void updateAllDates() {
@@ -184,10 +201,10 @@ public class MainController {
 
         wellnessChart.getData().add(wellnessSeries);
 
-        String lineStyle = "-fx-stroke: #2196f3; -fx-stroke-width: 2px;";
+        String lineStyle = "-fx-stroke: #2b231b; -fx-stroke-width: 2px;";
         wellnessSeries.getNode().setStyle(lineStyle);
         
-        String pointStyle = "-fx-background-color: #2196f3, white; -fx-background-insets: 0, 2; -fx-background-radius: 5px; -fx-padding: 5px;";
+        String pointStyle = "-fx-background-color: #2b231b, white; -fx-background-insets: 0, 2; -fx-background-radius: 5px; -fx-padding: 5px;";
         for (XYChart.Data<String, Number> data : wellnessSeries.getData()) {
             if (data.getNode() != null && data.getYValue() != null) {
                 data.getNode().setStyle(pointStyle);
@@ -252,10 +269,10 @@ public class MainController {
         
         mainChart.getData().add(mainSeries);
 
-        String lineStyle = "-fx-stroke: #2196f3; -fx-stroke-width: 2px;";
+        String lineStyle = "-fx-stroke: #2b231b; -fx-stroke-width: 2px;";
         mainSeries.getNode().setStyle(lineStyle);
         
-        String pointStyle = "-fx-background-color: #2196f3, white; -fx-background-insets: 0, 2; -fx-background-radius: 5px; -fx-padding: 5px;";
+        String pointStyle = "-fx-background-color: #2b231b, white; -fx-background-insets: 0, 2; -fx-background-radius: 5px; -fx-padding: 5px;";
         for (XYChart.Data<String, Number> data : mainSeries.getData()) {
             if (data.getNode() != null && data.getYValue() != null) {
                 data.getNode().setStyle(pointStyle);
@@ -274,7 +291,6 @@ public class MainController {
         currentState = newState;
         updatePaneVisibility();
     }
-
 
     @FXML
     private void showMainPane() {
@@ -352,12 +368,12 @@ public class MainController {
 
     private VBox createLogPreviewCard(EmotionLog log) {
         VBox card = new VBox(5);
-        card.setStyle("-fx-background-color: #f0f0f0; -fx-padding: 10; -fx-background-radius: 5;");
+        card.setStyle("-fx-background-color: #f8efc2; -fx-padding: 10; -fx-background-radius: 5;");
         card.setPrefWidth(logsContainer.getWidth() - 20);
         String dateStr = log.getDate().format(DateTimeFormatter.ofPattern("MMM dd, yyyy"));
         String timeStr = log.getTime().format(DateTimeFormatter.ofPattern("HH:mm"));
         Label dateTimeLabel = new Label(dateStr + " at " + timeStr);
-        dateTimeLabel.setStyle("-fx-font-weight: bold;");
+        dateTimeLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: #2b231b");
 
         // this creates preview of the entry (first 50 characters)
         String previewText = log.getEntry();
@@ -365,9 +381,11 @@ public class MainController {
             previewText = previewText.substring(0, 47) + "...";
         }
         Label previewLabel = new Label(previewText);
+        previewLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: #2b231b");
 
         // add sentiment score - for now we will round it to 2 decimal places (change?)
         Label scoreLabel = new Label(String.format("Mood Score: %.1f", log.getScore()));
+        scoreLabel.setStyle(" -fx-text-fill: #2b231b");
         
         card.getChildren().addAll(dateTimeLabel, previewLabel, scoreLabel);
 
@@ -512,6 +530,7 @@ public class MainController {
 
         VBox logCard = createLogPreviewCard(oldestLog);
         logsContainer.getChildren().add(logCard);
+        updateStatus("Showing oldest entry");
     }
 
     public void ShowAllNeg(ActionEvent actionEvent) {
@@ -545,6 +564,8 @@ public class MainController {
             VBox logCard = createLogPreviewCard(log);
             logsContainer.getChildren().add(logCard);
         }
+
+        updateStatus("Showing all negative logs");
     }
 
     public void ShowAllPos(ActionEvent actionEvent) {
@@ -580,11 +601,13 @@ public class MainController {
             VBox logCard = createLogPreviewCard(log);
             logsContainer.getChildren().add(logCard);
         }
+
+        updateStatus("Showing all positive logs");
     }
 
     private void showNoLogsMessage() {
         Label emptyLabel = new Label("No logs found");
-        emptyLabel.setStyle("-fx-font-size: 16;");
+        emptyLabel.setStyle("-fx-font-size: 16; -fx-text-fill: #2b231b");
         HBox centerBox = new HBox(emptyLabel);
         centerBox.setAlignment(Pos.CENTER);
         centerBox.setPrefWidth(Double.MAX_VALUE);
@@ -598,6 +621,8 @@ public class MainController {
             VBox logCard = createLogPreviewCard(log);
             logsContainer.getChildren().add(logCard);
         }
+
+        updateStatus("Showing most negative logs");
     }
 
     public void MostPosLogs(ActionEvent actionEvent) {
@@ -607,6 +632,7 @@ public class MainController {
             VBox logCard = createLogPreviewCard(log);
             logsContainer.getChildren().add(logCard);
         }
+        updateStatus("Showing most positive logs");
 
     }
 
@@ -617,6 +643,8 @@ public class MainController {
             VBox logCard = createLogPreviewCard(log);
             logsContainer.getChildren().add(logCard);
         }
+
+        updateStatus("");
     }
 
     public void submitFeelings() {
