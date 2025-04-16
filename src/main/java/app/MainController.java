@@ -624,7 +624,7 @@ public class MainController {
 
         if (negativeLogs.isEmpty()) {
             Label noNegLabel = new Label("No negative logs found");
-            noNegLabel.setStyle("-fx-font-size: 16;");
+            noNegLabel.setStyle("-fx-font-size: 16; -fx-text-fill: #2b231b");
             HBox centerBox = new HBox(noNegLabel);
             centerBox.setAlignment(Pos.CENTER);
             centerBox.setPrefWidth(Double.MAX_VALUE);
@@ -664,7 +664,7 @@ public class MainController {
 
         if (positiveLogs.isEmpty()) {
             Label noPosLabel = new Label("No positive logs found");
-            noPosLabel.setStyle("-fx-font-size: 16;");
+            noPosLabel.setStyle("-fx-font-size: 16; -fx-text-fill: #2b231b");
             HBox centerBox = new HBox(noPosLabel);
             centerBox.setAlignment(Pos.CENTER);
             centerBox.setPrefWidth(Double.MAX_VALUE);
