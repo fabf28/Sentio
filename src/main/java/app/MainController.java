@@ -31,14 +31,12 @@ public class MainController {
     @FXML private VBox logPane;
     @FXML private VBox journalPane;
     @FXML private VBox logsContainer;
-    @FXML private VBox loggingContainer;
-    @FXML private HBox submittedContainer;
     @FXML private TextArea WellnessPaneDetailBox;
     @FXML private TextArea feelings;
-    @FXML private Label submitMsg;
     @FXML private Label dateRangeLabel;
     @FXML private Label currentDate;
     @FXML private Label graphPlaceholder;
+    @FXML private Label statusLabel;
     
     private LineChart<String, Number> mainChart;
     private LineChart<String, Number> wellnessChart;
@@ -61,13 +59,21 @@ public class MainController {
         currentDate.setText(LocalDate.now().format(CURRENT_DATE_FORMATTER));
     }
 
+    /**
+     *
+     * @param message
+     */
+    private void updateStatus(String message) {
+        statusLabel.setText(message);
+    }
+
     private void setupCharts() {
+        // use category axis for the dates
         CategoryAxis xAxisMain = new CategoryAxis();
         NumberAxis yAxisMain = new NumberAxis(0, 10, 1);
         CategoryAxis xAxisWellness = new CategoryAxis();
         NumberAxis yAxisWellness = new NumberAxis(0, 10, 1);
-        
-        // Create the charts
+
         mainChart = new LineChart<>(xAxisMain, yAxisMain);
         wellnessChart = new LineChart<>(xAxisWellness, yAxisWellness);
 
@@ -87,7 +93,7 @@ public class MainController {
     private void configureChart(LineChart<String, Number> chart, String title) {
         chart.setTitle(title);
         chart.setCreateSymbols(true);
-        chart.setAnimated(false);
+        chart.setAnimated(true);
         chart.setLegendVisible(false);
         chart.getXAxis().setLabel("Date");
         chart.getYAxis().setLabel("Mood Score");
@@ -96,9 +102,8 @@ public class MainController {
         
         // style the chart
         chart.getXAxis().setTickLabelRotation(45);
-        ((CategoryAxis) chart.getXAxis()).setTickLabelGap(10);
+        chart.getXAxis().setTickLabelGap(10);
 
-        ((CategoryAxis) chart.getXAxis()).setGapStartAndEnd(false);
         chart.setVerticalGridLinesVisible(true);
         chart.setHorizontalGridLinesVisible(true);
         chart.setVerticalZeroLineVisible(false);
@@ -271,24 +276,27 @@ public class MainController {
     @FXML
     private void showMainPane() {
         setState(GUIState.MAIN);
-        Writer.writeToCSV(EmotionLogs.logs);
         updateCharts();
+        updateStatus("");
     }
 
     @FXML
     private void showWellnessPane() {
         setState(GUIState.WELLNESS);
         updateWellnessChart();
+        updateStatus("");
     }
 
     @FXML
     private void showLogPane() {
         setState(GUIState.LOG);
+        updateStatus("");
     }
 
     @FXML
     private void showJournalPane() {
         setState(GUIState.JOURNAL);
+        updateStatus("");
 
         refreshLogsDisplay();
     }
@@ -316,6 +324,7 @@ public class MainController {
 
         // Sort logs by date and time
         logs.sort(new EmotionLog.EmotionLogComparator());
+        updateStatus("Logs loaded!");
 
         for (EmotionLog log : logs) {
             // Create a preview card for each log
@@ -403,6 +412,7 @@ public class MainController {
             logsContainer.getChildren().clear();
             showNoLogsMessage();
         }
+        updateStatus("Logs cleared!");
     }
 
     @FXML
@@ -593,26 +603,18 @@ public class MainController {
         }
     }
 
-    public void submitFeelings(){
-        loggingContainer.setVisible(false);
-        submittedContainer.setVisible(true);
+    public void submitFeelings() {
         String entry = feelings.getText();
         try {
             EmotionLogs.logFeelings(entry);
             updateAllDates();
             updateMainChartVisibility();
+            feelings.clear();
+            statusLabel.setText("Feelings submitted successfully");
         } catch (Exception e) {
             e.printStackTrace();
+            statusLabel.setText("Error submitting feelings: " + e.getMessage());
         }
-        submitMsg.setText("Feelings submitted");
-    }
-
-    public void resetLogPane(){
-        feelings.setText("");
-        submittedContainer.setVisible(false);
-        loggingContainer.setVisible(true);
-        submitMsg.setText("Loading...");
-        showMainPane();
     }
 
     @FXML
