@@ -705,4 +705,20 @@ public class MainController {
             updateCharts();
         }
     }
+
+    /**
+     * Loads an initial CSV file at program startup
+     * @param file The CSV file to load
+     */
+    public void loadInitialCsv(File file) {
+        try {
+            Reader.readFromCSV(file);
+            refreshLogsDisplay();
+            updateAllDates();
+            updateMainChartVisibility();
+            updateStatus("Logs loaded successfully from " + file.getName());
+        } catch (Exception e) {
+            updateStatus("Error loading logs: " + e.getMessage());
+        }
+    }
 }
