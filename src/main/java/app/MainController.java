@@ -41,6 +41,7 @@ public class MainController {
     @FXML private TextArea feelings;
     @FXML private Label submitMsg;
     @FXML private Label dateRangeLabel;
+    @FXML private Label currentDate;
     
     private LineChart<String, Number> mainChart;
     private LineChart<String, Number> wellnessChart;
@@ -48,6 +49,7 @@ public class MainController {
     private GUIState currentState;
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("MMM dd");
+    private static final DateTimeFormatter CURRENT_DATE_FORMATTER = DateTimeFormatter.ofPattern("MMMM dd, yyyy");
 
     private LocalDate currentStartDate;
     private List<LocalDate> allDates = new ArrayList<>();
@@ -57,6 +59,9 @@ public class MainController {
         currentState = GUIState.MAIN;
         setupCharts();
         updatePaneVisibility();
+        
+        // set current date in the navigation bar
+        currentDate.setText(LocalDate.now().format(CURRENT_DATE_FORMATTER));
     }
 
     private void setupCharts() {
@@ -630,17 +635,6 @@ public class MainController {
     private void showPopup(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         String text = "Authors: Favour I, Rumeza F, Subomi I \nEmail: rumeza.fatima@ucalgary.ca\nVersion: v1.0\nThis is an emotion tracker using sentiment analysis,";
-        alert.setTitle("About");
-        alert.setHeaderText("Message");
-        alert.setContentText(text);
-        alert.showAndWait();
-    }
-
-    @FXML
-    private void showDate(ActionEvent event) {
-        LocalDate today = LocalDate.now();
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        String text = "Today's Date: " + today;
         alert.setTitle("About");
         alert.setHeaderText("Message");
         alert.setContentText(text);
