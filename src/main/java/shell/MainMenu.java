@@ -55,9 +55,12 @@ public class MainMenu {
                 case 6:
                     EmotionLogs.clearLogs();
                     break;
+
+                case 7:
+                    System.exit(0);
+
                 default:
                     System.out.println("Invalid choice. Please Try again and input a valid option.");
-
 
             }
         }
