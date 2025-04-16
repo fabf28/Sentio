@@ -19,7 +19,6 @@ public class EmotionLogs {
 
     public static void clearLogs() {
         logs.clear();
-
         System.out.println("Your logs have been cleared.");
     }
 

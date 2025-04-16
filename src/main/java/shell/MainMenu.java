@@ -10,12 +10,9 @@ import util.Writer;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 
 public class MainMenu {
-    static final Scanner sc = new Scanner(System.in);// sets scanner for user input for the menu
-
     public static void main(String[] args) throws ModelException, TranslateException, IOException {
 
         while (true) {//continuous loop
@@ -33,13 +30,14 @@ public class MainMenu {
             switch (choice) {
                 case 1:
                     Reader.readFromCSV();
+                    System.out.println("\n --- select option 3 to view logs ---");
                     break;
                 case 2:
                     EmotionLogs.logFeelings();
                     break;
                 case 3:
                     ArrayList<EmotionLog> logs = EmotionLogs.getLogs();
-                    System.out.println("\n ---Emotional Wellness Tracker ---");//menu line output
+                    System.out.println("\n --- Emotional Wellness Tracker ---");//menu line output
                     for(EmotionLog logEntry : logs) {
                         System.out.println("Date: " + logEntry.getDate() + " |Mood: " + logEntry.getScore());//gets the date of the log entry and the sentimentScore the user input
                         System.out.println("Log of Feelings: " + logEntry.getEntry());//prints out the feeling input the user put at first
@@ -51,6 +49,7 @@ public class MainMenu {
                     break;
                 case 5:
                     Writer.writeToCSV(EmotionLogs.logs);
+                    System.out.println("\nSaved logs to CSV successfully!");
                     break;
                 case 6:
                     EmotionLogs.clearLogs();
