@@ -26,6 +26,9 @@ public class MainController {
     @FXML private VBox journalPane;
     @FXML private VBox logsContainer;
     @FXML private TextArea WellnessPaneDetailBox;
+    @FXML private MenuItem TotalNegDays;
+    @FXML private MenuItem TotalPosDays;
+
     private GUIState currentState;
 
     @FXML
@@ -223,6 +226,26 @@ public class MainController {
             WellnessPaneDetailBox.setText("No log entries available to calculate streaks.");
         } catch (Exception e) {
             WellnessPaneDetailBox.setText("Error calculating positive streaks: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    void TotalPositiveEntries(ActionEvent event) {
+        try {
+            int count = EmotionTracker.totalPositiveEntries();
+            WellnessPaneDetailBox.setText("You've had " + count + " positive entries in your log book.");
+        } catch (Exception e) {
+            WellnessPaneDetailBox.setText("Error counting positive entries: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    void TotalNegativeEntries(ActionEvent event) {
+        try {
+            int count = EmotionTracker.totalNegativeEntries();
+            WellnessPaneDetailBox.setText("You've had " + count + " negative entries in your log book.");
+        } catch (Exception e) {
+            WellnessPaneDetailBox.setText("Error counting negative entries: " + e.getMessage());
         }
     }
 
