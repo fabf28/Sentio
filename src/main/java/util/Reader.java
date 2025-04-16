@@ -19,6 +19,7 @@ public class Reader {
             } catch (IOException e) {
                 System.err.println("Error creating file: " + e.getMessage());
             }
+            return;  // don't clear existing logs if file doesn't exist (whoops)
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
@@ -43,12 +44,14 @@ public class Reader {
                     e.printStackTrace();
                 }
             }
+            
+            // only update logs if we successfully loaded some
+            if (!loadedLogs.isEmpty()) {
+                EmotionLogs.logs.clear();
+                EmotionLogs.logs.addAll(loadedLogs);
+            }
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
         }
-
-        EmotionLogs.logs.clear();
-        EmotionLogs.logs.addAll(loadedLogs);
-
     }
 }
