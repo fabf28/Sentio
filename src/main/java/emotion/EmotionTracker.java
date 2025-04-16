@@ -1,4 +1,4 @@
-package app;
+package emotion;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -8,67 +8,6 @@ import java.util.*;
 public class EmotionTracker {
     public static final Scanner sc = new Scanner(System.in);
     public static final ArrayList<EmotionLog> logs = EmotionLogs.logs;
-
-    public static void viewEmotionalWellness() {
-        while(true){
-            //System sub menu options
-            System.out.println("\n ---Emotional Wellness Sub-Tracker ---");
-            System.out.println("Enter a number to view the sub-function listed");
-            System.out.println("1. View your most positive days");
-            System.out.println("2. View your most negative days");
-            System.out.println("3. View your total positive entries");
-            System.out.println("4.View your total negative entries");
-            System.out.println("5.View your average sentiment score");
-            System.out.println("6. View your highest mood improvement");
-            System.out.println("7.View your longest positive streak of days");
-            System.out.println("8.View your oldest entry in the log");
-            System.out.println("9. Exit");
-            System.out.print("Please Enter your choice: ");
-
-            int choice = getUserInput();//calls helper function to obtain input
-
-            //if else statements which call on sub-functions depending on user input.
-            if(choice == 1) {
-                List<EmotionLog> results = mostPositiveDays();
-                for(EmotionLog logEntry : results) {
-                    System.out.println("\nDate: " + logEntry.getDate() +
-                            " Time: " + logEntry.getTime() +
-                            " | Positive Mood for that day: " + logEntry.getScore() +
-                            " | Feelings for that day: " + logEntry.getEntry());
-                }
-            }else if(choice == 2) {
-                List<EmotionLog> results = mostNegativeDays();
-                for(HashMap<String, String> logEntry : results) {
-                    System.out.println("\nDate: " + logEntry.get("logDate") +
-                            " Time: " + logEntry.get("logTime") +
-                            " | Negative Mood for that day: " + logEntry.get("sentimentScore") +
-                            " | Feelings for that day: " + logEntry.get("log"));
-                }
-            }else if(choice == 3) {
-                int count = totalPositiveEntries();
-                System.out.println("You've had " + count + " positive entries in your log book.");
-            }else if(choice == 4) {
-                int count = totalNegativeEntries();
-                System.out.println("You've had " + count + " negative entries in your log book.");
-            }else if(choice == 5) {
-                double avg = averageSentimentScore();
-
-                String mood = avg > 5 ? "Positive" : "Negative";
-
-                System.out.println("\nYour average mood has been: " + mood);
-            }else if(choice == 6) {
-                int improvement = highestMoodImprovement();
-                System.out.println("\nYour greatest mood improvement jumped up by " + improvement + "\n" + "p.s we're proud of you ");
-            }else if(choice == 7) {
-                HashMap<String, String> streakData = longestPositiveStreak();
-                System.out.println("\nYour longest streak was: " + streakData.get("streak")+ "\n" + "Between: " + streakData.get("streakStart") +" to "+ streakData.get("streakEnd"));
-            }else if(choice == 8) {
-                oldestLogEntry();
-            }else if(choice == 9) {
-                break;
-            }
-        }
-    }
 
     public static int getUserInput(){
         int choice = -1;//def choice
@@ -295,25 +234,22 @@ public class EmotionTracker {
     /**
      * function that returns the first entry a user loggest
      */
-    public static String oldestLogEntry() {
+    public static EmotionLog oldestLogEntry() {
         System.out.println();
         System.out.println("Oldest Log Entry:");
-        if (logs.isEmpty()) {
-            System.out.println("No logs found.");
-            return "None";
-        } else {
+
             EmotionLog logEntry = logs.get(0);
             EmotionLog.EmotionLogComparator comparator = new EmotionLog.EmotionLogComparator();
             for (EmotionLog log : logs) {
                 if (comparator.compare(log, logEntry) < 0) {
                     logEntry = log;
-                }
-            }
+                }}
+
             System.out.println("Date: " + logEntry.getDate() + " |Mood: " + logEntry.getScore());//gets the date of the log entry and the sentimentScore the user input
             System.out.println("Log of Feelings: " + logEntry.getEntry());//prints out the feeling input the user put at first
             System.out.println("------------End of Log for the Date: " + logEntry.getDate() + " at the time of: " + logEntry.getTime() + "------------");
-            return logEntry.get("logDate") + logEntry.get("logTime");
-        }
+            return logEntry;
+
     }
 
     /**
