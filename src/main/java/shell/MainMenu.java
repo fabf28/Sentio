@@ -13,7 +13,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-
+/**
+ * Class that handles shell for Sentio
+ *
+ * @author Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+ * @date 16/4/25
+ * @tutorial T12
+ */
 public class MainMenu {
     public static void main(String[] args) throws ModelException, TranslateException, IOException {
 

@@ -12,17 +12,29 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 
-
+/**
+ * Class that handles storing a collection of logs
+ *
+ * @author Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+ * @date 16/4/25
+ * @tutorial T12
+ */
 public class EmotionLogs {
     public static final ArrayList<EmotionLog> logs = new ArrayList<>();
-    public static final Scanner sc = new Scanner(System.in);
 
+    /**
+     * Function to clear users current logs
+     */
     public static void clearLogs() {
         logs.clear();
         System.out.println("Your logs have been cleared.");
     }
 
 
+    /**
+     * Getter function to get user's logs
+     * @return
+     */
     public static ArrayList<EmotionLog> getLogs(){
         if(logs.isEmpty()) {//if there are no log entries available
             System.out.println("There are no log entries of feelings to view.");//menu line output
@@ -32,6 +44,13 @@ public class EmotionLogs {
         return logs;
     }
 
+    /**
+     * Function to adding a new log object
+     * @param feelings
+     * @throws ModelException
+     * @throws TranslateException
+     * @throws IOException
+     */
     public static void logFeelings(String feelings) throws ModelException, TranslateException, IOException {
         LocalDate date = LocalDate.now();
         LocalTime time = LocalTime.now();

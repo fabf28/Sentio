@@ -4,7 +4,13 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.*;
-
+/**
+ * Class that wellness assessment functions for user
+ *
+ * @author Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+ * @date 16/4/25
+ * @tutorial T12
+ */
 public class EmotionTracker {
     public static final Scanner sc = new Scanner(System.in);
     public static final ArrayList<EmotionLog> logs = EmotionLogs.logs;

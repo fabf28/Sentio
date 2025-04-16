@@ -4,8 +4,19 @@ import emotion.EmotionLog;
 import emotion.EmotionLogs;
 import java.io.*;
 import java.util.ArrayList;
-
+/**
+ * Class that handles loading a csv file
+ *
+ * @author Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+ * @date 16/4/25
+ * @tutorial T12
+ */
 public class Reader {
+    /**
+     * Load csv file and turns each entry into EmotionLog objects
+     * @param file
+     * @throws IOException
+     */
     public static void readFromCSV(File file) throws IOException {
         ArrayList<EmotionLog> loadedLogs = new ArrayList<>();
 

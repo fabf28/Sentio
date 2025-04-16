@@ -4,10 +4,16 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import util.Reader;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Class responsible for starting JavaFX scene
+ *
+ * @author Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+ * @date 16/4/25
+ * @tutorial T12
+ */
 public class GUI extends Application {
     private static String csvArg = null;
 

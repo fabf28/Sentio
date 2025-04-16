@@ -26,7 +26,13 @@ import util.Writer;
 import javafx.stage.FileChooser;
 import java.io.File;
 import java.io.IOException;
-
+/**
+ * Class responsible for controlling JavaFX components in Main.fxml
+ *
+ * @author Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+ * @date 16/4/25
+ * @tutorial T12
+ */
 public class MainController {
 
     @FXML private VBox mainPane;
@@ -63,13 +69,16 @@ public class MainController {
     }
 
     /**
-     *
+     * Function to updates status in bottom of screen after an operation
      * @param message
      */
     private void updateStatus(String message) {
         statusLabel.setText(message);
     }
 
+    /**
+     * Function to initialize charts
+     */
     private void setupCharts() {
         // use category axis for the dates
         CategoryAxis xAxisMain = new CategoryAxis();
@@ -92,7 +101,10 @@ public class MainController {
         updateAllDates();
         updateMainChartVisibility();
     }
-    
+
+    /**
+     * Function to stylize charts
+     */
     private void configureChart(LineChart<String, Number> chart, String title) {
         chart.setTitle(title);
         chart.setCreateSymbols(true);
@@ -128,7 +140,10 @@ public class MainController {
         );
         chart.lookup(".chart-title").setStyle("-fx-text-fill: #2b231b;");
     }
-    
+
+    /**
+     * Handles adding dates to category axis based on changes (10 + days, 10 - days) - only 10 days are shown at a time
+     */
     private void updateAllDates() {
         allDates.clear();
         List<EmotionLog> logs = EmotionLogs.logs;
@@ -145,7 +160,10 @@ public class MainController {
             Collections.sort(allDates);
         }
     }
-    
+
+    /**
+     * Toggles previous 10 days of data in the wellness chart
+     */
     @FXML
     private void previousTenDays() {
         if (currentStartDate != null) {
@@ -154,7 +172,9 @@ public class MainController {
             updateWellnessChart();
         }
     }
-    
+    /**
+     * Toggles next 10 days of data in the wellness chart
+     */
     @FXML
     private void nextTenDays() {
         if (currentStartDate != null) {
@@ -163,7 +183,10 @@ public class MainController {
             updateWellnessChart();
         }
     }
-    
+
+    /**
+     * Refreshes wellness chart is new data is added or user views 10 next days or 10 prev days
+     */
     private void updateWellnessChart() {
         wellnessChart.getData().clear();
         
@@ -211,7 +234,10 @@ public class MainController {
             }
         }
     }
-    
+
+    /**
+     * handles whether charts should be loaded based on whether logs have been loaded
+     */
     private void updateCharts() {
         mainChart.getData().clear();
         
@@ -229,7 +255,10 @@ public class MainController {
         updateMainChart();
         updateWellnessChart();
     }
-    
+
+    /**
+     * Refreshes main chart to show data from 10 most recent days
+     */
     private void updateMainChart() {
         mainChart.getData().clear();
 
@@ -279,39 +308,51 @@ public class MainController {
             }
         }
     }
-
+    /**
+     * Handles visibility of journal pane
+     */
     private void updatePaneVisibility() {
         mainPane.setVisible(currentState == GUIState.MAIN);
         wellnessPane.setVisible(currentState == GUIState.WELLNESS);
         logPane.setVisible(currentState == GUIState.LOG);
         journalPane.setVisible(currentState == GUIState.JOURNAL);
     }
-
+    /**
+     * Used to toggle between the states of the pane using our enum
+     */
     private void setState(GUIState newState) {
         currentState = newState;
         updatePaneVisibility();
     }
-
+    /**
+     * Handles visibility of main pane
+     */
     @FXML
     private void showMainPane() {
         setState(GUIState.MAIN);
         updateCharts();
         updateStatus("");
     }
-
+    /**
+     * Handles visibility of wellness pane
+     */
     @FXML
     private void showWellnessPane() {
         setState(GUIState.WELLNESS);
         updateWellnessChart();
         updateStatus("");
     }
-
+    /**
+     * Handles visibility of log pane
+     */
     @FXML
     private void showLogPane() {
         setState(GUIState.LOG);
         updateStatus("");
     }
-
+    /**
+     * Handles visibility of journal pane
+     */
     @FXML
     private void showJournalPane() {
         setState(GUIState.JOURNAL);
@@ -319,7 +360,9 @@ public class MainController {
 
         refreshLogsDisplay();
     }
-
+    /**
+     * Function that loads logs from a csv file using filechooser
+     */
     @FXML
     private void loadLogs() {
         FileChooser fileChooser = new FileChooser();
@@ -345,7 +388,9 @@ public class MainController {
             updateStatus("Error loading logs: " + e.getMessage());
         }
     }
-
+    /**
+     * Helper function to refresh log display if an operation like clear or load is called or if another log was created
+     */
     private void refreshLogsDisplay() {
         logsContainer.getChildren().clear();
         List<EmotionLog> logs = EmotionLogs.logs;
@@ -365,7 +410,10 @@ public class MainController {
             logsContainer.getChildren().add(logCard);
         }
     }
-
+    /**
+     * Turns log objects into preview cards to populate log container
+     * @param log
+     */
     private VBox createLogPreviewCard(EmotionLog log) {
         VBox card = new VBox(5);
         card.setStyle("-fx-background-color: #f8efc2; -fx-padding: 10; -fx-background-radius: 5;");
@@ -394,7 +442,10 @@ public class MainController {
 
         return card;
     }
-
+    /**
+     * Function that triggers a popup associated with each log preview card to view the log's full entry
+     * @param log
+     */
     private void showLogDetails(EmotionLog log) {
         // create a popup to show the entire log information
         Stage popup = new Stage();
@@ -432,7 +483,9 @@ public class MainController {
         popup.setScene(popupScene);
         popup.show();
     }
-
+    /**
+     * Handler to clear users log by giving them an alert
+     */
     @FXML
     private void clearLogs() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -448,7 +501,10 @@ public class MainController {
             refreshLogsDisplay();
         }
     }
-
+    /**
+     * Wellness Analysis function for the wellness pane to show average sentiment score
+     * @param event
+     */
     @FXML
     void AverageSentScore(ActionEvent event) {
         try {
@@ -462,7 +518,10 @@ public class MainController {
             WellnessPaneDetailBox.setText("Error calculating average sentiment: " + e.getMessage());
         }
     }
-
+    /**
+     * Wellness Analysis function for the wellness pane to show highest mood improvement
+     * @param event
+     */
     @FXML
     void HighMoodImp(ActionEvent event) {
         try {
@@ -475,7 +534,10 @@ public class MainController {
             WellnessPaneDetailBox.setText("Error calculating mood improvement: " + e.getMessage());
         }
     }
-
+    /**
+     * Wellness Analysis function for the wellness pane to show total neg entries
+     * @param event
+     */
     @FXML
     void LongestPosStreak(ActionEvent event) {
         try {
@@ -491,7 +553,10 @@ public class MainController {
             WellnessPaneDetailBox.setText("Error calculating positive streaks: " + e.getMessage());
         }
     }
-
+    /**
+     * Wellness Analysis function for the wellness pane to show total pos entries
+     * @param event
+     */
     @FXML
     void TotalPositiveEntries(ActionEvent event) {
         try {
@@ -501,7 +566,10 @@ public class MainController {
             WellnessPaneDetailBox.setText("Error counting positive entries: " + e.getMessage());
         }
     }
-
+    /**
+     * Wellness Analysis function for the wellness pane to show total neg entries
+     * @param event
+     */
     @FXML
     void TotalNegativeEntries(ActionEvent event) {
         try {
@@ -511,7 +579,10 @@ public class MainController {
             WellnessPaneDetailBox.setText("Error counting negative entries: " + e.getMessage());
         }
     }
-
+    /**
+     * Filter function for journal pane to show the oldest log
+     * @param actionEvent
+     */
     public void ShowOldest(ActionEvent actionEvent) {
         logsContainer.getChildren().clear();
         List<EmotionLog> logs = EmotionLogs.logs;
@@ -532,7 +603,10 @@ public class MainController {
         logsContainer.getChildren().add(logCard);
         updateStatus("Showing oldest entry");
     }
-
+    /**
+     * Filter function for journal pane to show all negative logs
+     * @param actionEvent
+     */
     public void ShowAllNeg(ActionEvent actionEvent) {
         logsContainer.getChildren().clear();
         List<EmotionLog> logs = EmotionLogs.logs;
@@ -567,7 +641,11 @@ public class MainController {
 
         updateStatus("Showing all negative logs");
     }
-
+    /**
+     * Filter function for journal pane to show all positive logs
+     * @param actionEvent
+     *
+     */
     public void ShowAllPos(ActionEvent actionEvent) {
         logsContainer.getChildren().clear();
         List<EmotionLog> logs = EmotionLogs.logs;
@@ -604,7 +682,9 @@ public class MainController {
 
         updateStatus("Showing all positive logs");
     }
-
+    /**
+     * Helper function to display "no logs" if no logs are loaded/empty
+     */
     private void showNoLogsMessage() {
         Label emptyLabel = new Label("No logs found");
         emptyLabel.setStyle("-fx-font-size: 16; -fx-text-fill: #2b231b");
@@ -613,7 +693,10 @@ public class MainController {
         centerBox.setPrefWidth(Double.MAX_VALUE);
         logsContainer.getChildren().add(centerBox);
     }
-
+    /**
+     * Filter function for journal pane to show top 5 negative logs
+     * @param actionEvent
+     */
     public void MostNegLogs(ActionEvent actionEvent) {
         logsContainer.getChildren().clear();
         List<EmotionLog> logs = EmotionTracker.mostNegativeDays();
@@ -624,7 +707,10 @@ public class MainController {
 
         updateStatus("Showing most negative logs");
     }
-
+    /**
+     * Filter function for journal pane to show top 5 positive logs
+     * @param actionEvent
+     */
     public void MostPosLogs(ActionEvent actionEvent) {
         logsContainer.getChildren().clear();
         List<EmotionLog> logs = EmotionTracker.mostPositiveDays();
@@ -635,7 +721,10 @@ public class MainController {
         updateStatus("Showing most positive logs");
 
     }
-
+    /**
+     * Filter function for the journal pane that removes filters
+     * @param actionEvent
+     */
     public void ShowAll(ActionEvent actionEvent) {
         logsContainer.getChildren().clear();
         List<EmotionLog> logs = EmotionLogs.logs;
@@ -646,7 +735,9 @@ public class MainController {
 
         updateStatus("");
     }
-
+    /**
+     * Handles creating new log and adding it to EmotionLogs Object
+     */
     public void submitFeelings() {
         String entry = feelings.getText();
         try {
@@ -660,7 +751,9 @@ public class MainController {
             statusLabel.setText("Error submitting feelings: " + e.getMessage());
         }
     }
-
+    /**
+     * Handles saving users logs to a csv file
+     */
     @FXML
     private void saveLogs() {
         FileChooser fileChooser = new FileChooser();
@@ -680,7 +773,9 @@ public class MainController {
             }
         }
     }
-
+    /**
+     * About popup that shows information about our project
+     */
     @FXML
     private void showPopup(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -691,6 +786,9 @@ public class MainController {
         alert.showAndWait();
     }
 
+    /**
+     * Handles rendering MainChart if the User has data across multiple days
+     */
     private void updateMainChartVisibility() {
         boolean hasMultipleDays = allDates.size() > 1;
         mainChart.setVisible(hasMultipleDays);

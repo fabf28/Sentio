@@ -6,7 +6,13 @@ import emotion.EmotionTracker;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
-
+/**
+ * Class that handles loading the wellness menu for shell
+ *
+ * @author Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+ * @date 16/4/25
+ * @tutorial T12
+ */
 public class WellnessAnalyzer {
     public static final Scanner sc = new Scanner(System.in);
     public static void viewWellness() {

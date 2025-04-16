@@ -13,11 +13,24 @@ import ai.djl.translate.TranslateException;
 
 import java.io.IOException;
 
+/**
+ * Class that implements a BERT NLP model to predict a sentiment score when given a text
+ *
+ * @author Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+ * @date 16/4/25
+ * @tutorial T12
+ */
 public class Sentiment {
 
     private static ZooModel<String, Classifications> model;
     private static Predictor<String, Classifications> predictor;
 
+    /**
+     * Function to load the model to djl library
+     * @throws ModelNotFoundException
+     * @throws MalformedModelException
+     * @throws IOException
+     */
     private static void loadSentimentModel() throws ModelNotFoundException, MalformedModelException, IOException {
         Criteria<String, Classifications> criteria =
                 Criteria.builder()
@@ -31,6 +44,14 @@ public class Sentiment {
         predictor = model.newPredictor();
     }
 
+    /**
+     * Function that generates a sentiment score given a message
+     * @param text
+     * @return score
+     * @throws IOException
+     * @throws ModelException
+     * @throws TranslateException
+     */
     public static double getSentiment(String text) throws IOException, ModelException, TranslateException {
         loadSentimentModel();
 
