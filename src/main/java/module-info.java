@@ -12,4 +12,6 @@ module app {
     opens shell to javafx.fxml;
     exports emotion;
     opens emotion to javafx.fxml;
+    exports enums;
+    opens enums to javafx.fxml;
 }

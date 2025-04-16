@@ -34,8 +34,6 @@ public class MainController {
     @FXML private VBox loggingContainer;
     @FXML private HBox submittedContainer;
     @FXML private TextArea WellnessPaneDetailBox;
-    @FXML private MenuItem TotalNegDays;
-    @FXML private MenuItem TotalPosDays;
 
     private GUIState currentState;
 
@@ -203,6 +201,7 @@ public class MainController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             EmotionLogs.clearLogs();
+            Writer.writeToCSV(EmotionLogs.getLogs());
             logsContainer.getChildren().clear();
             showNoLogsMessage();
         }
