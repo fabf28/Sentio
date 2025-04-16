@@ -26,7 +26,10 @@ public class MainMenu {
             int choice = EmotionTracker.getUserInput();
 
             if(choice == 1) {
-                EmotionLogs.logFeelings();
+                System.out.println("\n ---- Log your Feelings :) ---");//menu line output
+                System.out.print("Enter your Feelings: ");//menu line output
+                String feelings = sc.nextLine();  //scanner stores the string of text user inputs on how they're feeling
+                EmotionLogs.logFeelings(feelings);
             }
             else if(choice == 2) {
                 EmotionLogs.viewLogs();
