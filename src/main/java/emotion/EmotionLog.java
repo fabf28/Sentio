@@ -1,4 +1,4 @@
-package app;
+package emotion;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -9,7 +9,6 @@ import java.io.*;
 
 import ai.djl.ModelException;
 import ai.djl.translate.TranslateException;
-
 
 
 // class that extends HashMap to handle our designated log object functionality

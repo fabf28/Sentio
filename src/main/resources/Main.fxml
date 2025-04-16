@@ -33,11 +33,13 @@
             <Insets bottom="20" left="20" right="20" top="20" />
         </padding>
         <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Wellness Assessment" />
-      <MenuButton fx:id="functionsDropdown" mnemonicParsing="false" text="Fun!-ctions">
+      <MenuButton fx:id="functionsDropdown" mnemonicParsing="false" text="Functions!">
         <items>
             <MenuItem fx:id="AvgSentScore" mnemonicParsing="false" onAction="#AverageSentScore" text="Average sentiment score" />
             <MenuItem fx:id="HighMoodImp" mnemonicParsing="false" onAction="#HighMoodImp" text="Highest Mood Improvement" />
             <MenuItem fx:id="LongestPosStreak" mnemonicParsing="false" onAction="#LongestPosStreak" text="Longest positive streak" />
+            <MenuItem fx:id="TotalPosDays" mnemonicParsing="false" onAction="#TotalPositiveEntries" text="Total Positive Days" />
+            <MenuItem fx:id="TotalNegDays" mnemonicParsing="false" onAction="#TotalNegativeEntries" text="Total Negative Days" />
         </items>
       </MenuButton>
         <Label style="-fx-font-size: 18;" text="POSITIVE" />

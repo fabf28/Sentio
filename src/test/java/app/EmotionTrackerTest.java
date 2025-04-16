@@ -1,5 +1,8 @@
 package app;
 
+import emotion.EmotionLog;
+import emotion.EmotionLogs;
+import emotion.EmotionTracker;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

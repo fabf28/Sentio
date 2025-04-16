@@ -1,4 +1,4 @@
-package app;
+package emotion;
 
 import ai.djl.MalformedModelException;
 import ai.djl.ModelException;
