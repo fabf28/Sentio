@@ -12,7 +12,7 @@ public class GUI extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/Main.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 430, 550);
-        stage.setTitle("SENTIO: you're safe space");
+        stage.setTitle("SENTIO: your safe space");
         stage.setScene(scene);
         stage.show();
     }

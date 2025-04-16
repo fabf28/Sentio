@@ -23,6 +23,9 @@ import java.util.*;
 import javafx.scene.layout.HBox;
 import util.Reader;
 import util.Writer;
+import javafx.stage.FileChooser;
+import java.io.File;
+import java.io.IOException;
 
 public class MainController {
 
@@ -303,14 +306,28 @@ public class MainController {
 
     @FXML
     private void loadLogs() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Open Log File");
+        fileChooser.getExtensionFilters().add(
+            new FileChooser.ExtensionFilter("CSV Files", "*.csv")
+        );
+        fileChooser.setInitialFileName("logs.csv");
+        
+        File selectedFile = fileChooser.showOpenDialog(mainPane.getScene().getWindow());
+        if (selectedFile == null) {
+            selectedFile = new File("logs.csv");
+        }
+        
         logsContainer.getChildren().clear();
-
-        // Load logs from CSV
-        Reader.readFromCSV();
-
-        refreshLogsDisplay();
-        updateAllDates();
-        updateMainChartVisibility();
+        try {
+            Reader.readFromCSV(selectedFile);
+            refreshLogsDisplay();
+            updateAllDates();
+            updateMainChartVisibility();
+            updateStatus("Logs loaded successfully from " + selectedFile.getName());
+        } catch (Exception e) {
+            updateStatus("Error loading logs: " + e.getMessage());
+        }
     }
 
     private void refreshLogsDisplay() {
@@ -408,11 +425,10 @@ public class MainController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             EmotionLogs.clearLogs();
-            Writer.writeToCSV(EmotionLogs.getLogs());
-            logsContainer.getChildren().clear();
             showNoLogsMessage();
+            updateStatus("Logs cleared successfully.");
+            refreshLogsDisplay();
         }
-        updateStatus("Logs cleared!");
     }
 
     @FXML
@@ -619,12 +635,22 @@ public class MainController {
 
     @FXML
     private void saveLogs() {
-        Writer.writeToCSV(EmotionLogs.getLogs());
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Save Logs");
-        alert.setHeaderText(null);
-        alert.setContentText("Logs have been saved successfully!");
-        alert.showAndWait();
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save Log File");
+        fileChooser.getExtensionFilters().add(
+            new FileChooser.ExtensionFilter("CSV Files", "*.csv")
+        );
+        fileChooser.setInitialFileName("logs.csv");
+        
+        File selectedFile = fileChooser.showSaveDialog(mainPane.getScene().getWindow());
+        if (selectedFile != null) {
+            try {
+                Writer.writeToCSV(selectedFile, EmotionLogs.logs);
+                updateStatus("Logs saved successfully to " + selectedFile.getName());
+            } catch (IOException e) {
+                updateStatus("Error saving logs: " + e.getMessage());
+            }
+        }
     }
 
     @FXML

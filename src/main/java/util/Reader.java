@@ -6,20 +6,11 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class Reader {
-    private static final String FILE_NAME = "logs.csv";
-
-    public static void readFromCSV() {
+    public static void readFromCSV(File file) throws IOException {
         ArrayList<EmotionLog> loadedLogs = new ArrayList<>();
-        File file = new File(FILE_NAME);
 
         if (!file.exists()) {
-            System.err.println("\nNo logs to load! Try creating some.");
-            try {
-                file.createNewFile();
-            } catch (IOException e) {
-                System.err.println("Error creating file: " + e.getMessage());
-            }
-            return;  // don't clear existing logs if file doesn't exist (whoops)
+            throw new IOException("File does not exist: " + file.getName());
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
@@ -50,8 +41,6 @@ public class Reader {
                 EmotionLogs.logs.clear();
                 EmotionLogs.logs.addAll(loadedLogs);
             }
-        } catch (IOException e) {
-            System.err.println("Error reading file: " + e.getMessage());
         }
     }
 }

@@ -8,6 +8,7 @@ import emotion.EmotionTracker;
 import util.Reader;
 import util.Writer;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -31,7 +32,7 @@ public class MainMenu {
 
             switch (choice) {
                 case 1:
-                    Reader.readFromCSV();
+                    Reader.readFromCSV(new File("logs.csv"));
                     System.out.println("\n --- select option 3 to view logs ---");
                     break;
                 case 2:
@@ -53,7 +54,7 @@ public class MainMenu {
                     WellnessAnalyzer.viewWellness();
                     break;
                 case 5:
-                    Writer.writeToCSV(EmotionLogs.logs);
+                    Writer.writeToCSV(new File("logs.csv"),EmotionLogs.logs);
                     System.out.println("\nSaved logs to CSV successfully!");
                     break;
                 case 6:
