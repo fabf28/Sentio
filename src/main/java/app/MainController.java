@@ -3,6 +3,7 @@ package app;
 import emotion.EmotionLog;
 import emotion.EmotionLogs;
 import emotion.EmotionTracker;
+import enums.GUIState;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.*;
@@ -24,63 +25,53 @@ public class MainController {
     @FXML private VBox logPane;
     @FXML private VBox journalPane;
     @FXML private VBox logsContainer;
+    @FXML private TextArea WellnessPaneDetailBox;
+    private GUIState currentState;
 
     @FXML
-    private MenuItem AvgSentScore;
+    public void initialize() {
+        currentState = GUIState.MAIN;
+        updatePaneVisibility();
+    }
 
-    @FXML
-    private MenuItem HighMoodImp;
+    private void updatePaneVisibility() {
+        mainPane.setVisible(currentState == GUIState.MAIN);
+        wellnessPane.setVisible(currentState == GUIState.WELLNESS);
+        logPane.setVisible(currentState == GUIState.LOG);
+        journalPane.setVisible(currentState == GUIState.JOURNAL);
+    }
 
-    @FXML
-    private MenuItem LongestPosStreak;
+    private void setState(GUIState newState) {
+        currentState = newState;
+        updatePaneVisibility();
+    }
 
-    @FXML
-    private MenuButton functionsDropdown;
-
-    @FXML
-    private TextArea WellnessPaneDetailBox;
-
-    // basically visibility toggles - Will change to be ENUM instead (yay so we can fill a fulfillment) and just toggle between the pane states
     @FXML
     private void showMainPane() {
-        mainPane.setVisible(true);
-        wellnessPane.setVisible(false);
-        logPane.setVisible(false);
-        journalPane.setVisible(false);
+        setState(GUIState.MAIN);
         Writer.writeToCSV(EmotionLogs.logs);
     }
 
     @FXML
     private void showWellnessPane() {
-        mainPane.setVisible(false);
-        wellnessPane.setVisible(true);
-        logPane.setVisible(false);
-        journalPane.setVisible(false);
+        setState(GUIState.WELLNESS);
     }
 
     @FXML
     private void showLogPane() {
-        mainPane.setVisible(false);
-        wellnessPane.setVisible(false);
-        logPane.setVisible(true);
-        journalPane.setVisible(false);
+        setState(GUIState.LOG);
     }
 
     @FXML
     private void showJournalPane() {
-        mainPane.setVisible(false);
-        wellnessPane.setVisible(false);
-        logPane.setVisible(false);
-        journalPane.setVisible(true);
+        setState(GUIState.JOURNAL);
 
         if(logsContainer.getChildren().isEmpty()) {
             Label notice = new Label("Try loading your journal or create new logs! :P");
             notice.setStyle("-fx-background-color: #f0f0f0; -fx-font-size: 16; ");
             logsContainer.getChildren().add(notice);
         }
-
     }
-
 
     @FXML
     private void loadLogs() {

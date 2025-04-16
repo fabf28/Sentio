@@ -1,30 +1,29 @@
 package util;
 
 import emotion.EmotionLog;
+import emotion.EmotionLogs;
 import java.io.*;
 import java.util.ArrayList;
-import java.util.List;
 
 public class Reader {
     private static final String FILE_NAME = "logs.csv";
 
-    public static List<EmotionLog> readFromCSV() {
-        List<EmotionLog> logs = new ArrayList<>();
+    public static void readFromCSV() {
+        ArrayList<EmotionLog> loadedLogs = new ArrayList<>();
         File file = new File(FILE_NAME);
 
         if (!file.exists()) {
+            System.err.println("\nNo logs to load! Try creating some.");
             try {
                 file.createNewFile();
-                return logs;
             } catch (IOException e) {
                 System.err.println("Error creating file: " + e.getMessage());
-                return logs;
             }
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
-            reader.readLine();
+            reader.readLine(); // skip header
             
             while ((line = reader.readLine()) != null) {
                 try {
@@ -37,7 +36,7 @@ public class Reader {
                         String score = values[3].trim();
                         
                         EmotionLog log = new EmotionLog(date, time, entry, score);
-                        logs.add(log);
+                        loadedLogs.add(log);
                     }
                 } catch (Exception e) {
                     System.err.println("Error parsing line: " + line);
@@ -48,6 +47,8 @@ public class Reader {
             System.err.println("Error reading file: " + e.getMessage());
         }
 
-        return logs;
+        EmotionLogs.logs.clear();
+        EmotionLogs.logs.addAll(loadedLogs);
+
     }
 }
