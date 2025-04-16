@@ -13,8 +13,11 @@ import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-
-import java.io.IOException;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
+import javafx.scene.layout.Priority;
+import javafx.scene.chart.CategoryAxis;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -23,6 +26,7 @@ import java.util.*;
 import javafx.scene.layout.HBox;
 import util.Reader;
 import util.Writer;
+import java.util.stream.Collectors;
 
 public class MainController {
 
@@ -36,13 +40,222 @@ public class MainController {
     @FXML private TextArea WellnessPaneDetailBox;
     @FXML private TextArea feelings;
     @FXML private Label submitMsg;
+    @FXML private Label dateRangeLabel;
+    
+    private LineChart<String, Number> mainChart;
+    private LineChart<String, Number> wellnessChart;
 
     private GUIState currentState;
+
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("MMM dd");
+
+    private LocalDate currentStartDate;
+    private List<LocalDate> allDates = new ArrayList<>();
 
     @FXML
     public void initialize() {
         currentState = GUIState.MAIN;
+        setupCharts();
         updatePaneVisibility();
+    }
+
+    private void setupCharts() {
+        CategoryAxis xAxisMain = new CategoryAxis();
+        NumberAxis yAxisMain = new NumberAxis(0, 10, 1);
+        CategoryAxis xAxisWellness = new CategoryAxis();
+        NumberAxis yAxisWellness = new NumberAxis(0, 10, 1);
+        
+        // create the charts
+        mainChart = new LineChart<>(xAxisMain, yAxisMain);
+        wellnessChart = new LineChart<>(xAxisWellness, yAxisWellness);
+
+        configureChart(mainChart, "Mood Trend");
+        configureChart(wellnessChart, "Detailed Mood Analysis");
+
+        mainPane.getChildren().add(2, mainChart);
+        wellnessPane.getChildren().add(1, wellnessChart);
+
+        VBox.setVgrow(mainChart, Priority.ALWAYS);
+        VBox.setVgrow(wellnessChart, Priority.ALWAYS);
+
+        updateAllDates();
+        if (!allDates.isEmpty()) {
+            currentStartDate = allDates.get(0);
+        }
+        
+        // Initial update
+        updateCharts();
+    }
+    
+    private void configureChart(LineChart<String, Number> chart, String title) {
+        chart.setTitle(title);
+        chart.setCreateSymbols(true);
+        chart.setAnimated(false);
+        chart.setLegendVisible(false);
+        chart.getXAxis().setLabel("Date");
+        chart.getYAxis().setLabel("Mood Score");
+        chart.setMinHeight(200);
+        chart.setStyle("-fx-background-color: white;");
+        
+        // style the chart
+        chart.getXAxis().setTickLabelRotation(45);
+        ((CategoryAxis) chart.getXAxis()).setTickLabelGap(10);
+
+        ((CategoryAxis) chart.getXAxis()).setGapStartAndEnd(false);
+        chart.setVerticalGridLinesVisible(true);
+        chart.setHorizontalGridLinesVisible(true);
+        chart.setVerticalZeroLineVisible(false);
+    }
+    
+    private void updateAllDates() {
+        allDates.clear();
+        List<EmotionLog> logs = EmotionLogs.logs;
+        
+        if (!logs.isEmpty()) {
+            Set<LocalDate> uniqueDates = new HashSet<>();
+
+            for (EmotionLog log : logs) {
+                uniqueDates.add(log.getDate());
+            }
+
+            allDates = new ArrayList<>(uniqueDates);
+            // sort the dates
+            Collections.sort(allDates);
+        }
+    }
+    
+    @FXML
+    private void previousTenDays() {
+        if (currentStartDate != null) {
+            // move back exactly 10 days
+            currentStartDate = currentStartDate.minusDays(10);
+            updateWellnessChart();
+        }
+    }
+    
+    @FXML
+    private void nextTenDays() {
+        if (currentStartDate != null) {
+            // move forward exactly 10 days
+            currentStartDate = currentStartDate.plusDays(10);
+            updateWellnessChart();
+        }
+    }
+    
+    private void updateWellnessChart() {
+        wellnessChart.getData().clear();
+        
+        if (currentStartDate == null || allDates.isEmpty()) {
+            dateRangeLabel.setText("No data available");
+            return;
+        }
+
+        List<LocalDate> displayDates = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            displayDates.add(currentStartDate.plusDays(i));
+        }
+        
+        String startDateStr = displayDates.get(0).format(DATE_FORMATTER);
+        String endDateStr = displayDates.get(displayDates.size() - 1).format(DATE_FORMATTER);
+        dateRangeLabel.setText(startDateStr + " - " + endDateStr);
+
+        Map<LocalDate, Double> dailyAverages = EmotionTracker.calculateDailyAverages();
+        
+        XYChart.Series<String, Number> wellnessSeries = new XYChart.Series<>();
+        
+        // add data points for all 10 days, creating empty points for days without data
+        for (LocalDate date : displayDates) {
+            String formattedDate = date.format(DATE_FORMATTER);
+            XYChart.Data<String, Number> dataPoint;
+            if (dailyAverages.containsKey(date)) {
+                double avgScore = dailyAverages.get(date);
+                dataPoint = new XYChart.Data<>(formattedDate, avgScore);
+            } else {
+                // null value for days without data
+                dataPoint = new XYChart.Data<>(formattedDate, null);
+            }
+            wellnessSeries.getData().add(dataPoint);
+        }
+
+        wellnessChart.getData().add(wellnessSeries);
+
+        String lineStyle = "-fx-stroke: #2196f3; -fx-stroke-width: 2px;";
+        wellnessSeries.getNode().setStyle(lineStyle);
+        
+        String pointStyle = "-fx-background-color: #2196f3, white; -fx-background-insets: 0, 2; -fx-background-radius: 5px; -fx-padding: 5px;";
+        for (XYChart.Data<String, Number> data : wellnessSeries.getData()) {
+            if (data.getNode() != null && data.getYValue() != null) {
+                data.getNode().setStyle(pointStyle);
+            }
+        }
+    }
+    
+    private void updateCharts() {
+        mainChart.getData().clear();
+        
+        List<EmotionLog> logs = EmotionLogs.logs;
+        if (logs.isEmpty()) {
+            return;
+        }
+
+        updateAllDates();
+
+        if (currentStartDate == null && !allDates.isEmpty()) {
+            currentStartDate = allDates.get(0);
+        }
+
+        updateMainChart();
+        updateWellnessChart();
+    }
+    
+    private void updateMainChart() {
+        mainChart.getData().clear();
+
+        Map<LocalDate, Double> dailyAverages = EmotionTracker.calculateDailyAverages();
+        
+        List<LocalDate> sortedDates = new ArrayList<>(dailyAverages.keySet());
+        Collections.sort(sortedDates);
+        
+        //  most recent date
+        if (sortedDates.isEmpty()) {
+            return;
+        }
+        
+        LocalDate mostRecentDate = sortedDates.get(sortedDates.size() - 1);
+        
+        // main chart always shows 10 most recent wellness days
+        List<LocalDate> displayDates = new ArrayList<>();
+        for (int i = 9; i >= 0; i--) {
+            displayDates.add(mostRecentDate.minusDays(i));
+        }
+
+        XYChart.Series<String, Number> mainSeries = new XYChart.Series<>();
+        
+        // data points for all 10 days, creating empty points for days without data
+        for (LocalDate date : displayDates) {
+            String formattedDate = date.format(DATE_FORMATTER);
+            XYChart.Data<String, Number> dataPoint;
+            if (dailyAverages.containsKey(date)) {
+                double avgScore = dailyAverages.get(date);
+                dataPoint = new XYChart.Data<>(formattedDate, avgScore);
+            } else {
+                // null value for days without data
+                dataPoint = new XYChart.Data<>(formattedDate, null);
+            }
+            mainSeries.getData().add(dataPoint);
+        }
+        
+        mainChart.getData().add(mainSeries);
+
+        String lineStyle = "-fx-stroke: #2196f3; -fx-stroke-width: 2px;";
+        mainSeries.getNode().setStyle(lineStyle);
+        
+        String pointStyle = "-fx-background-color: #2196f3, white; -fx-background-insets: 0, 2; -fx-background-radius: 5px; -fx-padding: 5px;";
+        for (XYChart.Data<String, Number> data : mainSeries.getData()) {
+            if (data.getNode() != null && data.getYValue() != null) {
+                data.getNode().setStyle(pointStyle);
+            }
+        }
     }
 
     private void updatePaneVisibility() {
@@ -58,16 +271,17 @@ public class MainController {
     }
 
 
-    // basically visibility toggles - Will change to be ENUM instead (yay so we can fill a fulfillment) and just toggle between the pane states
     @FXML
     private void showMainPane() {
         setState(GUIState.MAIN);
         Writer.writeToCSV(EmotionLogs.logs);
+        updateCharts();
     }
 
     @FXML
     private void showWellnessPane() {
         setState(GUIState.WELLNESS);
+        updateWellnessChart();
     }
 
     @FXML
@@ -90,6 +304,7 @@ public class MainController {
         Reader.readFromCSV();
 
         refreshLogsDisplay();
+        updateCharts();
     }
 
     private void refreshLogsDisplay() {
@@ -386,6 +601,7 @@ public class MainController {
         String entry = feelings.getText();
         try {
             EmotionLogs.logFeelings(entry);
+            updateCharts(); // Update charts when new feeling is logged
         } catch (Exception e) {
             e.printStackTrace();
         }

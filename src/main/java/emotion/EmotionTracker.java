@@ -272,6 +272,37 @@ public class EmotionTracker {
         return avgScore; //need to format
     }
 
+    /**
+     * Calculates the daily average mood scores from all logs
+     * @return a map of dates to their average mood scores
+     */
+    public static Map<LocalDate, Double> calculateDailyAverages() {
+        HashMap<LocalDate, Double> dailyAverages = new HashMap<>();
+        // contains dates with multiple scores
+        HashMap<LocalDate, List<Double>> dailyScores = new HashMap<>();
+
+        // first fill daily scores
+        for (EmotionLog log : logs) {
+            LocalDate date = log.getDate();
+            if (!dailyScores.containsKey(date)) {
+                dailyScores.put(date, new ArrayList<>());
+            }
+            dailyScores.get(date).add(log.getScore());
+        }
+
+        // now we can get average of each day where there are multiple score (yippeee)
+        for (Map.Entry<LocalDate, List<Double>> entry : dailyScores.entrySet()) {
+            double sum = 0;
+            List<Double> scores = entry.getValue();
+            for (double score : scores) {
+                sum += score;
+            }
+            dailyAverages.put(entry.getKey(), sum / scores.size());
+        }
+        
+        return dailyAverages;
+    }
+
 }
 
 
