@@ -3,6 +3,8 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
@@ -11,107 +13,118 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.MainController">
-    <!-- Main Pane -->
-    <VBox fx:id="mainPane" alignment="TOP_CENTER" spacing="10">
-        <padding>
-            <Insets bottom="20" left="20" right="20" top="20" />
-        </padding>
-        <HBox alignment="CENTER" spacing="20">
-            <Label style="-fx-font-size: 16;" text="About" />
-            <Label style="-fx-font-size: 16;" text="Date" />
-        </HBox>
-        <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Welcome User" />
-        <Button onAction="#showWellnessPane" text="View Wellness" />
-        <Button onAction="#showLogPane" text="Log Feelings" />
-        <Button onAction="#showJournalPane" text="View Logs" />
-        <Button onAction="#loadLogs" text="Load Logs" />
-    </VBox>
-
-       <!-- Wellness Assessment Pane -->
-    <VBox fx:id="wellnessPane" alignment="TOP_CENTER" spacing="10" visible="false">
-        <padding>
-            <Insets bottom="20" left="20" right="20" top="20" />
-        </padding>
-        <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Wellness Assessment" />
-      <MenuButton fx:id="functionsDropdown" mnemonicParsing="false" text="Functions!">
-        <items>
-            <MenuItem fx:id="AvgSentScore" mnemonicParsing="false" onAction="#AverageSentScore" text="Average sentiment score" />
-            <MenuItem fx:id="HighMoodImp" mnemonicParsing="false" onAction="#HighMoodImp" text="Highest Mood Improvement" />
-            <MenuItem fx:id="LongestPosStreak" mnemonicParsing="false" onAction="#LongestPosStreak" text="Longest positive streak" />
-            <MenuItem fx:id="TotalPosDays" mnemonicParsing="false" onAction="#TotalPositiveEntries" text="Total Positive Days" />
-            <MenuItem fx:id="TotalNegDays" mnemonicParsing="false" onAction="#TotalNegativeEntries" text="Total Negative Days" />
-        </items>
-      </MenuButton>
-        <Label style="-fx-font-size: 18;" text="POSITIVE" />
-        <Button onAction="#showMainPane" text="Back to Main" />
-      <TextArea fx:id="WellnessPaneDetailBox" prefRowCount="3" />
-    </VBox>
-
-    <!-- Log Feelings Pane (placeholder) to add: datetime, textbox -->
-    <VBox fx:id="logPane" alignment="TOP_CENTER" spacing="10" visible="false">
-        <padding>
-            <Insets bottom="20" left="20" right="20" top="20" />
-        </padding>
-      <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Log Feelings" />
-      <StackPane prefHeight="150.0" prefWidth="200.0">
-         <children>
-            <VBox fx:id="loggingContainer" alignment="TOP_CENTER" spacing="10">
-               <padding>
+<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.MainController">
+   <children>
+      <MenuBar>
+        <menus>
+          <Menu mnemonicParsing="false" text="Help">
+            <items>
+              <MenuItem mnemonicParsing="false" onAction="#showPopup" text="About" />
+                  <MenuItem mnemonicParsing="false" onAction="#showDate" text="Date" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+      <StackPane prefHeight="600.0" prefWidth="800.0">
+          <!-- Main Pane -->
+          <VBox fx:id="mainPane" alignment="TOP_CENTER" spacing="10">
+              <padding>
                   <Insets bottom="20" left="20" right="20" top="20" />
-               </padding>
+              </padding>
+              <HBox alignment="CENTER" spacing="20" />
+              <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Welcome User" />
+              <Button onAction="#showWellnessPane" text="View Wellness" />
+              <Button onAction="#showLogPane" text="Log Feelings" />
+              <Button onAction="#showJournalPane" text="View Logs" />
+              <Button onAction="#loadLogs" text="Load Logs" />
+          </VBox>
+      
+             <!-- Wellness Assessment Pane -->
+          <VBox fx:id="wellnessPane" alignment="TOP_CENTER" spacing="10" visible="false">
+              <padding>
+                  <Insets bottom="20" left="20" right="20" top="20" />
+              </padding>
+              <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Wellness Assessment" />
+            <MenuButton fx:id="functionsDropdown" mnemonicParsing="false" text="Functions!">
+              <items>
+                  <MenuItem fx:id="AvgSentScore" mnemonicParsing="false" onAction="#AverageSentScore" text="Average sentiment score" />
+                  <MenuItem fx:id="HighMoodImp" mnemonicParsing="false" onAction="#HighMoodImp" text="Highest Mood Improvement" />
+                  <MenuItem fx:id="LongestPosStreak" mnemonicParsing="false" onAction="#LongestPosStreak" text="Longest positive streak" />
+                  <MenuItem fx:id="TotalPosDays" mnemonicParsing="false" onAction="#TotalPositiveEntries" text="Total Positive Days" />
+                  <MenuItem fx:id="TotalNegDays" mnemonicParsing="false" onAction="#TotalNegativeEntries" text="Total Negative Days" />
+              </items>
+            </MenuButton>
+              <Label style="-fx-font-size: 18;" text="POSITIVE" />
+              <Button onAction="#showMainPane" text="Back to Main" />
+            <TextArea fx:id="WellnessPaneDetailBox" prefRowCount="3" />
+          </VBox>
+      
+          <!-- Log Feelings Pane (placeholder) to add: datetime, textbox -->
+          <VBox fx:id="logPane" alignment="TOP_CENTER" spacing="10" visible="false">
+              <padding>
+                  <Insets bottom="20" left="20" right="20" top="20" />
+              </padding>
+            <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Log Feelings" />
+            <StackPane prefHeight="150.0" prefWidth="200.0">
                <children>
-                  <Label text="Enter your feelings:" />
-                  <TextArea fx:id="feelings" prefHeight="200.0" prefWidth="200.0" />
-                  <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0">
+                  <VBox fx:id="loggingContainer" alignment="TOP_CENTER" spacing="10">
+                     <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                     </padding>
                      <children>
-                        <Button mnemonicParsing="false" onAction="#submitFeelings" text="Submit" textAlignment="RIGHT" />
+                        <Label text="Enter your feelings:" />
+                        <TextArea fx:id="feelings" prefHeight="200.0" prefWidth="200.0" />
+                        <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#submitFeelings" text="Submit" textAlignment="RIGHT" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <HBox fx:id="submittedContainer" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" visible="false">
+                     <children>
+                        <Label fx:id="submitMsg" text="Loading..." />
                      </children>
                   </HBox>
                </children>
-            </VBox>
-            <HBox fx:id="submittedContainer" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" visible="false">
-               <children>
-                  <Label fx:id="submitMsg" text="Loading..." />
-               </children>
-            </HBox>
-         </children>
+            </StackPane>
+              <Button onAction="#resetLogPane" text="Back to Main" />
+          </VBox>
+      
+          <!-- View Logs Pane -->
+          <VBox fx:id="journalPane" alignment="TOP_CENTER" spacing="10" visible="false">
+              <padding>
+                  <Insets bottom="20" left="20" right="20" top="20" />
+              </padding>
+              <HBox alignment="CENTER" spacing="10">
+                  <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Your Emotion Logs" />
+              </HBox>
+              <HBox alignment="CENTER" spacing="10">
+                  <Button onAction="#loadLogs" text="Load Logs" />
+                  <Button onAction="#clearLogs" text="Clear Logs" />
+              </HBox>
+              <HBox alignment="CENTER" spacing="10">
+              <!--points to our wellness functions-->
+                  <MenuButton fx:id="journalfunctionsDropdown" mnemonicParsing="false" text="Filters">
+                      <items>
+                          <MenuItem fx:id="MostPos" mnemonicParsing="false" onAction="#MostPosLogs" text="View most positive logs" />
+                          <MenuItem fx:id="MostNeg" mnemonicParsing="false" onAction="#MostNegLogs" text="View most negative logs" />
+                          <MenuItem fx:id="AllPos" mnemonicParsing="false" onAction="#ShowAllPos" text="View all positive logs" />
+                          <MenuItem fx:id="AllNeg" mnemonicParsing="false" onAction="#ShowAllNeg" text="View all negative logs" />
+                          <MenuItem fx:id="Oldest" mnemonicParsing="false" onAction="#ShowOldest" text="View oldest log" />
+                          <MenuItem fx:id="Clear" mnemonicParsing="false" onAction="#ShowAll" text="Clear filters" />
+                      </items>
+                  </MenuButton>
+              </HBox>
+              <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                  <VBox fx:id="logsContainer" alignment="TOP_CENTER" spacing="10">
+                      <padding>
+                          <Insets bottom="10" left="10" right="10" top="10" />
+                      </padding>
+                  </VBox>
+              </ScrollPane>
+              <Button onAction="#showMainPane" text="Back to Main" />
+          </VBox>
       </StackPane>
-        <Button onAction="#resetLogPane" text="Back to Main" />
-    </VBox>
-
-    <!-- View Logs Pane -->
-    <VBox fx:id="journalPane" alignment="TOP_CENTER" spacing="10" visible="false">
-        <padding>
-            <Insets bottom="20" left="20" right="20" top="20" />
-        </padding>
-        <HBox alignment="CENTER" spacing="10">
-            <Label style="-fx-font-size: 24; -fx-font-weight: bold" text="Your Emotion Logs" />
-        </HBox>
-        <HBox alignment="CENTER" spacing="10">
-            <Button onAction="#saveLogs" text="Save Logs" />
-            <Button onAction="#clearLogs" text="Clear Logs" />
-        </HBox>
-        <HBox alignment="CENTER" spacing="10">
-        <!--points to our wellness functions-->
-            <MenuButton fx:id="journalfunctionsDropdown" mnemonicParsing="false" text="Filters">
-                <items>
-                    <MenuItem fx:id="MostPos" mnemonicParsing="false" onAction="#MostPosLogs" text="View most positive logs" />
-                    <MenuItem fx:id="MostNeg" mnemonicParsing="false" onAction="#MostNegLogs" text="View most negative logs" />
-                    <MenuItem fx:id="AllPos" mnemonicParsing="false" onAction="#ShowAllPos" text="View all positive logs" />
-                    <MenuItem fx:id="AllNeg" mnemonicParsing="false" onAction="#ShowAllNeg" text="View all negative logs" />
-                    <MenuItem fx:id="Oldest" mnemonicParsing="false" onAction="#ShowOldest" text="View oldest log" />
-                    <MenuItem fx:id="Clear" mnemonicParsing="false" onAction="#ShowAll" text="Clear filters" />
-                </items>
-            </MenuButton>
-        </HBox>
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-            <VBox fx:id="logsContainer" alignment="TOP_CENTER" spacing="10">
-                <padding>
-                    <Insets bottom="10" left="10" right="10" top="10" />
-                </padding>
-            </VBox>
-        </ScrollPane>
-        <Button onAction="#showMainPane" text="Back to Main" />
-    </VBox>
-</StackPane>
+   </children>
+</VBox>

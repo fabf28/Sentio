@@ -85,7 +85,7 @@ public class MainController {
     @FXML
     private void loadLogs() {
         logsContainer.getChildren().clear();
-        
+
         // load logs from CSV
         Reader.readFromCSV();
 
@@ -407,6 +407,27 @@ public class MainController {
         alert.setTitle("Save Logs");
         alert.setHeaderText(null);
         alert.setContentText("Logs have been saved successfully!");
+        alert.showAndWait();
+    }
+
+    @FXML
+    private void showPopup(ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        String text = "Authors: Favour I, Rumeza F, Subomi I \nEmail: rumeza.fatima@ucalgary.ca\nVersion: v1.0\nThis is an emotion tracker using sentiment analysis,";
+        alert.setTitle("About");
+        alert.setHeaderText("Message");
+        alert.setContentText(text);
+        alert.showAndWait();
+    }
+
+    @FXML
+    private void showDate(ActionEvent event) {
+        LocalDate today = LocalDate.now();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        String text = "Today's Date: " + today;
+        alert.setTitle("About");
+        alert.setHeaderText("Message");
+        alert.setContentText(text);
         alert.showAndWait();
     }
 }
