@@ -181,6 +181,7 @@ public class MainController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             EmotionLogs.clearLogs();
+            Writer.writeToCSV(EmotionLogs.getLogs());
             logsContainer.getChildren().clear();
             showNoLogsMessage();
         }
