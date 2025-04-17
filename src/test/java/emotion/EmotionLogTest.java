@@ -1,6 +1,5 @@
-package app;
+package emotion;
 
-import emotion.EmotionLog;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;

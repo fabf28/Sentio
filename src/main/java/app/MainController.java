@@ -819,4 +819,4 @@ public class MainController {
             updateStatus("Error loading logs: " + e.getMessage());
         }
     }
-}
+} 

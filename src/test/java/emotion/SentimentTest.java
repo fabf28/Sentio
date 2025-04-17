@@ -1,4 +1,4 @@
-package app;
+package emotion;
 
 import ai.djl.ModelException;
 import ai.djl.translate.TranslateException;
@@ -87,8 +87,6 @@ public class SentimentTest {
         EmotionLogs.logs.add(entry6);
         EmotionLogs.logs.add(entry7);
         EmotionLogs.logs.add(entry8);
-
-        System.out.println(EmotionLogs.logs);
 
 
     }

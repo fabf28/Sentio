@@ -1,4 +1,4 @@
-package app;
+package emotion;
 
 import emotion.EmotionLog;
 import emotion.EmotionLogs;
@@ -73,6 +73,7 @@ public class EmotionLogsTest {
 
 
 
+
         //adds examples of entries to main menu logs
         EmotionLogs.logs.add(entry1);
         EmotionLogs.logs.add(entry2);
@@ -85,26 +86,13 @@ public class EmotionLogsTest {
 
 
     }
-//
-//    @Test
-//    void testSaveandLoadLogs1(){
-//        EmotionLogs.logs.clear();
-//        //EmotionLog.saveLogsToFile();
-//        EmotionLogs.loadLogsFromFile();
-//        int expected = 0;
-//        int actual = EmotionLogs.logs.size();
-//        assertEquals(expected, actual);
-//    }
-//
-//    @Test
-//    void testclearLogs1(){
-//        EmotionLogs.clearLogs();
-//        //EmotionLog.saveLogsToFile();
-//        EmotionLogs.loadLogsFromFile();
-//        int expected = 0;
-//        int actual = EmotionLogs.logs.size();
-//        assertEquals(expected, actual);
-//    }
+
+    @Test
+    void testGetLogs(){
+        int expected = 8;
+        int actual = EmotionLogs.getLogs().size();
+        assertEquals(expected, actual);
+    }
 
 }
 

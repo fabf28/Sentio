@@ -1,11 +1,14 @@
-package app;
+package emotion;
 
+import ai.djl.ModelException;
+import ai.djl.translate.TranslateException;
 import emotion.EmotionLog;
 import emotion.EmotionLogs;
 import emotion.EmotionTracker;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 
@@ -86,8 +89,6 @@ public class EmotionTrackerTest {
         EmotionLogs.logs.add(entry7);
         EmotionLogs.logs.add(entry8);
 
-        System.out.println(EmotionLogs.logs);
-
 
     }
 
@@ -166,12 +167,17 @@ public class EmotionTrackerTest {
         assertEquals(expected, actual);
     }
 
-//    @Test
-//    void testOldestEntry(){
-//        String expected = "2025-02-15" + "11:50:00";
-//        String actual = EmotionTracker.oldestLogEntry();
-//        assertEquals(expected, actual);
-//    }
+    @Test
+    void testOldestEntry() throws ModelException, TranslateException, IOException {
+        EmotionLog expected = new EmotionLog(
+                "2025-02-15",
+                "11:50:00",
+                "Feeling okay.",
+                "6"
+        );
+        EmotionLog actual = EmotionTracker.oldestLogEntry();
+        assertEquals(expected, actual);
+    }
 
 }
 
