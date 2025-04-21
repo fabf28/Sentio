@@ -53,6 +53,14 @@ Navigate to target/classes. To run the application, use the following command in
 java --module-path "/path/to/javafx-sdk/lib" --add-modules javafx.controls,javafx.fxml app.GUI
 ```
 
+or, to run the jar file
+
+```bash
+java --module-path "/path/to/javafx-sdk/lib" --add-modules
+javafx.controls,javafx.fxml -jar sentio.jar
+```
+
+
 ## Requirements
 - JavaFX
 
@@ -61,3 +69,7 @@ java --module-path "/path/to/javafx-sdk/lib" --add-modules javafx.controls,javaf
 - JavaFX for the UI framework
 - DJL (Deep Java Library) for AI capabilities
 - JavaFX Docs for Chart documentation
+
+### Your dope authors
+Rumeza Fatima, Subomi Ibitowa, Favour Iheanyichukwu
+
